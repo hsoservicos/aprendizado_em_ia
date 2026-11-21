@@ -1,0 +1,53 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "text": "Qual seu nível atual em IA?",
+      "type": "select",
+      "options": ["Iniciante", "Intermediário", "Avançado"],
+      "validation": "required"
+    },
+    {
+      "id": 2,
+      "text": "Por que quer aprender IA?",
+      "type": "radio",
+      "options": ["Carreira", "Hobby", "Pesquisa", "Projeto pessoal"],
+      "validation": "required"
+    },
+    {
+      "id": 3,
+      "text": "Qual sua área de interesse?",
+      "type": "checkboxes",
+      "options": ["Machine Learning", "Deep Learning", "Generative AI", "Computer Vision", "NLP"],
+      "validation": "minimal_2"
+    },
+    {
+      "id": 4,
+      "text": "Quanto tempo por semana dedica ao estudo?",
+      "type": "select",
+      "options": ["≤ 3h", "3-5h", "5-10h", "> 10h"],
+      "validation": "required"
+    },
+    {
+      "id": 5,
+      "text": "Você já tem experiência com programação?",
+      "type": "radio",
+      "options": ["Sim", "Não"],
+      "validation": "required"
+    },
+    {
+      "id": 6,
+      "text": "Prefere mais teoria ou prática?",
+      "type": "select",
+      "options": ["Mais teoria", "Equilibrado", "Mais prática"],
+      "validation": "required"
+    },
+    {
+      "id": 7,
+      "text": "Alguma meta específica com IA?",
+      "type": "textarea",
+      "placeholder": "Ex: Quero fazer chatbots, quero me especializar em visão computacional, etc.",
+      "validation": "max_200_caracteres"
+    }
+  ]
+}
