@@ -13,6 +13,11 @@ Thumbs.db
 .claude/settings.local.json
 _bmad/render/
 
+# Impeccable — pacotes vendorizados (binários/scripts ~25 MB cada); a skill
+# versionada em .claude/skills/impeccable/ permanece rastreada
+.agents/skills/impeccable/impeccable/
+.claude/skills/impeccable/impeccable/
+
 # Impeccable — working state (keep config.json, design.json, live/config.json,
 # surfaces/*.md and critique/*.md tracked; ignore the rest)
 # impeccable-ignore-start

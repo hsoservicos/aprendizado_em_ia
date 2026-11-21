@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding - Plataforma de Aprendizado em IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1a1a2e;
+      --color-primary-light: #16213e;
+      --color-accent: #e94560;
+      --color-accent-hover: #dc264f;
+      --color-neutral-light: #f5f5f5;
+      --color-neutral-dark: #333333;
+      --color-neutral-lighter: #e2e8f0;
+      --color-success: #22c55e;
+      --color-error: #ef4444;
+      --font-family: 'Inter', sans-serif;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --radius-md: 8px;
+      --radius-sm: 4px;
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-primary);
+      color: var(--color-neutral-light);
+      min-height: 100vh;
+    }
+
+    .btn-cta {
+      background-color: var(--color-accent);
+      color: white;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+      width: 100%;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    .btn-cta:focus {
+      outline: 2px solid var(--color-neutral-light);
+      outline-offset: 2px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: var(--space-2);
+      background-color: var(--color-neutral-light);
+      border: 1px solid var(--color-neutral-lighter);
+      border-radius: var(--radius-sm);
+      color: var(--color-neutral-dark);
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--color-accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.15);
+    }
+
+    .select-field {
+      width: 100%;
+      padding: var(--space-2) var(--space-3);
+      background-color: var(--color-neutral-light);
+      border: 1px solid var(--color-neutral-lighter);
+      border-radius: var(--radius-sm);
+      color: var(--color-neutral-dark);
+      font-size: 1rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      cursor: pointer;
+    }
+
+    .select-field:focus {
+      border-color: var(--color-accent);
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .card {
+      background-color: var(--color-primary-light);
+      border: 1px solid var(--color-neutral-lighter);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .card-alt {
+      background-color: var(--color-primary);
+      border: 1px solid var(--color-neutral-lighter);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background-color: var(--color-neutral-lighter);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--color-accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-step {
+      display: none;
+    }
+
+    .question-step.active {
+      display: block;
+    }
+
+    .nav-btn {
+      padding: var(--space-2) var(--space-4);
+      background-color: transparent;
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--color-accent);
+      color: white;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .progress-percentage {
+      margin-left: var(--space-2);
+      font-weight: 600;
+      min-width: 2em;
+      text-align: right;
+    }
+
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    /* Reduzir animações em modo reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in {
+        animation: none;
+        opacity: 1;
+      }
+      .progress-bar-fill {
+        transition: width 0s;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="border-b border-neutral-lighter bg-primary/80 backdrop-blur-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold tracking-tighter">Plataforma de Aprendizado em IA</h1>
+        <button id="menuBtn" aria-label="Menu" class="p-2 hover:text-accent">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto p-4 pt-6">
+
+    <!-- Progress Bar -->
+    <div class="mb-6 fade-in">
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBar"></div>
+        <span class="progress-percentage" id="progressPercentage">1/7</span>
+      </div>
+    </div>
+
+    <!-- Onboarding Form -->
+    <div id="onboardingForm" class="fade-in">
+      <!-- Step Navigation -->
+      <div class="mb-6 grid grid-cols-2 gap-2 justify-end">
+        <button id="prevBtn" class="nav-btn nav-btn-prev" disabled>Voltar</button>
+        <button id="nextBtn" class="nav-btn nav-btn-next">Próximo</button>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-6"></div>
+    </main>
+
+    <!-- Finish State -->
+    <div id="finishState" class="hidden max-w-7xl mx-auto p-4 pt-6">
+      <div class="card-alt text-center py-12">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="var(--color-success)" margin="0 auto 12px">
+          <path d="M20 6L9 17l-5-5L2 6"/>
+        </svg>
+        <h2 class="text-2xl font-bold mb-4">Onboarding Concluído!</h2>
+        <p class="text-neutral-lighter mb-6">Obrigado por completar o questionário. Seu caminho de aprendizagem personalizado será gerado em breve.</p>
+        <button id="finishBtn" class="btn-cta">Ir ao Dashboard</button>
+      </div>
+    </div>
+
+    <script>
+      // Dados das perguntas (importado do JSON)
+      const questions = ${require('./modules/onboarding_questions.json')};
+
+      // Estado atual
+      let currentStep = 1;
+      const totalSteps = questions.length;
+
+      // Elementos do DOM
+      const questionsContainer = document.getElementById('questionsContainer');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const finishState = document.getElementById('finishState');
+      const finishBtn = document.getElementById('finishBtn');
+      const progressBar = document.getElementById('progressBar');
+      const progressPercentage = document.getElementById('progressPercentage');
+
+      // Mapeamento de tipos de input
+      const inputTypes = {
+        select: 'select',
+        radio: 'radio',
+        checkboxes: 'checkboxes',
+        textarea: 'textarea'
+      };
+
+      // Inicializar o onboarding
+      function initOnboarding() {
+        renderQuestion(currentStep);
+        updateProgressBar();
+        setupEventListeners();
+      }
+
+      // Renderizar pergunta atual
+      function renderQuestion(step) {
+        const question = questions[step - 1];
+        const isLastStep = step === totalSteps;
+
+        // Remover todas as perguntas prévias
+        questionsContainer.innerHTML = '';
+
+        let html = `
+          <div class="question-step active" id="step${step}">
+            <div class="mb-4">
+              <h2 class="text-xl font-bold mb-2">Pergunta ${step} de ${totalSteps}</h2>
+              <p class="text-neutral-lighter">${question.text}</p>
+            </div>
+        `;
+
+        switch (question.type) {
+          case 'select':
+            html += `
+              <select class="select-field" id="q${step}" required>
+                <option value="" disabled selected>Selecione uma opção</option>
+                ${question.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+              </select>
+            `;
+            break;
+
+          case 'radio':
+            html += `
+              <div class="grid grid-cols-2 gap-2">
+                ${question.options.map(opt => `
+                  <label>
+                    <input type="radio" name="q${step}" value="${opt}" required class="radio-input">
+                    <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 'checkboxes':
+            html += `
+              <div class="grid grid-cols-2 gap-2">
+                ${question.options.map(opt => `
+                  <label>
+                    <input type="checkbox" name="q${step}[]" value="${opt}" class="checkbox-input">
+                    <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <p class="text-xs text-neutral-lighter mt-2">Selecione pelo menos ${question.validation} opção(s)</p>
+            `;
+            break;
+
+          case 'textarea':
+            html += `
+              <textarea class="input-field" id="q${step}" rows="3" placeholder="${question.placeholder}" maxlength="${question.validation}" required></textarea>
+            `;
+            break;
+        }
+
+        html += `
+          </div>
+        `;
+
+        questionsContainer.innerHTML = html;
+
+        // Adicionar event listeners para validação em tempo real
+        addValidationListeners(step);
+      }
+
+      // Adicionar listeners de validação
+      function addValidationListeners(step) {
+        const question = questions[step - 1];
+        const inputs = document.querySelectorAll(`#step${step} [required]`);
+
+        inputs.forEach(input => {
+          input.addEventListener('input', () => {
+            validateInput(input, question.validation);
+          });
+        });
+      }
+
+      // Validar input individual
+      function validateInput(input, validationRule) {
+        const isValid = input.value.trim() !== '';
+
+        if (isValid) {
+          input.classList.add('valid');
+          input.classList.remove('invalid');
+        } else {
+          input.classList.add('invalid');
+          input.classList.remove('valid');
+        }
+      }
+
+      // Atualizar barra de progresso
+      function updateProgressBar() {
+        const progress = (currentStep / totalSteps) * 100;
+        progressBar.style.width = `${progress}%`;
+        progressPercentage.textContent = `${currentStep}/${totalSteps}`;
+        
+        // Habilitar/desabilitar botões
+        prevBtn.disabled = currentStep === 1;
+        nextBtn.textContent = currentStep === totalSteps ? 'Concluir' : 'Próximo';
+      }
+
+      // Navegar para próxima pergunta
+      function nextStep() {
+        // Validar todos os campos obrigatórios da pergunta atual
+        const question = questions[currentStep - 1];
+        const requiredInputs = document.querySelectorAll(`#step${currentStep} [required]`);
+        let allValid = true;
+
+        requiredInputs.forEach(input => {
+          if (!input.value.trim()) {
+            allValid = false;
+            input.classList.add('invalid');
+          } else {
+            input.classList.add('valid');
+            input.classList.remove('invalid');
+          }
+        });
+
+        if (!allValid) {
+          // Scroll para o primeiro campo inválido
+          const firstInvalid = document.querySelector(`#step${currentStep} .invalid`);
+          if (firstInvalid) {
+            firstInvalid.focus();
+            firstInvalid.scrollIntoView({ behavior: 'smooth' });
+          }
+          return;
+        }
+
+        // Se for a última pergunta, ir para estado de conclusão
+        if (currentStep === totalSteps) {
+          completeOnboarding();
+          return;
+        }
+
+        // Caso contrário, avançar para próxima pergunta
+        currentStep++;
+        renderQuestion(currentStep);
+        updateProgressBar();
+      }
+
+      // Navegar para pergunta anterior
+      function prevStep() {
+        if (currentStep > 1) {
+          currentStep--;
+          renderQuestion(currentStep);
+          updateProgressBar();
+        }
+      }
+
+      // Concluir onboarding
+      function completeOnboarding() {
+        // Aqui seriam enviadas as respostas para o backend
+        // Por enquanto, guardar no localStorage
+        const responses = {};
+
+        questions.forEach((q, index) => {
+          const step = index + 1;
+          const inputs = document.querySelectorAll(`#step${step} [name]`);
+
+          responses[q.id] = {};
+          inputs.forEach(input => {
+            if (input.type === 'checkbox') {
+              if (!responses[q.id].selected) responses[q.id].selected = [];
+              if (input.checked) responses[q.id].selected.push(input.value);
+            } else if (input.type === 'radio') {
+              if (input.checked) responses[q.id].value = input.value;
+            } else if (input.type === 'select') {
+              if (input.value) responses[q.id].value = input.value;
+            } else if (input.type === 'textarea') {
+              if (input.value) responses[q.id].value = input.value;
+            }
+          });
+        });
+
+        // Salvar no localStorage
+        localStorage.setItem('onboarding_responses', JSON.stringify(responses));
+
+        // Mostrar estado de conclusão
+        document.getElementById('onboardingForm').classList.add('hidden');
+        finishState.classList.remove('hidden');
+
+        // Scroll para conclusão
+        finishState.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Próximo passo
+        nextBtn.addEventListener('click', () => {
+          if (currentStep === totalSteps) {
+            completeOnboarding();
+          } else {
+            nextStep();
+          }
+        });
+
+        // Passo anterior
+        prevBtn.addEventListener('click', prevStep);
+
+        // Concluir e ir ao dashboard
+        finishBtn.addEventListener('click', () => {
+          // Redirecionar para o dashboard (será definido pelo routing)
+          window.dispatchEvent(new Event('onboardingComplete'));
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            if (currentStep < totalSteps) {
+              nextStep();
+            } else {
+              completeOnboarding();
+            }
+          }
+          if (e.key === 'ArrowLeft') {
+            prevStep();
+          }
+        });
+      }
+
+      // Inicializar ao carregar
+      document.addEventListener('DOMContentLoaded', initOnboarding);
+    </script>
+  </body>
+</html>
