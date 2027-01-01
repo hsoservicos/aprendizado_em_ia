@@ -33,9 +33,9 @@ Antes do XE4, um bloco `{$IF}` só fecha com `{$IFEND}`. Em código que precisa 
 
 ```pascal
 {$IFNDEF FPC}
-  {$IF CompilerVersion >= 20.0}
-    {$DEFINE DELPHI_UNICODE}
-  {$IFEND}
+   {$IF CompilerVersion >= 20.0}
+      {$DEFINE DELPHI_UNICODE}
+   {$IFEND}
 {$ENDIF}
 ```
 

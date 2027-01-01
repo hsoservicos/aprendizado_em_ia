@@ -50,30 +50,30 @@ program Fronteira;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  SysUtils;
+   SysUtils;
 
 // Retorna o número de caracteres necessários, sem o terminador; -1 em erro.
 function ObterNome(ABuffer: PWideChar; ACapacidade: Integer): Integer; stdcall;
 const
-  Nome: UnicodeString = 'Integrador';
+   Nome: UnicodeString = 'Integrador';
 begin
-  try
-    Result := Length(Nome);
-    if (ABuffer <> nil) and (ACapacidade > Result) then
-      Move(PWideChar(Nome)^, ABuffer^, (Result + 1) * SizeOf(WideChar));
-  except
-    Result := -1;
-  end;
+   try
+      Result := Length(Nome);
+      if (ABuffer <> nil) and (ACapacidade > Result) then
+         Move(PWideChar(Nome)^, ABuffer^, (Result + 1) * SizeOf(WideChar));
+   except
+      Result := -1;
+   end;
 end;
 
 var
-  Tamanho: Integer;
-  Texto: UnicodeString;
+   Tamanho: Integer;
+   Texto: UnicodeString;
 begin
-  Tamanho := ObterNome(nil, 0);
-  SetLength(Texto, Tamanho);
-  ObterNome(PWideChar(Texto), Tamanho + 1);
-  Writeln(AnsiString(Texto));
+   Tamanho := ObterNome(nil, 0);
+   SetLength(Texto, Tamanho);
+   ObterNome(PWideChar(Texto), Tamanho + 1);
+   Writeln(AnsiString(Texto));
 end.
 ```
 

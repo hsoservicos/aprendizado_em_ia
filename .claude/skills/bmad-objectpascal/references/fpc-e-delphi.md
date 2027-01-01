@@ -20,18 +20,18 @@ program Portavel;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  {$IFDEF FPC}
-  SysUtils;
-  {$ELSE}
-  System.SysUtils;
-  {$ENDIF}
+   {$IFDEF FPC}
+   SysUtils;
+   {$ELSE}
+   System.SysUtils;
+   {$ENDIF}
 
 var
-  Texto: string;
+   Texto: string;
 begin
-  Texto := 'abc';
-  Writeln('caracteres: ', Length(Texto));
-  Writeln('bytes: ', Length(Texto) * SizeOf(Char));
+   Texto := 'abc';
+   Writeln('caracteres: ', Length(Texto));
+   Writeln('bytes: ', Length(Texto) * SizeOf(Char));
 end.
 ```
 

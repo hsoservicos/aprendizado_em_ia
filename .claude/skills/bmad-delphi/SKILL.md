@@ -26,6 +26,8 @@ Antes de propor código, responda com evidência:
 
 Se a evidência não responder, pergunte. Não presuma a versão mais nova.
 
+Esta skill vale para código Delphi. Em projeto Object Pascal novo sem definição, a base padrão é o **Lazarus** (`bmad-objectpascal`, `references/lazarus.md`).
+
 ## 3. Regras invioláveis
 
 1. **Preserve a codificação** de `.pas`, `.dpr`, `.dfm` e `.fmx` (skill `bmad-objectpascal`, `references/fontes-e-codificacao.md`).
@@ -34,6 +36,18 @@ Se a evidência não responder, pergunte. Não presuma a versão mais nova.
 4. **Interface gráfica só na thread principal.**
 5. **SQL sempre parametrizado.** Segredos ficam fora do fonte e do formulário.
 6. **Não diga que compila** código Delphi que não passou por um compilador Delphi.
+
+## Padrões de entrega (obrigatórios)
+
+Antes de tudo: se existir `docs/perfil-do-projeto.md`, leia-o. Ele tem as definições deste projeto e prevalece sobre os padrões desta skill. Se não existir e o trabalho for desenvolver ou modernizar um projeto, proponha o questionário (`bmad-project-profile`).
+
+| Padrão | Regra | Detalhe em |
+|--------|-------|-----------|
+| Indentação | **3 espaços**, sem tabulação, em todo código Object Pascal novo | `bmad-objectpascal`, `references/estilo-e-documentacao.md` |
+| Falhas e exceções | Fronteiras e política definidas **antes** de codificar; nada engolido | `bmad-objectpascal`, `references/excecoes-e-vazamentos.md` |
+| Vazamentos | Verificação ligada no desenvolvimento; caminho de erro testado; zero vazamento novo | idem |
+| Concorrência | Estado compartilhado protegido; exceção de *thread* capturada | `bmad-objectpascal`, `references/concorrencia.md` |
+| Documentação | Comentário XML no que é público; decisão, entrega e falha registradas em `docs/` | `bmad-objectpascal`, `references/estilo-e-documentacao.md` |
 
 ## 4. Referências
 
@@ -46,6 +60,8 @@ Se a evidência não responder, pergunte. Não presuma a versão mais nova.
 | `references/modernizacao.md` | Migração de versão, Unicode, BDE, Win64, VCL para FMX |
 | `references/build-e-testes.md` | Compilação por linha de comando, testes, CI, análise estática |
 | `references/ide-e-ia.md` | *Experts* de IDE (Open Tools API) e recursos de IA |
+| `references/paralelismo.md` | PPL, *threads* na VCL/FMX, FireDAC e processos |
+| `references/falhas-e-vazamentos.md` | Exceções e ferramentas de vazamento no Delphi |
 
 ## 5. Como executar o fluxo de trabalho
 

@@ -13,9 +13,9 @@ VCL, FMX, IDE, build, banco de dados e integrações pertencem à skill `bmad-de
 
 ## 2. Antes de escrever qualquer linha
 
-1. **Descubra o compilador e a versão.** Procure `.dproj`, `.dof`, `.cfg`, `.lpi`, scripts de build e diretivas `{$mode}`. Sem evidência, pergunte. Não presuma a versão mais nova.
+1. **Descubra o compilador e a versão.** Procure `.dproj`, `.dof`, `.cfg`, `.lpi`, scripts de build e diretivas `{$mode}`. Código existente: respeite a IDE dele. Projeto novo sem definição: a base é o **Lazarus** com FPC (`references/lazarus.md`). Não presuma a versão mais nova.
 2. **Descubra a codificação de cada arquivo que vai editar** (`file arquivo.pas`). Fontes legados costumam ser Windows-1252 com CRLF. Regravar como UTF-8 sem BOM corrompe os acentos sem gerar erro de compilação. Leia `references/fontes-e-codificacao.md` antes de editar.
-3. **Siga o estilo da unit:** nomes, indentação, `begin`/`end`, prefixos (`T`, `E`, `I`, `F`, `A`).
+3. **Estilo:** 3 espaços em código novo; em unit existente, siga o recuo e os nomes do arquivo (`references/estilo-e-documentacao.md`).
 
 ## 3. Regras invioláveis
 
@@ -28,14 +28,30 @@ VCL, FMX, IDE, build, banco de dados e integrações pertencem à skill `bmad-de
 | Recurso da versão alvo | Confira em `references/linguagem-por-versao.md` antes de usar |
 | Afirmação de compilação | Só diga que compila depois de compilar; diga qual compilador e versão |
 
+## Padrões de entrega (obrigatórios)
+
+Antes de tudo: se existir `docs/perfil-do-projeto.md`, leia-o. Ele tem as definições deste projeto e prevalece sobre os padrões desta skill. Se não existir e o trabalho for desenvolver ou modernizar um projeto, proponha o questionário (`bmad-project-profile`).
+
+| Padrão | Regra | Detalhe em |
+|--------|-------|-----------|
+| Indentação | **3 espaços**, sem tabulação, em todo código Object Pascal novo | `references/estilo-e-documentacao.md` |
+| Falhas e exceções | Fronteiras e política definidas **antes** de codificar; nada engolido | `references/excecoes-e-vazamentos.md` |
+| Vazamentos | Verificação ligada no desenvolvimento; caminho de erro testado; zero vazamento novo | idem |
+| Concorrência | Estado compartilhado protegido; exceção de *thread* capturada | `references/concorrencia.md` |
+| Documentação | Comentário XML no que é público; decisão, entrega e falha registradas em `docs/` | `references/estilo-e-documentacao.md` |
+
 ## 4. Referências
 
 | Arquivo | Quando ler |
 |---------|-----------|
+| `references/lazarus.md` | Projeto novo ou em Lazarus: base padrão, `lazbuild`, modo de depuração, testes |
 | `references/fontes-e-codificacao.md` | Antes de editar qualquer fonte existente |
 | `references/linguagem-por-versao.md` | Escolha de sintaxe, diretivas condicionais, porte entre versões |
 | `references/idiomas.md` | Memória, exceções, interfaces, coleções e strings, com exemplos |
 | `references/fpc-e-delphi.md` | Código que precisa compilar no Free Pascal e no Delphi |
+| `references/concorrencia.md` | *Threads*, paralelismo, filas e multiprocessamento |
+| `references/excecoes-e-vazamentos.md` | Política de exceções, posse de recursos e verificação de vazamentos |
+| `references/estilo-e-documentacao.md` | Indentação de 3 espaços e registros de documentação |
 
 ## 5. Como executar o fluxo de trabalho
 

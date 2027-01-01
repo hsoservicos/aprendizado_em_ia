@@ -14,25 +14,25 @@ Delphi, FireDAC com *pool*:
 // uma vez, na subida
 Parametros := TStringList.Create;
 try
-  Parametros.Add('DriverID=PG');
-  Parametros.Add('Server=' + Config.Servidor);
-  Parametros.Add('Database=' + Config.Banco);
-  Parametros.Add('User_Name=' + Config.Usuario);
-  Parametros.Add('Password=' + Config.Senha);
-  Parametros.Add('Pooled=True');
-  Parametros.Add('POOL_MaximumItems=20');
-  FDManager.AddConnectionDef('Api', 'PG', Parametros);
+   Parametros.Add('DriverID=PG');
+   Parametros.Add('Server=' + Config.Servidor);
+   Parametros.Add('Database=' + Config.Banco);
+   Parametros.Add('User_Name=' + Config.Usuario);
+   Parametros.Add('Password=' + Config.Senha);
+   Parametros.Add('Pooled=True');
+   Parametros.Add('POOL_MaximumItems=20');
+   FDManager.AddConnectionDef('Api', 'PG', Parametros);
 finally
-  Parametros.Free;
+   Parametros.Free;
 end;
 
 // a cada requisição
 Conexao := TFDConnection.Create(nil);
 try
-  Conexao.ConnectionDefName := 'Api';
-  // consultas
+   Conexao.ConnectionDefName := 'Api';
+   // consultas
 finally
-  Conexao.Free; // devolve ao pool
+   Conexao.Free; // devolve ao pool
 end;
 ```
 

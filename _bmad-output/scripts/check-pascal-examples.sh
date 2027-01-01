@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Compila e executa os programas completos (blocos ```pascal que começam com
+# Confere o recuo de 3 espaços em todo bloco ```pascal e compila e executa os
+# programas completos (blocos ```pascal que começam com
 # "program") das skills Object Pascal, Delphi e de serviços, com verificação de
 # vazamento. Requer Free Pascal. Defina FPC para usar um compilador fora do PATH.
 # Programas que usam o Horse só são compilados (não executados, pois são
@@ -22,6 +23,25 @@ printf 'program selftest;\n{$MODE DELPHI}\nuses Classes;\nbegin TStringList.Crea
 leaked "$work/selftest.out" || { echo "o detector de vazamentos não funciona neste compilador" >&2; exit 2; }
 rm "$work/selftest.pas"
 
+skills=("$root/.claude/skills/bmad-objectpascal" "$root/.claude/skills/bmad-delphi"
+  "$root/.claude/skills/bmad-pascal-services")
+
+# Recuo: múltiplos de 3 espaços, sem tabulação.
+bad_indent="$(find "${skills[@]}" -name '*.md' -print0 | sort -z | xargs -0 awk '
+  /^```pascal[[:space:]]*$/ { inside = 1; next }
+  /^```/                    { inside = 0; next }
+  inside && NF {
+    match($0, /^[ \t]*/)
+    if (substr($0, 1, RLENGTH) ~ /\t/ || RLENGTH % 3) print FILENAME ":" FNR ": " $0
+  }
+')"
+if [ -n "$bad_indent" ]; then
+  echo "FALHA: recuo diferente de 3 espaços" >&2
+  echo "$bad_indent" >&2
+  exit 1
+fi
+echo "recuo: ok"
+
 total=0
 failed=0
 skipped=0
@@ -32,8 +52,7 @@ while IFS= read -r md; do
     inside && first           { first = 0; if ($0 ~ /^program /) file = out "/" tag "-" ++n ".pas" }
     inside && file != ""      { print > file }
   ' "$md"
-done < <(find "$root/.claude/skills/bmad-objectpascal" "$root/.claude/skills/bmad-delphi" \
-  "$root/.claude/skills/bmad-pascal-services" -name '*.md' | sort)
+done < <(find "${skills[@]}" -name '*.md' | sort)
 
 for src in "$work"/*.pas; do
   [ -e "$src" ] || break

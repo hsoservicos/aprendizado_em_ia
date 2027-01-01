@@ -20,8 +20,8 @@ coding agents are first-class and share one configuration, skill set, and toolch
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` → `@AGENTS.md` |
-| Skill source | `.agents/skills/` (72) | `.claude/skills/` (72) |
-| Skill invocation | `.opencode/commands/*.md` wrappers (72, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
+| Skill source | `.agents/skills/` (73) | `.claude/skills/` (73) |
+| Skill invocation | `.opencode/commands/*.md` wrappers (73, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
 | Waves orchestrator hooks | none — profile `opencode-http` (HTTP/SSE, hookless) | `.claude/settings.json` → `SessionStart`/`Stop`/`SessionEnd`/`PreCompact`/`Notification` run `waves relay <Event>` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`), ref `.claude/RTK.md` |
@@ -31,13 +31,28 @@ regenerates both; a manual change to one must be mirrored to the other.
 
 ⚠️ `npx bmad-method@6.12.4 install` / `--action quick-update` **deletes skill folders it does not
 know about**. Custom skills (`bmad-<tech>` and `bmad-agent-<tech>` for `angular21`, `java21`,
-`objectpascal`, `delphi` and `pascal-services`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
+`objectpascal`, `delphi` and `pascal-services`, plus `bmad-project-profile`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
 manifest: the first two groups were wiped by the 2026-10-07 update and restored from git.
 After every BMAD update, re-run
 `npx impeccable install -y --providers=claude,opencode --scope=project`,
 `waves init --project . --cli claude --cli opencode --force-skills` and
 `git checkout -- <custom skill dirs>` (or re-add them), then re-verify parity — the full
 sequence is in `_bmad-output/tools-registry.md` §8.
+
+## Perfil do projeto — leia antes de trabalhar
+
+`docs/perfil-do-projeto.md` é a referência do projeto que está usando esta base:
+tipo (novo ou legado), linguagens, IDE, entregas, restrições e especialistas indicados.
+
+1. **Se o arquivo existe**, leia-o antes de qualquer tarefa; ele prevalece sobre os
+   padrões genéricos das skills.
+2. **Se não existe** e a tarefa é desenvolver ou modernizar um projeto com esta base,
+   proponha o questionário: `/bmad-project-profile` ou, sem IA,
+   `python3 _bmad-output/scripts/project-init-questionnaire.py`. Não se aplica à
+   manutenção da própria base.
+3. **Object Pascal:** a base padrão de desenvolvimento é o
+   **[Lazarus](https://www.lazarus-ide.org/)** com Free Pascal. Delphi quando o código
+   já é Delphi ou o perfil pedir. Indentação de 3 espaços.
 
 ## Onboarding — first steps
 
@@ -60,7 +75,7 @@ Definition of Done, FAQ — for any skill level):
 
 ## BMAD Skills
 
-72 skills (60 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
+73 skills (61 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
 **both** agents via the two skill trees above. Entry points are identical from either
 agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 
@@ -69,6 +84,7 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 | Command | Purpose |
 |---------|---------|
 | `bmad-help` | Start here — orient to workflow, get next-step recommendations |
+| `bmad-project-profile` | Project questionnaire (new or legacy) → `docs/perfil-do-projeto.md` and the specialists to use |
 | `bmad-build` | Main code implementation: fix, feature, refactor |
 | `bmad-build-auto` | Autonomous unattended build loop |
 | `bmad-brainstorming` | Ideation and creative exploration |
@@ -225,6 +241,7 @@ npx impeccable install -y --providers=claude,opencode --scope=project --force
 for t in angular21 java21 objectpascal delphi pascal-services; do
   git checkout -- {.agents,.claude}/skills/bmad-$t {.agents,.claude}/skills/bmad-agent-$t
 done
+git checkout -- {.agents,.claude}/skills/bmad-project-profile
 # re-mirror the skill tree (OpenCode lives in .opencode/skills/, parity tree in .agents/skills/)
 cp -r .opencode/skills/impeccable .agents/skills/impeccable
 # Riaworks Waves: refresh its 11 skills + hooks, re-mirror, re-register in /bmad-help

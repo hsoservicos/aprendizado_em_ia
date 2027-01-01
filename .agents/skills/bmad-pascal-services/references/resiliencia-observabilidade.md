@@ -17,119 +17,119 @@ program Resiliencia;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  {$IFDEF UNIX}cthreads,{$ENDIF}
-  SysUtils, SyncObjs;
+   {$IFDEF UNIX}cthreads,{$ENDIF}
+   SysUtils, SyncObjs;
 
 // espera sorteada entre zero e o teto exponencial ("full jitter")
 function EsperaMs(ATentativa, ABaseMs, ATetoMs: Integer): Integer;
 var
-  Limite: Int64;
-  I: Integer;
+   Limite: Int64;
+   I: Integer;
 begin
-  Limite := ABaseMs;
-  for I := 2 to ATentativa do
-    if Limite < ATetoMs then
-      Limite := Limite * 2;
-  if Limite > ATetoMs then
-    Limite := ATetoMs;
-  Result := Random(Integer(Limite) + 1);
+   Limite := ABaseMs;
+   for I := 2 to ATentativa do
+      if Limite < ATetoMs then
+         Limite := Limite * 2;
+   if Limite > ATetoMs then
+      Limite := ATetoMs;
+   Result := Random(Integer(Limite) + 1);
 end;
 
 type
-  TDisjuntor = class
-  private
-    FTrava: TCriticalSection;
-    FFalhas, FLimite: Integer;
-    FPausaMs, FAbertoAte: Int64;
-  public
-    constructor Create(ALimite: Integer; APausaMs: Int64);
-    destructor Destroy; override;
-    // o relógio (em ms, monotônico) vem de fora para permitir teste
-    function Permite(AAgoraMs: Int64): Boolean;
-    procedure Sucesso;
-    procedure Falha(AAgoraMs: Int64);
-  end;
+   TDisjuntor = class
+   private
+      FTrava: TCriticalSection;
+      FFalhas, FLimite: Integer;
+      FPausaMs, FAbertoAte: Int64;
+   public
+      constructor Create(ALimite: Integer; APausaMs: Int64);
+      destructor Destroy; override;
+      // o relógio (em ms, monotônico) vem de fora para permitir teste
+      function Permite(AAgoraMs: Int64): Boolean;
+      procedure Sucesso;
+      procedure Falha(AAgoraMs: Int64);
+   end;
 
 constructor TDisjuntor.Create(ALimite: Integer; APausaMs: Int64);
 begin
-  inherited Create;
-  FTrava := TCriticalSection.Create;
-  FLimite := ALimite;
-  FPausaMs := APausaMs;
+   inherited Create;
+   FTrava := TCriticalSection.Create;
+   FLimite := ALimite;
+   FPausaMs := APausaMs;
 end;
 
 destructor TDisjuntor.Destroy;
 begin
-  FTrava.Free;
-  inherited;
+   FTrava.Free;
+   inherited;
 end;
 
 function TDisjuntor.Permite(AAgoraMs: Int64): Boolean;
 begin
-  FTrava.Enter;
-  try
-    Result := AAgoraMs >= FAbertoAte;
-    // meio aberto: só uma sondagem por período
-    if Result and (FFalhas >= FLimite) then
-      FAbertoAte := AAgoraMs + FPausaMs;
-  finally
-    FTrava.Leave;
-  end;
+   FTrava.Enter;
+   try
+      Result := AAgoraMs >= FAbertoAte;
+      // meio aberto: só uma sondagem por período
+      if Result and (FFalhas >= FLimite) then
+         FAbertoAte := AAgoraMs + FPausaMs;
+   finally
+      FTrava.Leave;
+   end;
 end;
 
 procedure TDisjuntor.Sucesso;
 begin
-  FTrava.Enter;
-  try
-    FFalhas := 0;
-    FAbertoAte := 0;
-  finally
-    FTrava.Leave;
-  end;
+   FTrava.Enter;
+   try
+      FFalhas := 0;
+      FAbertoAte := 0;
+   finally
+      FTrava.Leave;
+   end;
 end;
 
 procedure TDisjuntor.Falha(AAgoraMs: Int64);
 begin
-  FTrava.Enter;
-  try
-    Inc(FFalhas);
-    if FFalhas >= FLimite then
-      FAbertoAte := AAgoraMs + FPausaMs;
-  finally
-    FTrava.Leave;
-  end;
+   FTrava.Enter;
+   try
+      Inc(FFalhas);
+      if FFalhas >= FLimite then
+         FAbertoAte := AAgoraMs + FPausaMs;
+   finally
+      FTrava.Leave;
+   end;
 end;
 
 procedure Confere(ACondicao: Boolean; const ACaso: string);
 begin
-  if not ACondicao then
-  begin
-    Writeln('falhou: ', ACaso);
-    Halt(1);
-  end;
+   if not ACondicao then
+   begin
+      Writeln('falhou: ', ACaso);
+      Halt(1);
+   end;
 end;
 
 var
-  Disjuntor: TDisjuntor;
-  I: Integer;
+   Disjuntor: TDisjuntor;
+   I: Integer;
 begin
-  Randomize;
-  for I := 1 to 20 do
-    Confere(EsperaMs(I, 100, 2000) <= 2000, 'teto');
-  Disjuntor := TDisjuntor.Create(2, 1000);
-  try
-    Disjuntor.Falha(0);
-    Confere(Disjuntor.Permite(1), 'uma falha não abre');
-    Disjuntor.Falha(10);
-    Confere(not Disjuntor.Permite(500), 'aberto');
-    Confere(Disjuntor.Permite(1010), 'sondagem');
-    Confere(not Disjuntor.Permite(1011), 'só uma sondagem');
-    Disjuntor.Sucesso;
-    Confere(Disjuntor.Permite(1012), 'fechado');
-    Writeln('ok');
-  finally
-    Disjuntor.Free;
-  end;
+   Randomize;
+   for I := 1 to 20 do
+      Confere(EsperaMs(I, 100, 2000) <= 2000, 'teto');
+   Disjuntor := TDisjuntor.Create(2, 1000);
+   try
+      Disjuntor.Falha(0);
+      Confere(Disjuntor.Permite(1), 'uma falha não abre');
+      Disjuntor.Falha(10);
+      Confere(not Disjuntor.Permite(500), 'aberto');
+      Confere(Disjuntor.Permite(1010), 'sondagem');
+      Confere(not Disjuntor.Permite(1011), 'só uma sondagem');
+      Disjuntor.Sucesso;
+      Confere(Disjuntor.Permite(1012), 'fechado');
+      Writeln('ok');
+   finally
+      Disjuntor.Free;
+   end;
 end.
 ```
 

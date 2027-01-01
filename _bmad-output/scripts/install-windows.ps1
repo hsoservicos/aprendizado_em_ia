@@ -395,6 +395,7 @@ Write-Host "3. Read the onboarding guide: _bmad-output\getting-started.md"
 Write-Host "4. Start either coding agent:  opencode   OR   claude"
 Write-Host "5. In either agent, use: /bmad-help"
 Write-Host "6. (If skipped) wire RTK for both agents: rtk init -g --auto-patch --opencode"
+Write-Host "7. Register the project profile: /bmad-project-profile  (or: python _bmad-output\scripts\project-init-questionnaire.py)"
 Write-Host ""
 Write-Host "Documentation:" -ForegroundColor Cyan
 Write-Host "- AGENTS.md: Project documentation"

@@ -25,71 +25,71 @@ Compilado no FPC 3.2.2 e testado em Linux: aceitou o certificado legítimo com a
 program ClienteHttps;
 {$MODE DELPHI}{$H+}
 uses
-  SysUtils, dynlibs;
+   SysUtils, dynlibs;
 
 const
-  CURLOPT_URL = 10002;
-  CURLOPT_CAINFO = 10065;
-  CURLOPT_TIMEOUT = 13;
-  CURLOPT_CONNECTTIMEOUT = 78;
-  CURLOPT_NOSIGNAL = 99;
+   CURLOPT_URL = 10002;
+   CURLOPT_CAINFO = 10065;
+   CURLOPT_TIMEOUT = 13;
+   CURLOPT_CONNECTTIMEOUT = 78;
+   CURLOPT_NOSIGNAL = 99;
 
 type
-  TInit = function: Pointer; cdecl;
-  TSetOpt = function(AHandle: Pointer; AOpcao: Integer): Integer; cdecl; varargs;
-  TPerform = function(AHandle: Pointer): Integer; cdecl;
-  TCleanup = procedure(AHandle: Pointer); cdecl;
+   TInit = function: Pointer; cdecl;
+   TSetOpt = function(AHandle: Pointer; AOpcao: Integer): Integer; cdecl; varargs;
+   TPerform = function(AHandle: Pointer): Integer; cdecl;
+   TCleanup = procedure(AHandle: Pointer); cdecl;
 
 function Buscar(const AUrl, ACaInterna: AnsiString): Integer;
 var
-  Biblioteca: TLibHandle;
-  Init: TInit;
-  SetOpt: TSetOpt;
-  Perform: TPerform;
-  Cleanup: TCleanup;
-  Handle: Pointer;
+   Biblioteca: TLibHandle;
+   Init: TInit;
+   SetOpt: TSetOpt;
+   Perform: TPerform;
+   Cleanup: TCleanup;
+   Handle: Pointer;
 begin
-  Biblioteca := LoadLibrary({$IFDEF MSWINDOWS}'libcurl.dll'{$ELSE}'libcurl.so.4'{$ENDIF});
-  if Biblioteca = NilHandle then
-    raise Exception.Create('libcurl não encontrada');
-  try
-    Pointer(@Init) := GetProcedureAddress(Biblioteca, 'curl_easy_init');
-    Pointer(@SetOpt) := GetProcedureAddress(Biblioteca, 'curl_easy_setopt');
-    Pointer(@Perform) := GetProcedureAddress(Biblioteca, 'curl_easy_perform');
-    Pointer(@Cleanup) := GetProcedureAddress(Biblioteca, 'curl_easy_cleanup');
-    Handle := Init();
-    if Handle = nil then
-      raise Exception.Create('curl_easy_init falhou');
-    try
-      SetOpt(Handle, CURLOPT_URL, PAnsiChar(AUrl));
-      if ACaInterna <> '' then // CA própria, sem desligar a validação
-        SetOpt(Handle, CURLOPT_CAINFO, PAnsiChar(ACaInterna));
-      SetOpt(Handle, CURLOPT_CONNECTTIMEOUT, Int64(5));
-      SetOpt(Handle, CURLOPT_TIMEOUT, Int64(15));
-      SetOpt(Handle, CURLOPT_NOSIGNAL, Int64(1));
-      Result := Perform(Handle); // a validação do certificado fica no padrão: ligada
-    finally
-      Cleanup(Handle);
-    end;
-  finally
-    UnloadLibrary(Biblioteca);
-  end;
+   Biblioteca := LoadLibrary({$IFDEF MSWINDOWS}'libcurl.dll'{$ELSE}'libcurl.so.4'{$ENDIF});
+   if Biblioteca = NilHandle then
+      raise Exception.Create('libcurl não encontrada');
+   try
+      Pointer(@Init) := GetProcedureAddress(Biblioteca, 'curl_easy_init');
+      Pointer(@SetOpt) := GetProcedureAddress(Biblioteca, 'curl_easy_setopt');
+      Pointer(@Perform) := GetProcedureAddress(Biblioteca, 'curl_easy_perform');
+      Pointer(@Cleanup) := GetProcedureAddress(Biblioteca, 'curl_easy_cleanup');
+      Handle := Init();
+      if Handle = nil then
+         raise Exception.Create('curl_easy_init falhou');
+      try
+         SetOpt(Handle, CURLOPT_URL, PAnsiChar(AUrl));
+         if ACaInterna <> '' then // CA própria, sem desligar a validação
+            SetOpt(Handle, CURLOPT_CAINFO, PAnsiChar(ACaInterna));
+         SetOpt(Handle, CURLOPT_CONNECTTIMEOUT, Int64(5));
+         SetOpt(Handle, CURLOPT_TIMEOUT, Int64(15));
+         SetOpt(Handle, CURLOPT_NOSIGNAL, Int64(1));
+         Result := Perform(Handle); // a validação do certificado fica no padrão: ligada
+      finally
+         Cleanup(Handle);
+      end;
+   finally
+      UnloadLibrary(Biblioteca);
+   end;
 end;
 
 var
-  Codigo: Integer;
+   Codigo: Integer;
 begin
-  if ParamCount = 0 then
-  begin
-    Writeln('uso: ', ExtractFileName(ParamStr(0)), ' <url>');
-    Exit;
-  end;
-  Codigo := Buscar(AnsiString(ParamStr(1)),
-    AnsiString(GetEnvironmentVariable('CA_INTERNA')));
-  Writeln;
-  Writeln('código curl: ', Codigo);
-  if Codigo <> 0 then
-    ExitCode := 1;
+   if ParamCount = 0 then
+   begin
+      Writeln('uso: ', ExtractFileName(ParamStr(0)), ' <url>');
+      Exit;
+   end;
+   Codigo := Buscar(AnsiString(ParamStr(1)),
+      AnsiString(GetEnvironmentVariable('CA_INTERNA')));
+   Writeln;
+   Writeln('código curl: ', Codigo);
+   if Codigo <> 0 then
+      ExitCode := 1;
 end.
 ```
 

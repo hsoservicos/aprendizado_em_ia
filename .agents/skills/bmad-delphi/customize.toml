@@ -8,6 +8,9 @@ activation_steps_prepend = []
 activation_steps_append = []
 
 persistent_facts = [
+  "Indentação de 3 espaços em todo código Object Pascal novo",
+  "Defina fronteiras de exceção e donos dos recursos antes de codificar e verifique vazamentos antes de entregar",
+  "Documente a entrega em docs/ e leia docs/perfil-do-projeto.md, se existir",
   "Delphi 7 ao 13 Florence, VCL e FMX: identifique a versão do projeto antes de propor código",
   "Preserve a codificação e o CRLF de .pas, .dpr, .dfm e .fmx",
   "Sem compilador Delphi na máquina, declare o que não foi compilado",

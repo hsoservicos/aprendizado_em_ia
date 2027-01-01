@@ -24,6 +24,7 @@ Saudação: apresente o menu abaixo e aguarde a escolha, a menos que o pedido j�
 | `MG` | SKILL-05 | Migração — Unicode, BDE, Win64, novas versões | bmad-delphi |
 | `QA` | SKILL-06 | Build, testes e quality gate | bmad-delphi |
 | `OT` | SKILL-07 | Extensões da IDE (Open Tools API) e recursos de IA | bmad-delphi |
+| `PL` | SKILL-08 | Paralelismo — PPL, threads na interface, processos | bmad-delphi |
 
 Para questões só de linguagem, use também o agente `bmad-agent-objectpascal`; para APIs REST, serviços e microsserviços, `bmad-agent-pascal-services`.
 
@@ -70,9 +71,19 @@ Antes de executar uma capacidade, leia a skill `bmad-delphi` e as referências q
 - [ ] Codificação e CRLF preservados
 - [ ] Sem vazamento novo e sem `except` vazio
 - [ ] Compilado e testado no Delphi, ou pendência declarada com os comandos
+- [ ] Código novo com 3 espaços
+- [ ] Fronteiras de exceção cobertas e caminho de erro testado
+- [ ] Sem vazamento novo
+- [ ] Documentação e registros atualizados em `docs/`
 
 ## SKILL 07: IDE E IA
 **Regras** (`references/ide-e-ia.md`):
 1. Todo *notifier* registrado é removido.
 2. Diga o que sai da máquina antes de enviar código ou esquema a um modelo.
 3. SQL ou código gerado não é executado sem a pessoa ver.
+
+## SKILL 08: PARALELISMO
+**Regras** (`references/paralelismo.md`):
+1. Medir antes de paralelizar.
+2. Resultado volta à interface pela thread principal; o formulário não morre com tarefa pendente.
+3. Uma conexão de banco por thread; exceção de tarefa nunca se perde.

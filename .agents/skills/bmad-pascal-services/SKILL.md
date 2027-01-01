@@ -22,7 +22,7 @@ Pré-requisitos: a linguagem segue a skill `bmad-objectpascal`; projetos Delphi 
 | Qual banco e quais integrações externas? | Transação, tempo limite, idempotência |
 | Já existe framework (Horse, DMVC, mORMot, DataSnap, RAD Server, Indy direto)? | Siga o que existe; não troque sem pedido |
 
-Se a evidência não responder, pergunte.
+Projeto novo sem definição em contrário: **Lazarus** com FPC (`bmad-objectpascal`, `references/lazarus.md`), compilando com `lazbuild`. Nos demais casos, se a evidência não responder, pergunte.
 
 ## 3. Regras invioláveis
 
@@ -35,6 +35,18 @@ Se a evidência não responder, pergunte.
 7. **Segredo fora do fonte, do `.dfm`, da imagem e do log.**
 8. **TLS validado nas duas pontas.** Nunca desative a validação de certificado.
 9. **Não afirme que compila ou que está seguro** sem ter compilado e testado na plataforma alvo.
+
+## Padrões de entrega (obrigatórios)
+
+Antes de tudo: se existir `docs/perfil-do-projeto.md`, leia-o. Ele tem as definições deste projeto e prevalece sobre os padrões desta skill. Se não existir e o trabalho for desenvolver ou modernizar um projeto, proponha o questionário (`bmad-project-profile`).
+
+| Padrão | Regra | Detalhe em |
+|--------|-------|-----------|
+| Indentação | **3 espaços**, sem tabulação, em todo código Object Pascal novo | `bmad-objectpascal`, `references/estilo-e-documentacao.md` |
+| Falhas e exceções | Fronteiras e política definidas **antes** de codificar; nada engolido | `bmad-objectpascal`, `references/excecoes-e-vazamentos.md` |
+| Vazamentos | Verificação ligada no desenvolvimento; caminho de erro testado; zero vazamento novo | idem |
+| Concorrência | Estado compartilhado protegido; exceção de *thread* capturada | `bmad-objectpascal`, `references/concorrencia.md` |
+| Documentação | Comentário XML no que é público; decisão, entrega e falha registradas em `docs/` | `bmad-objectpascal`, `references/estilo-e-documentacao.md` |
 
 ## 4. Referências
 

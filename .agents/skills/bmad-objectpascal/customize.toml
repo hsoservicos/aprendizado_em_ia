@@ -8,6 +8,10 @@ activation_steps_prepend = []
 activation_steps_append = []
 
 persistent_facts = [
+  "Base padrão de Object Pascal: Lazarus com FPC; Delphi quando o código ou o perfil do projeto pedir",
+  "Indentação de 3 espaços em todo código Object Pascal novo",
+  "Defina fronteiras de exceção e donos dos recursos antes de codificar e verifique vazamentos antes de entregar",
+  "Documente a entrega em docs/ e leia docs/perfil-do-projeto.md, se existir",
   "Identifique compilador e versão antes de escrever código Object Pascal",
   "Preserve a codificação (Windows-1252 ou UTF-8 com BOM) e o CRLF de cada fonte editado",
 ]

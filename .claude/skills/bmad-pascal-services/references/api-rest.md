@@ -50,112 +50,112 @@ program Idempotencia;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  {$IFDEF UNIX}cthreads,{$ENDIF}
-  SysUtils, SyncObjs, Generics.Collections;
+   {$IFDEF UNIX}cthreads,{$ENDIF}
+   SysUtils, SyncObjs, Generics.Collections;
 
 type
-  TSituacao = (siNova, siRepetida, siEmAndamento, siConflito);
+   TSituacao = (siNova, siRepetida, siEmAndamento, siConflito);
 
-  TRegistro = record
-    Resumo: string;     // hash do corpo
-    Resposta: string;
-    Concluida: Boolean;
-  end;
+   TRegistro = record
+      Resumo: string;     // hash do corpo
+      Resposta: string;
+      Concluida: Boolean;
+   end;
 
-  TIdempotencia = class
-  private
-    FTrava: TCriticalSection;
-    FItens: TDictionary<string, TRegistro>;
-  public
-    constructor Create;
-    destructor Destroy; override;
-    function Iniciar(const AChave, AResumo: string; out AResposta: string): TSituacao;
-    procedure Concluir(const AChave, AResposta: string);
-  end;
+   TIdempotencia = class
+   private
+      FTrava: TCriticalSection;
+      FItens: TDictionary<string, TRegistro>;
+   public
+      constructor Create;
+      destructor Destroy; override;
+      function Iniciar(const AChave, AResumo: string; out AResposta: string): TSituacao;
+      procedure Concluir(const AChave, AResposta: string);
+   end;
 
 constructor TIdempotencia.Create;
 begin
-  inherited Create;
-  FTrava := TCriticalSection.Create;
-  FItens := TDictionary<string, TRegistro>.Create;
+   inherited Create;
+   FTrava := TCriticalSection.Create;
+   FItens := TDictionary<string, TRegistro>.Create;
 end;
 
 destructor TIdempotencia.Destroy;
 begin
-  FItens.Free;
-  FTrava.Free;
-  inherited;
+   FItens.Free;
+   FTrava.Free;
+   inherited;
 end;
 
 function TIdempotencia.Iniciar(const AChave, AResumo: string; out AResposta: string): TSituacao;
 var
-  Registro: TRegistro;
+   Registro: TRegistro;
 begin
-  AResposta := '';
-  FTrava.Enter;
-  try
-    if not FItens.TryGetValue(AChave, Registro) then
-    begin
-      Registro.Resumo := AResumo;
-      Registro.Resposta := '';
-      Registro.Concluida := False;
-      FItens.Add(AChave, Registro);
-      Result := siNova;
-    end
-    else if Registro.Resumo <> AResumo then
-      Result := siConflito
-    else if not Registro.Concluida then
-      Result := siEmAndamento
-    else
-    begin
-      AResposta := Registro.Resposta;
-      Result := siRepetida;
-    end;
-  finally
-    FTrava.Leave;
-  end;
+   AResposta := '';
+   FTrava.Enter;
+   try
+      if not FItens.TryGetValue(AChave, Registro) then
+      begin
+         Registro.Resumo := AResumo;
+         Registro.Resposta := '';
+         Registro.Concluida := False;
+         FItens.Add(AChave, Registro);
+         Result := siNova;
+      end
+      else if Registro.Resumo <> AResumo then
+         Result := siConflito
+      else if not Registro.Concluida then
+         Result := siEmAndamento
+      else
+      begin
+         AResposta := Registro.Resposta;
+         Result := siRepetida;
+      end;
+   finally
+      FTrava.Leave;
+   end;
 end;
 
 procedure TIdempotencia.Concluir(const AChave, AResposta: string);
 var
-  Registro: TRegistro;
+   Registro: TRegistro;
 begin
-  FTrava.Enter;
-  try
-    if FItens.TryGetValue(AChave, Registro) then
-    begin
-      Registro.Resposta := AResposta;
-      Registro.Concluida := True;
-      FItens.AddOrSetValue(AChave, Registro);
-    end;
-  finally
-    FTrava.Leave;
-  end;
+   FTrava.Enter;
+   try
+      if FItens.TryGetValue(AChave, Registro) then
+      begin
+         Registro.Resposta := AResposta;
+         Registro.Concluida := True;
+         FItens.AddOrSetValue(AChave, Registro);
+      end;
+   finally
+      FTrava.Leave;
+   end;
 end;
 
 procedure Confere(ACondicao: Boolean; const ACaso: string);
 begin
-  if not ACondicao then
-  begin
-    Writeln('falhou: ', ACaso);
-    Halt(1);
-  end;
+   if not ACondicao then
+   begin
+      Writeln('falhou: ', ACaso);
+      Halt(1);
+   end;
 end;
 
 var
-  Chaves: TIdempotencia;
-  Resposta: string;
+   Chaves: TIdempotencia;
+   Resposta: string;
 begin
-  Chaves := TIdempotencia.Create;
-  try
-    Confere(Chaves.Iniciar('k1', 'a', Resposta) = siNova, 'primeira vez');
-    Confere(Chaves.Iniciar('k1', 'a', Resposta) = siEmAndamento, 'concorrente');
-    Chaves.Concluir('k1', '201');
-    Confere((Chaves.Iniciar('k1', 'a', Resposta) = siRepetida) and (Resposta = '201'), 'repetição');
-    Confere(Chaves.Iniciar('k1', 'b', Resposta) = siConflito, 'outro corpo');
-    Writeln('ok');
-  finally
-    Chaves.Free;
-  end;
+   Chaves := TIdempotencia.Create;
+   try
+      Confere(Chaves.Iniciar('k1', 'a', Resposta) = siNova, 'primeira vez');
+      Confere(Chaves.Iniciar('k1', 'a', Resposta) = siEmAndamento, 'concorrente');
+      Chaves.Concluir('k1', '201');
+      Confere((Chaves.Iniciar('k1', 'a', Resposta) = siRepetida) and (Resposta = '201'), 'repetição');
+      Confere(Chaves.Iniciar('k1', 'b', Resposta) = siConflito, 'outro corpo');
+      Writeln('ok');
+   finally
+      Chaves.Free;
+   end;
 end.
 ```

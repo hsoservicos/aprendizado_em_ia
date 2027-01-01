@@ -1,0 +1,394 @@
+# Perguntas do perfil do projeto. Fonte única para a skill bmad-project-profile e
+# para _bmad-output/scripts/project-init-questionnaire.py.
+#
+# Campos: id (estável, nunca reutilize), secao, texto, porque;
+# opcionais: essencial, quando ("novo" | "legado"), pascal (só se o projeto usa
+# Delphi, Lazarus ou FPC), padrao, padrao_delphi (quando só se fala em Delphi),
+# opcoes, multipla (aceita várias opções), evidencia (o que o script detecta).
+#
+# [[especialista]]: quem indicar. tipo: "tecnologia" | "apoio"; entra quando todas
+# as condições presentes valem: pascal, quando, e se (basta um dos pares
+# pergunta = expressão regular casar). Sem "se", entra sempre.
+
+[[pergunta]]
+id = "P01"
+secao = "Identificação"
+texto = "O projeto é novo ou legado?"
+porque = "Define a trilha: no legado, primeiro se entende o que existe."
+essencial = true
+opcoes = ["novo", "legado"]
+evidencia = "tipo"
+
+[[pergunta]]
+id = "P02"
+secao = "Identificação"
+texto = "Qual o nome do projeto?"
+porque = "Identifica os registros."
+
+[[pergunta]]
+id = "P03"
+secao = "Identificação"
+texto = "Que problema o projeto resolve?"
+porque = "É o critério para decidir o que entra e o que fica de fora."
+essencial = true
+
+[[pergunta]]
+id = "P04"
+secao = "Identificação"
+texto = "Quem usa, quantas pessoas ou sistemas?"
+porque = "Muda interface, segurança e capacidade."
+
+[[pergunta]]
+id = "P05"
+secao = "Identificação"
+texto = "Quem decide e aprova?"
+porque = "Dúvidas de escopo precisam de um destino."
+
+[[pergunta]]
+id = "E01"
+secao = "Escopo"
+texto = "O que precisa ser entregue primeiro?"
+porque = "Orienta a primeira história e evita começar pelo acessório."
+essencial = true
+
+[[pergunta]]
+id = "E02"
+secao = "Escopo"
+texto = "O que fica fora do escopo?"
+porque = "Evita trabalho não pedido."
+
+[[pergunta]]
+id = "E03"
+secao = "Escopo"
+texto = "Como saber que ficou pronto?"
+porque = "Vira critério de aceite e teste."
+
+[[pergunta]]
+id = "E04"
+secao = "Escopo"
+texto = "Há restrições de prazo, orçamento ou licença?"
+porque = "Elimina soluções inviáveis antes do desenho."
+
+[[pergunta]]
+id = "L01"
+secao = "Legado"
+texto = "O sistema está em produção? Quem depende dele?"
+porque = "Define o cuidado com cada mudança e o plano de volta."
+essencial = true
+quando = "legado"
+
+[[pergunta]]
+id = "L02"
+secao = "Legado"
+texto = "O fonte está completo e alguém consegue compilar? Onde?"
+porque = "Sem compilar não há como verificar nada."
+essencial = true
+quando = "legado"
+
+[[pergunta]]
+id = "L03"
+secao = "Legado"
+texto = "O que não pode mudar?"
+porque = "Protege integrações, formatos e comportamentos que outros usam."
+essencial = true
+quando = "legado"
+
+[[pergunta]]
+id = "L04"
+secao = "Legado"
+texto = "Que testes existem hoje?"
+porque = "Sem testes, a primeira tarefa é registrar o comportamento atual."
+quando = "legado"
+
+[[pergunta]]
+id = "L05"
+secao = "Legado"
+texto = "Quais os problemas conhecidos (falhas, vazamentos, lentidão)?"
+porque = "Define a linha de base."
+quando = "legado"
+
+[[pergunta]]
+id = "L06"
+secao = "Legado"
+texto = "O objetivo é corrigir, evoluir, modernizar ou migrar?"
+porque = "Cada um tem risco e método diferentes."
+quando = "legado"
+
+[[pergunta]]
+id = "L07"
+secao = "Legado"
+texto = "Converter a indentação existente para 3 espaços?"
+porque = "Reformatar junto com correções esconde a mudança real."
+quando = "legado"
+pascal = true
+padrao = "não: 3 espaços em código novo; converter só em tarefa própria"
+
+[[pergunta]]
+id = "T01"
+secao = "Tecnologia"
+texto = "Quais linguagens e versões?"
+porque = "Define especialistas, sintaxe permitida e ferramentas."
+essencial = true
+evidencia = "stack"
+
+[[pergunta]]
+id = "T02"
+secao = "Tecnologia"
+texto = "IDE e compilador do Object Pascal?"
+porque = "Lazarus (lazarus-ide.org) é a base padrão; Delphi quando o projeto já é Delphi ou precisar dele."
+essencial = true
+pascal = true
+padrao = "Lazarus (FPC)"
+padrao_delphi = "Delphi"
+evidencia = "ide"
+
+[[pergunta]]
+id = "T03"
+secao = "Tecnologia"
+texto = "Em que plataformas vai rodar (Windows, Linux, macOS, móvel, navegador)?"
+porque = "Muda bibliotecas, compilação, testes e implantação."
+essencial = true
+
+[[pergunta]]
+id = "T04"
+secao = "Tecnologia"
+texto = "Que tipos de entrega o projeto tem?"
+porque = "É o que define quais especialistas e cuidados entram."
+essencial = true
+multipla = true
+opcoes = ["aplicação desktop", "API ou microsserviço", "consumo de APIs de terceiros", "serviço ou daemon", "aplicação web", "aplicativo móvel", "biblioteca ou componente", "ferramenta de linha de comando"]
+evidencia = "entregas"
+
+[[pergunta]]
+id = "T05"
+secao = "Tecnologia"
+texto = "Quais frameworks (LCL, VCL, FMX, Horse, Spring, Angular)?"
+porque = "Define a arquitetura de partida."
+
+[[pergunta]]
+id = "T06"
+secao = "Tecnologia"
+texto = "Qual banco de dados e como é acessado?"
+porque = "Afeta transações, concorrência e migrações."
+
+[[pergunta]]
+id = "T07"
+secao = "Tecnologia"
+texto = "Com que sistemas e APIs se integra?"
+porque = "Cada integração é um ponto de falha a tratar."
+
+[[pergunta]]
+id = "T08"
+secao = "Tecnologia"
+texto = "Quais componentes e bibliotecas de terceiros, e com que licença?"
+porque = "Condiciona versão, distribuição e manutenção."
+
+[[pergunta]]
+id = "T09"
+secao = "Tecnologia"
+texto = "Onde se compila e onde roda a integração contínua?"
+porque = "O que não se compila aqui precisa ficar declarado."
+
+[[pergunta]]
+id = "A01"
+secao = "Arquitetura e desempenho"
+texto = "Há necessidade de threads, processamento paralelo ou vários processos?"
+porque = "Precisa ser desenhado no início."
+
+[[pergunta]]
+id = "A02"
+secao = "Arquitetura e desempenho"
+texto = "Qual o volume e o tempo de resposta esperados?"
+porque = "Sem número não há como medir."
+
+[[pergunta]]
+id = "A03"
+secao = "Arquitetura e desempenho"
+texto = "Quanto tempo pode ficar fora do ar?"
+porque = "Define redundância, implantação e volta."
+
+[[pergunta]]
+id = "Q01"
+secao = "Qualidade"
+texto = "Qual a indentação do código Pascal?"
+porque = "Padrão único evita diferenças sem sentido."
+pascal = true
+padrao = "3 espaços"
+evidencia = "indentacao"
+
+[[pergunta]]
+id = "Q02"
+secao = "Qualidade"
+texto = "Qual a codificação e o fim de linha dos fontes?"
+porque = "Regravar errado corrompe acentos sem erro de compilação."
+evidencia = "codificacao"
+
+[[pergunta]]
+id = "Q03"
+secao = "Qualidade"
+texto = "Como tratar e registrar exceções?"
+porque = "Fronteiras e log são decididos antes de codificar."
+padrao = "capturar nas fronteiras, erro genérico ao usuário, detalhe no log"
+
+[[pergunta]]
+id = "Q04"
+secao = "Qualidade"
+texto = "Com que ferramenta verificar vazamentos?"
+porque = "Zero vazamento novo é condição de entrega."
+pascal = true
+padrao = "heaptrc no Lazarus/FPC (UseHeaptrc); ReportMemoryLeaksOnShutdown e FastMM no Delphi"
+
+[[pergunta]]
+id = "Q05"
+secao = "Qualidade"
+texto = "Que testes são obrigatórios e com qual ferramenta?"
+porque = "Define quando uma entrega está pronta."
+essencial = true
+
+[[pergunta]]
+id = "Q06"
+secao = "Qualidade"
+texto = "Há convenções de nomes ou guia de estilo próprio?"
+porque = "O código novo precisa parecer parte do projeto."
+
+[[pergunta]]
+id = "S01"
+secao = "Segurança e dados"
+texto = "Há dados pessoais ou sensíveis?"
+porque = "LGPD: minimização, acesso, retenção e log."
+essencial = true
+
+[[pergunta]]
+id = "S02"
+secao = "Segurança e dados"
+texto = "Como funcionam autenticação e autorização?"
+porque = "Autorização é verificada em cada operação."
+
+[[pergunta]]
+id = "S03"
+secao = "Segurança e dados"
+texto = "Onde ficam os segredos?"
+porque = "Segredo no fonte vaza junto com o repositório."
+padrao = "variáveis de ambiente ou cofre; nunca no fonte"
+
+[[pergunta]]
+id = "S04"
+secao = "Segurança e dados"
+texto = "O que pode ser enviado a ferramentas de IA (código, esquema, dados)?"
+porque = "Os agentes enviam o que leem a um serviço externo."
+essencial = true
+
+[[pergunta]]
+id = "D01"
+secao = "Documentação e processo"
+texto = "Onde ficam a documentação e os registros?"
+porque = "Decisões, entregas e falhas precisam ser achadas depois."
+padrao = "docs/ (decisoes, falhas, registro-de-desenvolvimento.md)"
+
+[[pergunta]]
+id = "D02"
+secao = "Documentação e processo"
+texto = "Em que idioma?"
+porque = "Vale para código, comentários e registros."
+padrao = "Português do Brasil"
+
+[[pergunta]]
+id = "D03"
+secao = "Documentação e processo"
+texto = "Para quem a documentação é escrita e com que nível de experiência?"
+porque = "Define a profundidade das explicações."
+
+[[pergunta]]
+id = "D04"
+secao = "Documentação e processo"
+texto = "Como é o fluxo de git e revisão?"
+porque = "Define branches, revisão e o que o agente pode fazer sozinho."
+padrao = "uma branch por tarefa e revisão por pull request"
+
+[[pergunta]]
+id = "I01"
+secao = "Implantação"
+texto = "Onde e como será implantado?"
+porque = "Muda o desenho de configuração, serviço e atualização."
+
+[[pergunta]]
+id = "I02"
+secao = "Implantação"
+texto = "Como voltar à versão anterior?"
+porque = "Toda publicação precisa de saída."
+
+[[especialista]]
+nome = "bmad-agent-objectpascal"
+tipo = "tecnologia"
+usar_para = "linguagem Object Pascal: memória, exceções, vazamentos, concorrência, codificação"
+motivo = "o projeto usa Object Pascal"
+pascal = true
+
+[[especialista]]
+nome = "bmad-agent-delphi"
+tipo = "tecnologia"
+usar_para = "Delphi 7 ao mais recente: VCL, FMX, dados, integração, migração"
+motivo = "a linguagem ou a IDE é Delphi"
+se = { T01 = "delphi", T02 = "delphi" }
+
+[[especialista]]
+nome = "bmad-agent-pascal-services"
+tipo = "tecnologia"
+usar_para = "APIs REST, serviços e microsserviços em Windows e Linux"
+motivo = "há API, serviço ou consumo de API"
+pascal = true
+se = { T04 = "API|serviço" }
+
+[[especialista]]
+nome = "bmad-agent-java21"
+tipo = "tecnologia"
+usar_para = "Java 21"
+motivo = "o projeto usa Java"
+se = { T01 = "\\bjava\\b" }
+
+[[especialista]]
+nome = "bmad-agent-angular21"
+tipo = "tecnologia"
+usar_para = "Angular 21"
+motivo = "o projeto usa Angular"
+se = { T01 = "angular", T05 = "angular" }
+
+[[especialista]]
+nome = "bmad-agent-analyst"
+tipo = "apoio"
+usar_para = "levantar necessidades e requisitos"
+motivo = "projeto novo"
+quando = "novo"
+
+[[especialista]]
+nome = "bmad-agent-pm"
+tipo = "apoio"
+usar_para = "requisitos do produto (PRD)"
+motivo = "projeto novo"
+quando = "novo"
+
+[[especialista]]
+nome = "bmad-agent-architect"
+tipo = "apoio"
+usar_para = "decisões de arquitetura"
+motivo = "todo projeto"
+
+[[especialista]]
+nome = "bmad-agent-ux-designer"
+tipo = "apoio"
+usar_para = "fluxos e telas"
+motivo = "há interface com o usuário"
+se = { T04 = "desktop|web|móvel" }
+
+[[especialista]]
+nome = "impeccable"
+tipo = "apoio"
+usar_para = "design e auditoria de interface web ou móvel"
+motivo = "há interface web ou móvel"
+se = { T04 = "web|móvel" }
+
+[[especialista]]
+nome = "bmad-agent-dev"
+tipo = "apoio"
+usar_para = "implementar as histórias"
+motivo = "todo projeto"

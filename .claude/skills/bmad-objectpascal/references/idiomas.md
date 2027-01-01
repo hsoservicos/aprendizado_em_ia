@@ -11,31 +11,31 @@ program Propriedade;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  SysUtils, Classes;
+   SysUtils, Classes;
 
 procedure CopiarLinhas;
 var
-  Origem, Destino: TStringList;
-  I: Integer;
+   Origem, Destino: TStringList;
+   I: Integer;
 begin
-  Origem := nil;
-  Destino := nil;
-  try
-    Origem := TStringList.Create;
-    Destino := TStringList.Create;
-    Origem.Add('um');
-    Origem.Add('dois');
-    for I := 0 to Origem.Count - 1 do
-      Destino.Add(UpperCase(Origem[I]));
-    Writeln(Destino.CommaText);
-  finally
-    Destino.Free;
-    Origem.Free;
-  end;
+   Origem := nil;
+   Destino := nil;
+   try
+      Origem := TStringList.Create;
+      Destino := TStringList.Create;
+      Origem.Add('um');
+      Origem.Add('dois');
+      for I := 0 to Origem.Count - 1 do
+         Destino.Add(UpperCase(Origem[I]));
+      Writeln(Destino.CommaText);
+   finally
+      Destino.Free;
+      Origem.Free;
+   end;
 end;
 
 begin
-  CopiarLinhas;
+   CopiarLinhas;
 end.
 ```
 
@@ -50,50 +50,50 @@ program Interfaces;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  SysUtils;
+   SysUtils;
 
 type
-  IRelogio = interface
-    ['{7C1A2B64-3E0B-4B8E-9B0B-2F6F2D9A1C11}']
-    function Agora: TDateTime;
-  end;
+   IRelogio = interface
+      ['{7C1A2B64-3E0B-4B8E-9B0B-2F6F2D9A1C11}']
+      function Agora: TDateTime;
+   end;
 
-  TRelogioFixo = class(TInterfacedObject, IRelogio)
-  private
-    FValor: TDateTime;
-  public
-    constructor Create(AValor: TDateTime);
-    destructor Destroy; override;
-    function Agora: TDateTime;
-  end;
+   TRelogioFixo = class(TInterfacedObject, IRelogio)
+   private
+      FValor: TDateTime;
+   public
+      constructor Create(AValor: TDateTime);
+      destructor Destroy; override;
+      function Agora: TDateTime;
+   end;
 
 constructor TRelogioFixo.Create(AValor: TDateTime);
 begin
-  inherited Create;
-  FValor := AValor;
+   inherited Create;
+   FValor := AValor;
 end;
 
 destructor TRelogioFixo.Destroy;
 begin
-  Writeln('liberado');
-  inherited;
+   Writeln('liberado');
+   inherited;
 end;
 
 function TRelogioFixo.Agora: TDateTime;
 begin
-  Result := FValor;
+   Result := FValor;
 end;
 
 procedure Usar;
 var
-  Relogio: IRelogio;  // tipo interface, nunca TRelogioFixo
+   Relogio: IRelogio;  // tipo interface, nunca TRelogioFixo
 begin
-  Relogio := TRelogioFixo.Create(EncodeDate(2027, 1, 1));
-  Writeln(FormatDateTime('yyyy"-"mm"-"dd', Relogio.Agora));
+   Relogio := TRelogioFixo.Create(EncodeDate(2027, 1, 1));
+   Writeln(FormatDateTime('yyyy"-"mm"-"dd', Relogio.Agora));
 end;
 
 begin
-  Usar;
+   Usar;
 end.
 ```
 
@@ -111,28 +111,28 @@ program Excecoes;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  SysUtils;
+   SysUtils;
 
 type
-  ESaldoInsuficiente = class(Exception);
+   ESaldoInsuficiente = class(Exception);
 
 procedure Debitar(var ASaldo: Currency; AValor: Currency);
 begin
-  if AValor > ASaldo then
-    raise ESaldoInsuficiente.CreateFmt('saldo insuficiente para %s', [CurrToStr(AValor)]);
-  ASaldo := ASaldo - AValor;
+   if AValor > ASaldo then
+      raise ESaldoInsuficiente.CreateFmt('saldo insuficiente para %s', [CurrToStr(AValor)]);
+   ASaldo := ASaldo - AValor;
 end;
 
 var
-  Saldo: Currency;
+   Saldo: Currency;
 begin
-  Saldo := 10;
-  try
-    Debitar(Saldo, 50);
-  except
-    on E: ESaldoInsuficiente do
-      Writeln(E.Message);
-  end;
+   Saldo := 10;
+   try
+      Debitar(Saldo, 50);
+   except
+      on E: ESaldoInsuficiente do
+         Writeln(E.Message);
+   end;
 end.
 ```
 
@@ -145,20 +145,20 @@ program Genericos;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  SysUtils, Generics.Collections;
+   SysUtils, Generics.Collections;
 
 var
-  Estoque: TDictionary<string, Integer>;
-  Quantidade: Integer;
+   Estoque: TDictionary<string, Integer>;
+   Quantidade: Integer;
 begin
-  Estoque := TDictionary<string, Integer>.Create;
-  try
-    Estoque.AddOrSetValue('caneta', 3);
-    if Estoque.TryGetValue('caneta', Quantidade) then
-      Writeln(Quantidade);
-  finally
-    Estoque.Free;
-  end;
+   Estoque := TDictionary<string, Integer>.Create;
+   try
+      Estoque.AddOrSetValue('caneta', 3);
+      if Estoque.TryGetValue('caneta', Quantidade) then
+         Writeln(Quantidade);
+   finally
+      Estoque.Free;
+   end;
 end.
 ```
 
@@ -174,3 +174,5 @@ end.
 - `TThread` com `FreeOnTerminate = True` não permite guardar a referência depois de iniciar.
 - Acesso à interface gráfica só pela thread principal (`Synchronize` ou `Queue`).
 - Proteja estado compartilhado com `TCriticalSection` ou `TMonitor` (2009+) dentro de `try ... finally`.
+
+Padrões completos, com exemplos: `concorrencia.md`.

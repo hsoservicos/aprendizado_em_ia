@@ -1,0 +1,6 @@
+# Padrão do projeto para Object Pascal: 3 espaços por nível, sem tabulação.
+# A IDE do Delphi pode ignorar este arquivo: ajuste também "Block indent" = 3.
+[*.{pas,pp,dpr,dpk,lpr,inc}]
+indent_style = space
+indent_size = 3
+tab_width = 3

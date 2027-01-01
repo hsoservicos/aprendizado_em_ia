@@ -17,10 +17,10 @@ Botao.Parent := PainelAcoes;     // sem Parent, não aparece
 ```pascal
 Form := TFormCliente.Create(nil);
 try
-  if Form.ShowModal = mrOk then
-    Gravar(Form.Cliente);
+   if Form.ShowModal = mrOk then
+      Gravar(Form.Cliente);
 finally
-  Form.Free;
+   Form.Free;
 end;
 ```
 

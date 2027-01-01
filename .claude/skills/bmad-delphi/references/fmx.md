@@ -20,17 +20,17 @@ Disponível a partir do XE2. Os trechos desta página são **só Delphi** e não
 
 ```pascal
 TTask.Run(
-  procedure
-  var
-    Dados: string;
-  begin
-    Dados := BuscarDados;          // fora da thread principal
-    TThread.Queue(nil,
-      procedure
-      begin
-        MemoSaida.Text := Dados;   // interface só aqui
-      end);
-  end);
+   procedure
+   var
+      Dados: string;
+   begin
+      Dados := BuscarDados;          // fora da thread principal
+      TThread.Queue(nil,
+         procedure
+         begin
+            MemoSaida.Text := Dados;   // interface só aqui
+         end);
+   end);
 ```
 
 Garanta que o formulário ainda existe quando a tarefa terminar. No mobile, diálogos modais não bloqueiam: use `FMX.DialogService` com callback.
@@ -40,7 +40,7 @@ Garanta que o formulário ainda existe quando a tarefa terminar. No mobile, diá
 ```pascal
 var Clip: IFMXClipboardService;
 if TPlatformServices.Current.SupportsPlatformService(IFMXClipboardService, Clip) then
-  Clip.SetClipboard(Texto);
+   Clip.SetClipboard(Texto);
 ```
 
 ## Permissões no Android
@@ -51,15 +51,15 @@ A API `System.Permissions` existe a partir do 10.3, e os tipos do callback mudar
 uses System.Permissions, System.Types, Androidapi.JNI.Os, Androidapi.Helpers;
 
 PermissionsService.RequestPermissions(
-  [JStringToString(TJManifest_permission.JavaClass.CAMERA)],
-  procedure(const APermissions: {$IF CompilerVersion >= 35.0}TClassicStringDynArray{$ELSE}TArray<string>{$ENDIF};
-    const AGrantResults: {$IF CompilerVersion >= 35.0}TClassicPermissionStatusDynArray{$ELSE}TArray<TPermissionStatus>{$ENDIF})
-  begin
-    if (Length(AGrantResults) = 1) and (AGrantResults[0] = TPermissionStatus.Granted) then
-      AbrirCamera
-    else
-      AvisarPermissaoNegada;
-  end);
+   [JStringToString(TJManifest_permission.JavaClass.CAMERA)],
+   procedure(const APermissions: {$IF CompilerVersion >= 35.0}TClassicStringDynArray{$ELSE}TArray<string>{$ENDIF};
+      const AGrantResults: {$IF CompilerVersion >= 35.0}TClassicPermissionStatusDynArray{$ELSE}TArray<TPermissionStatus>{$ENDIF})
+   begin
+      if (Length(AGrantResults) = 1) and (AGrantResults[0] = TPermissionStatus.Granted) then
+         AbrirCamera
+      else
+         AvisarPermissaoNegada;
+   end);
 ```
 
 Além do pedido em execução, marque a permissão em *Project Options > Uses Permissions*. No iOS, preencha as descrições de uso (`NS...UsageDescription`) em *Version Info*.

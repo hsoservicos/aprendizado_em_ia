@@ -56,59 +56,59 @@ program ValidacaoDeToken;
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  SysUtils, DateUtils;
+   SysUtils, DateUtils;
 
 // O tempo não depende do conteúdo; apenas o tamanho pode vazar.
 function IguaisTempoConstante(const A, B: TBytes): Boolean;
 var
-  I, Diferenca: Integer;
+   I, Diferenca: Integer;
 begin
-  if Length(A) <> Length(B) then
-    Exit(False);
-  Diferenca := 0;
-  for I := 0 to High(A) do
-    Diferenca := Diferenca or (A[I] xor B[I]);
-  Result := Diferenca = 0;
+   if Length(A) <> Length(B) then
+      Exit(False);
+   Diferenca := 0;
+   for I := 0 to High(A) do
+      Diferenca := Diferenca or (A[I] xor B[I]);
+   Result := Diferenca = 0;
 end;
 
 function AgoraUtcUnix: Int64;
 begin
-  {$IFDEF FPC}
-  Result := DateTimeToUnix(LocalTimeToUniversal(Now));
-  {$ELSE}
-  Result := DateTimeToUnix(Now, False); // False: a entrada está em hora local
-  {$ENDIF}
+   {$IFDEF FPC}
+   Result := DateTimeToUnix(LocalTimeToUniversal(Now));
+   {$ELSE}
+   Result := DateTimeToUnix(Now, False); // False: a entrada está em hora local
+   {$ENDIF}
 end;
 
 function ClaimsDeTempoValidos(AExp, ANbf, AAgora, ATolerancia: Int64): Boolean;
 begin
-  if AExp <= 0 then
-    Exit(False); // sem exp: recusa
-  if AAgora >= AExp + ATolerancia then
-    Exit(False);
-  Result := (ANbf <= 0) or (AAgora + ATolerancia >= ANbf);
+   if AExp <= 0 then
+      Exit(False); // sem exp: recusa
+   if AAgora >= AExp + ATolerancia then
+      Exit(False);
+   Result := (ANbf <= 0) or (AAgora + ATolerancia >= ANbf);
 end;
 
 procedure Confere(ACondicao: Boolean; const ACaso: string);
 begin
-  if not ACondicao then
-  begin
-    Writeln('falhou: ', ACaso);
-    Halt(1);
-  end;
+   if not ACondicao then
+   begin
+      Writeln('falhou: ', ACaso);
+      Halt(1);
+   end;
 end;
 
 var
-  Agora: Int64;
+   Agora: Int64;
 begin
-  Agora := AgoraUtcUnix;
-  Confere(ClaimsDeTempoValidos(Agora + 300, 0, Agora, 30), 'válido');
-  Confere(not ClaimsDeTempoValidos(Agora - 60, 0, Agora, 30), 'expirado');
-  Confere(not ClaimsDeTempoValidos(0, 0, Agora, 30), 'sem exp');
-  Confere(not ClaimsDeTempoValidos(Agora + 600, Agora + 300, Agora, 30), 'ainda não vale');
-  Confere(IguaisTempoConstante(TBytes.Create(1, 2), TBytes.Create(1, 2)), 'iguais');
-  Confere(not IguaisTempoConstante(TBytes.Create(1, 2), TBytes.Create(1, 3)), 'diferentes');
-  Writeln('ok');
+   Agora := AgoraUtcUnix;
+   Confere(ClaimsDeTempoValidos(Agora + 300, 0, Agora, 30), 'válido');
+   Confere(not ClaimsDeTempoValidos(Agora - 60, 0, Agora, 30), 'expirado');
+   Confere(not ClaimsDeTempoValidos(0, 0, Agora, 30), 'sem exp');
+   Confere(not ClaimsDeTempoValidos(Agora + 600, Agora + 300, Agora, 30), 'ainda não vale');
+   Confere(IguaisTempoConstante(TBytes.Create(1, 2), TBytes.Create(1, 2)), 'iguais');
+   Confere(not IguaisTempoConstante(TBytes.Create(1, 2), TBytes.Create(1, 3)), 'diferentes');
+   Writeln('ok');
 end.
 ```
 

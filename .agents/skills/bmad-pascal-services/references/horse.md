@@ -23,7 +23,7 @@ Comece pelo *provider* padrão e troque apenas com medição. Provedores externo
 
 ## Concorrência: meça
 
-- Indy e fphttpserver atendem requisições em *threads*: todo estado compartilhado precisa de proteção.
+- Indy e fphttpserver atendem requisições em *threads*: todo estado compartilhado precisa de proteção (`bmad-objectpascal`, `references/concorrencia.md`).
 - **epoll em FPC executa os *handlers* na *thread* de I/O** (a unit define `HORSE_EPOLL_SYNCHRONOUS`), e `PipelineWorkerThreads` só vale no Delphi. Medido em máquina de 2 CPUs: N requisições de 1 s levaram N segundos no epoll e 1 s no *provider* padrão. Não faça I/O bloqueante em epoll no FPC.
 - IOCP, HTTP.sys e provedores externos não foram medidos aqui.
 
@@ -56,57 +56,57 @@ program ServicoBase;
 {$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 {$IFDEF MSWINDOWS}{$APPTYPE CONSOLE}{$ENDIF}
 uses
-  {$IFDEF UNIX}cthreads, BaseUnix,{$ENDIF}
-  SysUtils, Horse;
+   {$IFDEF UNIX}cthreads, BaseUnix,{$ENDIF}
+   SysUtils, Horse;
 
 const
-  LimiteCorpo = 1024 * 1024;
+   LimiteCorpo = 1024 * 1024;
 
 // RFC 9457: corpo de erro sem detalhe interno. Os textos são constantes do
 // próprio serviço; texto vindo de fora exige a biblioteca JSON, não Format.
 procedure Problema(Res: THorseResponse; AStatus: Integer; const ATitulo: string);
 begin
-  Res.Status(AStatus)
-     .Send(Format('{"type":"about:blank","title":"%s","status":%d}', [ATitulo, AStatus]))
-     .ContentType('application/problem+json');
+   Res.Status(AStatus)
+      .Send(Format('{"type":"about:blank","title":"%s","status":%d}', [ATitulo, AStatus]))
+      .ContentType('application/problem+json');
 end;
 
 procedure Vivo(Req: THorseRequest; Res: THorseResponse);
 begin
-  Res.Send('ok');
+   Res.Send('ok');
 end;
 
 procedure Pronto(Req: THorseRequest; Res: THorseResponse);
 begin
-  // acrescente aqui as dependências sem as quais o serviço não atende
-  if THorse.IsShuttingDown then
-    Problema(Res, 503, 'Encerrando')
-  else
-    Res.Send('ok');
+   // acrescente aqui as dependências sem as quais o serviço não atende
+   if THorse.IsShuttingDown then
+      Problema(Res, 503, 'Encerrando')
+   else
+      Res.Send('ok');
 end;
 
 {$IFDEF UNIX}
 procedure AoEncerrar(Sinal: LongInt); cdecl;
 begin
-  THorse.StopListenGraceful(10000);
+   THorse.StopListenGraceful(10000);
 end;
 {$ENDIF}
 
 var
-  Porta: Integer;
+   Porta: Integer;
 begin
-  Porta := StrToIntDef(GetEnvironmentVariable('PORT'), 9000);
-  {$IFDEF UNIX}
-  FpSignal(SIGTERM, @AoEncerrar);
-  FpSignal(SIGINT, @AoEncerrar);
-  {$ENDIF}
+   Porta := StrToIntDef(GetEnvironmentVariable('PORT'), 9000);
+   {$IFDEF UNIX}
+   FpSignal(SIGTERM, @AoEncerrar);
+   FpSignal(SIGINT, @AoEncerrar);
+   {$ENDIF}
 
-  THorse.MaxBodySize := LimiteCorpo; // só epoll e IOCP; ver "Limites"
-  THorse.Get('/health/live', Vivo);
-  THorse.Get('/health/ready', Pronto);
+   THorse.MaxBodySize := LimiteCorpo; // só epoll e IOCP; ver "Limites"
+   THorse.Get('/health/live', Vivo);
+   THorse.Get('/health/ready', Pronto);
 
-  // atrás de proxy reverso: escute só no loopback
-  THorse.Listen(Porta, '127.0.0.1');
+   // atrás de proxy reverso: escute só no loopback
+   THorse.Listen(Porta, '127.0.0.1');
 end.
 ```
 

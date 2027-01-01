@@ -2,7 +2,7 @@
 
 Claude Code's entry point for this repository. It is the Claude Code counterpart
 of `AGENTS.md` (which OpenCode reads). **Both coding agents are first-class here**
-and share one source of truth, the same 72 skills (60 BMAD + 1 Impeccable + 11 Riaworks
+and share one source of truth, the same 73 skills (61 BMAD + 1 Impeccable + 11 Riaworks
 Waves), and the same tooling.
 
 @AGENTS.md
@@ -14,7 +14,7 @@ Waves), and the same tooling.
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` → imports `AGENTS.md` |
-| BMAD skills | `.agents/skills/` (72) via `.opencode/commands/*.md` | `.claude/skills/` (72), auto-discovered |
+| BMAD skills | `.agents/skills/` (73) via `.opencode/commands/*.md` | `.claude/skills/` (73), auto-discovered |
 | Slash commands | `/bmad-*`, `/impeccable`, `/waves-*` (command files) | `/bmad-*`, `/impeccable`, `/waves-*` (native skill discovery) |
 | Waves orchestrator | profile `opencode-http` (hookless HTTP/SSE) | hooks in `.claude/settings.json` (`waves relay <Event>`) + `.claude/agents/waves-agent.md` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
