@@ -79,6 +79,7 @@ class AdotarBase(unittest.TestCase):
         linhas = self.ler(".gitignore").splitlines()
         self.assertEqual(linhas[0], "dist/")
         self.assertIn("_bmad/render/", linhas)
+        self.assertIn("**/skills/asd-ste100/references/*.pdf", linhas)
 
     def test_avisa_quando_o_claude_md_nao_importa_o_agents_md(self):
         (self.projeto / "CLAUDE.md").write_text("# equipe\n", encoding="utf-8")

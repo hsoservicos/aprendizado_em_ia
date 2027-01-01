@@ -33,7 +33,7 @@ CONFIGURACOES = (
 MARCA = "# BMad: arquivos locais desta máquina"
 IGNORAR = (
     MARCA, ".claude/settings.local.json", ".claude/worktrees/", "_bmad/render/",
-    "**/skills/impeccable/scripts/bin/", ".bmad-loop/runs/", ".bmad-loop/cache/",
+    "**/skills/impeccable/scripts/bin/", "**/skills/asd-ste100/references/*.pdf", ".bmad-loop/runs/", ".bmad-loop/cache/",
     ".bmad-loop/policy.toml", "__pycache__/",
 )
 

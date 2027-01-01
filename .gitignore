@@ -77,3 +77,6 @@ _bmad-output/samba-rede-local/
 .bmad-loop/runs/
 .bmad-loop/cache/
 .bmad-loop/policy.toml
+
+# Norma ASD-STE100: é da ASD, gratuita a pedido, não pode ser redistribuída
+**/skills/asd-ste100/references/*.pdf

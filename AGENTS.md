@@ -88,6 +88,12 @@ tipo (novo ou legado), linguagens, IDE, entregas, restrições e especialistas i
    **[Lazarus](https://www.lazarus-ide.org/)** com Free Pascal. Delphi quando o código
    já é Delphi ou o perfil pedir. Indentação de 3 espaços.
 
+## Explicações claras (ASD-STE100)
+
+Quando o usuário pedir "explica em ASD", "modo ASD" ou quiser uma explicação curta e fácil de
+conferir, ou um diagrama, página ou vídeo explicativo, use a skill `asd-ste100`. Em português é
+uma adaptação, não conformidade com a norma.
+
 ## Licenciamento — só livre ou open source
 
 Vale para os agentes, os especialistas e as aplicações, salvo se o perfil do projeto (`S05`)

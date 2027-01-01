@@ -80,6 +80,7 @@ for ads and training. Command mapping between versions: [`AGENTS.md`](AGENTS.md)
 | Java 21 | `/bmad-agent-java21` |
 | Windows terminal | `/bmad-agent-windows` |
 | Linux terminal | `/bmad-agent-linux` |
+| Clear explanations, diagrams and videos in the [ASD-STE100](.claude/skills/asd-ste100/references/processo.md) style | `/asd-ste100` |
 
 ## Before you rely on it
 
