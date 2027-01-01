@@ -10,6 +10,10 @@
 
 ---
 
+> **La versión de BMad cambia según el agente.** Claude Code (principal) usa la **7.3.0**;
+> OpenCode y FreeBuff usan la **6.12.4**. Nunca ejecute el instalador de la v6 dentro de
+> este repositorio. Vea [`AGENTS.md`](AGENTS.md#versões-do-bmad-por-agente--leia-primeiro).
+
 ## Resumen
 
 BMAD Method (Breakthrough Method for Agile Development) es un framework de desarrollo impulsado por IA que integra agentes especializados y skills en su flujo de trabajo. Este proyecto proporciona un ambiente completo para desarrollo ágil con asistentes de IA, con soporte de **deploy mediante Coolify** para infraestructura PaaS self-hosted.
@@ -40,7 +44,7 @@ Pre-flight (hágalo una vez, en este orden):
 |---|------|---------|
 | 0 | Instalar toolchain + ambos agentes | `./_bmad-output/scripts/install-linux.sh --project-dir "$PWD"` |
 | 1 | Obtener el repo + rama de trabajo | `git clone … && cd … && git checkout -b feat/setup` |
-| 2 | Instalar/actualizar BMAD | `npx bmad-method@6.12.4 install` |
+| 2 | Instalar/actualizar BMAD | `npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code` |
 | 3 | Verificar toolchain, ambos agentes y RTK | `diff -rq .agents/skills .claude/skills && rtk init --show` |
 | 4 | Configurar el proyecto | editar `_bmad/custom/config.toml` + `_bmad/config.user.toml` |
 | 5 | Abrir un agente y orientarse | `opencode` o `claude` → `/bmad-help` |
@@ -103,7 +107,7 @@ powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps
 
 ```bash
 # Instalar BMAD Method (regenera los dos árboles de skills + comandos OpenCode)
-npx bmad-method@6.12.4 install
+npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code
 
 # Conectar RTK a ambos agentes (por máquina)
 rtk init -g --auto-patch --opencode
@@ -119,21 +123,18 @@ opencode        # o: claude
 
 ## Agentes de Codificación
 
-Este proyecto está configurado para **dos agentes de codificación intercambiables**.
-Cada skill, comando y herramienta funciona igual en ambos.
+**Claude Code es el agente principal** y usa un BMad más nuevo que los demás.
 
-| Aspecto | OpenCode | Claude Code |
+| Aspecto | OpenCode (y FreeBuff) | Claude Code |
 |---------|----------|-------------|
-| Instrucciones | `AGENTS.md` | `CLAUDE.md` (importa `AGENTS.md`) |
-| Skills (77) | `.agents/skills/` + `.opencode/commands/*.md` | `.claude/skills/` (descubrimiento nativo) |
-| Invocación | `/bmad-help`, `/bmad-build`, … | `/bmad-help`, `/bmad-build`, … |
-| Allow-list de herramientas | `PATH` del shell | `.claude/settings.json` → `permissions.allow` |
-| Compresión de tokens RTK | `~/.config/opencode/plugins/rtk.ts` | hook `PreToolUse` en `.claude/settings.json` (`rtk hook claude`) |
-| Referencia RTK | — | `.claude/RTK.md` |
+| BMad | 6.12.4 | 7.3.0 |
+| Skills | `.agents/skills/` (77) | `.claude/skills/` (45) |
+| Empezar con | `/bmad-help` | `/bmad` |
+| Loop sin supervisión | no hay | `bmad-loop` (experimental) |
 
-`.agents/skills/` y `.claude/skills/` se mantienen idénticas byte a byte;
-`npx bmad-method@6.12.4 install` regenera ambas. Un comando conecta RTK a los dos
-agentes en una máquina nueva: `rtk init -g --auto-patch --opencode`.
+Los dos árboles de skills son distintos a propósito. Detalles y equivalencia de comandos al
+inicio de [`AGENTS.md`](AGENTS.md). RTK en una máquina nueva:
+`rtk init -g --auto-patch --opencode`.
 
 ---
 
@@ -143,7 +144,7 @@ agentes en una máquina nueva: `rtk init -g --auto-patch --opencode`.
 <raiz-do-projeto>/
 ├── .agents/skills/          # 77 skills BMAD (OpenCode)
 ├── .claude/                 # Integración Claude Code
-│   ├── skills/              # 77 skills BMAD (espejo idéntico)
+│   ├── skills/              # 45 skills (BMad 7)
 │   ├── settings.json        # allow-list de herramientas + hook RTK PreToolUse
 │   └── RTK.md               # referencia de comandos RTK para el agente
 ├── .opencode/commands/      # 77 wrappers de comando OpenCode
@@ -185,6 +186,8 @@ agentes en una máquina nueva: `rtk init -g --auto-patch --opencode`.
 ---
 
 ## Skills BMAD (77 Total)
+
+> La lista siguiente es la de BMad 6 (`.agents/skills/`). Claude Code usa los nombres de BMad 7.
 
 > 65 `bmad-*` + 1 `impeccable` + 11 `waves-*` (Riaworks Waves — ver `AGENTS.md`). Ambos agentes exponen las mismas 77.
 
@@ -396,7 +399,7 @@ detallado y autoritativo (versiones, rutas, historial) es
 
 | Archivo | Qué es |
 |---------|--------|
-| `_bmad-output/scripts/install-linux.sh` (v1.1.0) | Setup Linux/Ubuntu de una vez: toolchain + ambos agentes + `npx bmad-method@6.12.4 install` + RTK en ambos agentes + comprobaciones de paridad. |
+| `_bmad-output/scripts/install-linux.sh` (v1.1.0) | Setup Linux/Ubuntu de una vez: toolchain + ambos agentes + `npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code` + RTK en ambos agentes + comprobaciones de paridad. |
 | `_bmad-output/scripts/install-windows.ps1` (v1.1.0) | Lo mismo para Windows 10/11 (PowerShell como Administrador). |
 | `_bmad-output/scripts/README.md` | Cómo ejecutar los scripts, pasos post-instalación, troubleshooting, desinstalación. |
 | `_bmad-output/scripts/test-local.sh` | Validación/dry-run local del flujo de instalación. |
@@ -443,7 +446,7 @@ detallado y autoritativo (versiones, rutas, historial) es
 | **CrewAI** | 1.15.56 | `~/.local/bin/crewai` | Construir productos con agentes de IA (no integrado con BMad) | `orchestrators-guide.md` |
 | **OpenCode** | v2.2.6 | `~/.opencode/bin/opencode` | Agente de codificación — lee `AGENTS.md`, `.opencode/commands/`, `.agents/skills/` | `AGENTS.md` |
 | **Claude Code** | 2.1.319 | `~/.local/bin/claude` | Agente de codificación — lee `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `CLAUDE.md` |
-| **BMAD Method** | 6.12.4 | `_bmad/` | El framework — 77 skills, ciclo de 5 fases, agentes de tecnología | `AGENTS.md`, `tools-registry.md` §2 |
+| **BMAD Method** | 7.3.0 (Claude Code) · 6.12.4 | `_bmad/` | El framework — 77 skills, ciclo de 5 fases, agentes de tecnología | `AGENTS.md`, `tools-registry.md` §2 |
 | **Riaworks Waves** | 3.6.12.4 | `~/.local/bin/waves` (uv tool) + 11 skills `waves-*` | Bucle de build autónomo + paralelismo por épica sobre BMAD (requiere `tmux`; bundle vendorizado en `_bmad-output/vendor/`) | `AGENTS.md` → *Riaworks Waves*, `tools-registry.md` §3.6 |
 
 ### 9. "Quiero… → lea esto"
@@ -578,7 +581,7 @@ uv run _bmad/scripts/render_skill.py \
 
 ```bash
 # Actualizar BMAD Method
-npx bmad-method@6.12.4 install
+npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code
 
 # Actualizar herramientas
 npm update -g opencode @anthropic-ai/claude-code
@@ -593,7 +596,7 @@ npm update -g opencode @anthropic-ai/claude-code
 - **Issues**: Abra una issue en el repositorio del proyecto
 - **BMAD Method**: https://github.com/bmadmethod/bmad-method — el framework
   (77 skills, ciclo de vida de 5 fases, agentes de tecnología); instalado en
-  `_bmad/`, actualizado con `npx bmad-method@6.12.4 install`
+  `_bmad/`, actualizado con `npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code`
 - **CrewAI**: https://github.com/crewAIInc/crewAI · docs https://docs.crewai.com
   — framework independiente para productos con agentes de IA; vea
   [`_bmad-output/orchestrators-guide.md`](_bmad-output/orchestrators-guide.md)

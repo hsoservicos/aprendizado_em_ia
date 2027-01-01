@@ -543,6 +543,22 @@ cliente, nem em pasta com `.env`, chaves ou senhas, sem autorização de quem re
 pelos dados. Confira o aviso no seletor de modelo e
 <https://freebuff.com/privacy-policy> (consulta em 2027-01-01).
 
+### 3.9 BMad 7.3.0 e bmad-loop — só no Claude Code (2027-01-01)
+
+| Item | Valor |
+|------|-------|
+| BMad no Claude Code | 7.3.0 (módulos Core Tools, Method, Loop), `.claude/skills/` |
+| BMad nos demais agentes | 6.12.4, `.agents/skills/` com scripts em `_bmad/v6/scripts/` |
+| bmad-loop | ramo `main`, commit `1bb0c431bc7c` (não lançado), `uv tool install` |
+| Instalação v7 | `npx bmad-method@7.3.0 install --modules method,bmad-loop --tools claude-code` + `bmad setup` |
+| Removido do Claude | 32 skills aposentadas pela v7 e as 11 `waves-*` (continuam em `.agents/`) |
+| Não executado | limpeza `migrate_v6.py --clean` e `bmad migrate` (não há planejamento a migrar) |
+
+**Como voltar:** reverter o commit da atualização no Git e `uv tool uninstall bmad-loop`.
+
+As seções 3.6 e anteriores que descrevem o Waves e o BMad 6.12.4 valem só para os demais
+agentes e para projetos que continuam na v6.
+
 ## 4. RTK (Rust Token Killer)
 
 ### 4.1 RTK Binary
@@ -765,6 +781,7 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | 2027-01-01 | MCP do GitHub | Ligado ao Claude Code em somente leitura, com credencial do `gh` (sem token em arquivo); desativado no OpenCode. Ver §3.7 | Hsantos |
 | 2027-01-01 | FreeBuff (agente secundário) e lançador do OpenCode | Registro do que o FreeBuff 0.2.40 lê e dos limites de dados; `opencode-github.sh`. Ver §3.7 e §3.8 | Hsantos |
 | 2027-01-01 | Auditoria dos orquestradores | Waves incompatível com OpenCode 2.x; CrewAI sem integração real; `orchestrators-guide.md` | Hsantos |
+| 2027-01-01 | BMad 7.3.0 + bmad-loop (só Claude Code) | Demais agentes na 6.12.4. Ver §3.9 | Hsantos |
 | 2027-01-01 | Impeccable 4.8.2 → 4.13.22 | `npx impeccable@4.13.22 install -y --providers=claude,opencode --scope=project --force`; re-espelhado para `.agents/skills/` | Claude Code |
 | 2027-01-01 | Superpowers (OpenCode) 7.0.2 → 7.1.0 | tag `#v7.1.0` em `.opencode/opencode.json`; Claude Code segue em 7.0.2 (marketplace oficial) | Claude Code |
 | 2027-01-01 | Scripts de instalação | BMAD 6.11.0 → 6.12.4; pacote npm do OpenCode corrigido para `@opencode/cli` | Claude Code |

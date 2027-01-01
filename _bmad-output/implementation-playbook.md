@@ -1,5 +1,9 @@
 # Manual de Implementação — Passo a Passo para Projetos Novos e Legados
 
+> ⚠️ **Os comandos BMad deste documento são os da v6 (6.12.4)**, usados por OpenCode e
+> FreeBuff. No Claude Code (BMad 7.3.0) use a tabela de equivalência no topo do
+> [`AGENTS.md`](../AGENTS.md) e **não rode o instalador da v6 nesta base**.
+
 **Versão**: 1.2.0
 **Data**: 2026-10-07
 **Autor**: Hsantos

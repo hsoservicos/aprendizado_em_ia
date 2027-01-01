@@ -19,7 +19,7 @@ PYTHON_MIN_VERSION="3.10"
 UV_VERSION="0.12.9"
 RTK_VERSION="0.47.0"
 RIPGREP_VERSION="14.1.1"
-BMAD_VERSION="6.12.4"  # fixado: o 7.x é incompatível com o Riaworks Waves
+BMAD_VERSION="${BMAD_VERSION:-7.3.0}"  # 7.x só para o Claude Code; 6.12.4 para os demais agentes
 
 # ─── Colors ────────────────────────────────────────────────────────
 RED='\033[0;31m'
@@ -286,7 +286,12 @@ if [ -d "_bmad" ]; then
     log_info "BMAD already installed"
 else
     log_info "Installing BMAD Method..."
-    npx "bmad-method@${BMAD_VERSION}" install
+    case "$BMAD_VERSION" in
+        6.*) npx "bmad-method@${BMAD_VERSION}" install ;;
+        *)   npx "bmad-method@${BMAD_VERSION}" install -m method,bmad-loop -t claude-code -y
+             log_info "Claude Code: diga 'bmad setup' no agente para concluir."
+             log_info "Projeto só com OpenCode/FreeBuff? Use BMAD_VERSION=6.12.4. Uma versão por projeto." ;;
+    esac
 fi
 
 # ─── Phase 11: Project Structure ──────────────────────────────────
@@ -429,7 +434,7 @@ echo ".opencode/commands/:          ${COMMANDS_COUNT}"
 if diff -rq .agents/skills .claude/skills >/dev/null 2>&1; then
     log_success "Skill trees identical across both agents"
 else
-    log_warn "Skill trees diverged — run: npx bmad-method@6.12.4 install"
+    log_info "Árvores diferentes: esperado quando o Claude Code está no BMad 7 e os demais no 6."
 fi
 
 echo ""
