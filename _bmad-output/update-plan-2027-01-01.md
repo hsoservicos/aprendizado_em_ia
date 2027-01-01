@@ -1,7 +1,11 @@
 # Plano de Atualizações e Correções — 2027-01-01
 
 > **Para agentes:** executar item a item (`superpowers:executing-plans`), marcando os checkboxes.
-> Base: [`audit-report-2027-01-01.md`](audit-report-2027-01-01.md). Nada aqui foi aplicado.
+> Base: [`audit-report-2027-01-01.md`](audit-report-2027-01-01.md).
+> **Estado:** em 2027-01-01 foram aplicados A1, B2, C1–C4, C7 e a CLI do C8 (seção 11 do relatório).
+> O C5 foi executado sem mudança (a 7.1.0 ainda não está no marketplace; segue 7.0.2). Itens sem
+> marca continuam pendentes, inclusive verificações. Cópias dos binários antigos:
+> `~/.local/share/tool-backups/2027-01-01/`.
 
 **Goal:** corrigir os defeitos achados na auditoria e levar as ferramentas às versões seguras.
 
@@ -38,7 +42,7 @@ atrás. Majors bloqueadas ficam registradas com o gatilho para reavaliar.
 
 ### A1. Recuperar o `.env` do relay
 
-- [ ] Executar na raiz do checkout principal:
+- [x] Executar na raiz do checkout principal:
 
 ```bash
 cd /home/hsantos/aprendizado_em_ia/coolify-tg-relay
@@ -48,7 +52,7 @@ cut -d= -f1 .env        # confere só os nomes
 git check-ignore .env   # deve imprimir ".env"
 ```
 
-- [ ] Conferir que há `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `HOOK_SECRET`, `COOLIFY_API_TOKEN`.
+- [x] Conferir que há `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `HOOK_SECRET`, `COOLIFY_API_TOKEN`.
 - [ ] Guardar uma cópia no cofre de senhas.
 
 ### A2. Atualizar a pasta local
@@ -134,11 +138,12 @@ O volume `relay-data` é preservado porque o nome do projeto Compose vem do nome
 
 ### B2. REA 7.2.0 (depois de C1)
 
-- [ ] `npx rea-agents@7.2.0 setup --client opencode --client claude_code --yes`
-- [ ] Conferir que o comando gravado em `~/.claude.json` e em `opencode.jsonc` aponta para um arquivo
+- [x] `npx rea-agents@7.2.0 setup --client opencode --client claude_code --yes`
+- [x] Conferir que o comando gravado em `~/.claude.json` e em `opencode.jsonc` aponta para um arquivo
       que existe. Se apontar para `~/.npm/_npx/…` de novo: `npm i -g rea-agents@7.2.0` e registrar
       `rea mcp`.
-- [ ] Reiniciar o agente; `claude mcp list` → `rea ✔`; `npx rea-agents@7.2.0 doctor --json`.
+- [x] Reiniciar o agente; `claude mcp list` → `rea ✔`; `npx rea-agents@7.2.0 doctor --json`.
+      (`healthy: true`; `environment_healthy: false` por não haver provider nativo.)
 - [ ] Atualizar a seção REA do `AGENTS.md` e do registro. Providers nativos continuam opcionais.
 
 **Volta atrás:** os arquivos `*.rea.backup` ao lado de cada config.
@@ -182,19 +187,19 @@ O volume `relay-data` é preservado porque o nome do projeto Compose vem do nome
 
 ### C1. Node 24.24.0, corepack e nvm
 
-- [ ] `nvm install 24.24.0 --reinstall-packages-from=24.22.2 && nvm alias default 24`
-- [ ] `npm i -g corepack@0.37.0`; nvm 0.42.0 pelo script oficial da tag.
-- [ ] Verificar: `node -v` → `v24.24.0`; `npm -v`; `npx bmad-method --version`.
-- [ ] Re-registrar o `rea` (B2), que grava o caminho do Node.
+- [x] `nvm install 24.24.0 --reinstall-packages-from=24.22.2 && nvm alias default 24`
+- [x] `npm i -g corepack@0.37.0`; nvm 0.42.0 pelo script oficial da tag.
+- [x] Verificar: `node -v` → `v24.24.0`; `npm -v`; `npx bmad-method --version`.
+- [x] Re-registrar o `rea` (B2), que grava o caminho do Node.
 
 **Volta atrás:** `nvm alias default 24.22.2`.
 
 ### C2. uv 0.14.0 e gh 2.108.0
 
-- [ ] `uv self update 0.14.0`. Quebra relevante: cache endereçado por conteúdo; wheels com entradas
+- [x] `uv self update 0.14.0`. Quebra relevante: cache endereçado por conteúdo; wheels com entradas
       duplicadas passam a ser rejeitadas.
-- [ ] Verificar: `uv tool list` e a suíte do relay.
-- [ ] gh: baixar `gh_2.108.0_linux_amd64.tar.gz` e `gh_2.108.0_checksums.txt`, conferir com
+- [x] Verificar: `uv tool list` e a suíte do relay.
+- [x] gh: baixar `gh_2.108.0_linux_amd64.tar.gz` e `gh_2.108.0_checksums.txt`, conferir com
       `sha256sum -c --ignore-missing`, extrair em pasta nova e copiar `bin/gh` para `~/.local/bin/`.
 
 **Volta atrás:** `uv self update 0.13.9`; guardar cópia do `gh` atual antes.
@@ -202,22 +207,22 @@ O volume `relay-data` é preservado porque o nome do projeto Compose vem do nome
 ### C3. RTK 1.4.0
 
 - [ ] `cp ~/.local/bin/rtk ~/.local/share/rtk/backups/rtk-1.2.1`
-- [ ] Baixar `rtk-x86_64-unknown-linux-musl.tar.gz` e `checksums.txt` de `rtk-ai/rtk` v1.4.0,
+- [x] Baixar `rtk-x86_64-unknown-linux-musl.tar.gz` e `checksums.txt` de `rtk-ai/rtk` v1.4.0,
       conferir e instalar.
-- [ ] A 1.4.0 muda o `rtk init` (assistente guiado): **não** rodar de novo; só `rtk init --show`.
+- [x] A 1.4.0 muda o `rtk init` (assistente guiado): **não** rodar de novo; só `rtk init --show`.
 - [ ] Verificar: `git status` nos dois agentes sai condensado.
 
 ### C4. OpenCode 2.7.0
 
-- [ ] `opencode upgrade 2.7.0`
-- [ ] Atenção: a ferramenta `webfetch` foi removida (agora `fetch()` no Code Mode). Agentes próprios
+- [x] `opencode upgrade 2.7.0`
+- [x] Atenção: a ferramenta `webfetch` foi removida (agora `fetch()` no Code Mode). Agentes próprios
       que negam `execute` precisam permitir. O projeto não define agentes próprios do OpenCode.
 - [ ] Verificar: abrir no projeto, checar RTK, `/bmad-help` e o perfil `opencode-http` do Waves.
 
 ### C5. Superpowers 7.1.0
 
-- [ ] `claude plugin update superpowers@claude-plugins-official` (se o marketplace já tiver a 7.1.0).
-- [ ] `opencode plugin check` e depois `opencode plugin update` (sintaxe do OpenCode 2; o comando com
+- [x] `claude plugin update superpowers@claude-plugins-official` (se o marketplace já tiver a 7.1.0).
+- [x] `opencode plugin check` e depois `opencode plugin update` (sintaxe do OpenCode 2; o comando com
       `-f` que está no `AGENTS.md` ficou obsoleto).
 - [ ] Remover o cache antigo 6.4.2 em `~/.cache/opencode/packages/` se continuar sem uso.
 - [ ] Verificar com o teste de aceite do `AGENTS.md` ("Let's make a react todo list"). A 7.1.0 permite
@@ -234,12 +239,12 @@ O volume `relay-data` é preservado porque o nome do projeto Compose vem do nome
 
 ### C7. CrewAI 1.15.56 em Python suportado
 
-- [ ] `uv tool install --force --python 3.13 crewai==1.15.56`
-- [ ] Verificar: `crewai version`. **Volta atrás:** `uv tool install --force --python 3.13 crewai==1.15.44`.
+- [x] `uv tool install --force --python 3.13 crewai==1.15.56`
+- [x] Verificar: `crewai version`. **Volta atrás:** `uv tool install --force --python 3.13 crewai==1.15.44`.
 
 ### C8. Coolify CLI e Traefik
 
-- [ ] `coolify update` → 1.12.0.
+- [x] `coolify update` → 1.12.0.
 - [ ] Traefik 3.8.0 → 3.8.3 pela interface do Coolify (Servers → Proxy), em janela de manutenção.
 
 ### C9. Dependências e imagem do relay
@@ -282,8 +287,7 @@ O volume `relay-data` é preservado porque o nome do projeto Compose vem do nome
 - [ ] **E5. Repositório:** proteger `main`; ativar Dependabot alerts; criar workflow de CI com
       `pytest`, `ruff check` e `ruff format --check` do relay; escolher uma `LICENSE`; revisar a
       allow-list do `.claude/settings.json` (`python:*`, `pip:*`, `uvx:*`).
-- [ ] **E6. `samba-rede-local/`:** decidir entre versionar (revisando antes os dados da rede, pois o
-      repositório é público), mover para um repositório privado ou ignorar.
+- [x] **E6. `samba-rede-local/`:** decidido ignorar no git.
 - [ ] **E7. Relay, melhorias menores:** long polling real (`timeout=25` em `getUpdates`, timeout HTTP
       de 35 s); comparar o segredo em bytes (evita o 500 com caractere não ASCII);
       `uv run ruff format .` em commit separado.

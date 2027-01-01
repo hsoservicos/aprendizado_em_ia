@@ -192,3 +192,26 @@ Nada foi instalado nem atualizado.
 - **Sistema e ferramentas:** 2 pacotes de segurança no `apt` (`libtirpc`), `corepack` 0.37.0 e
   CrewAI 1.15.56. Pacotes `pip` do usuário têm versões novas, mas não convém atualizar em lote.
 - O restante da máquina está em um relatório privado, fora do git.
+
+## 11. Atualizações aplicadas (2027-01-01, com autorização do usuário)
+
+| Item | Antes → depois | Verificação | Voltar atrás |
+|---|---|---|---|
+| `libtirpc` (apt) | 0.1 → 0.1ubuntu0.1 | `apt` sem pendências | — |
+| Node.js | 24.22.2 → 24.24.0 | `pnpm` 12.16.1 nos projetos | `nvm alias default 24.22.2` |
+| npm / corepack / freebuff | 12.2.3 / 0.37.0 / 0.2.40 | `npm ls -g` | versões antigas seguem na 24.22.2 |
+| nvm | 0.40.7 → 0.42.0 | shell limpo; perfil inalterado | reinstalar a tag anterior |
+| REA | 6.8.0 (quebrado) → 7.2.0 global | conectado, 288 ferramentas | `npm rm -g rea-agents` |
+| uv | 0.13.9 → 0.14.0 | 81 testes do relay | cópia em `~/.local/share/tool-backups/2027-01-01/` |
+| GitHub CLI | 2.105.0 → 2.108.0 | checksum e `auth status` | idem |
+| RTK | 1.2.1 → 1.4.0 | checksum e mesma saída do hook | idem |
+| Coolify CLI | 1.8.0 → 1.12.0 | `coolify version` | idem |
+| OpenCode | 2.4.3 → 2.7.0 | carrega o plugin Superpowers | idem |
+| CrewAI | 1.15.44 (Python 3.14) → 1.15.56 (3.13) | `crewai version` | `uv tool install --force crewai==1.15.44` |
+
+O arquivo `coolify-tg-relay/.env` foi recriado (`0600`, ignorado pelo git) e confere com o
+contêiner. Os contêineres em execução não mudaram.
+
+**Não aplicado:** Docker Engine e seu repositório apt, `cloudflared` do host (2026.10.0 → 2026.12.2),
+Traefik, imagens de contêiner, pacotes `pip` do usuário, Impeccable (mudança no projeto),
+dependências dos projetos, BMAD 7, Node 26, Python, Git e ripgrep 16.
