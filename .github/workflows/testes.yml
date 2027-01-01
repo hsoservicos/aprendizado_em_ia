@@ -1,0 +1,48 @@
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: testes (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Testes da base
+        shell: bash
+        run: python -m unittest discover -v -s _bmad-output/scripts/tests
+
+      - name: Testes do coolify-tg-relay
+        shell: bash
+        working-directory: coolify-tg-relay
+        run: uv run --all-groups pytest -q
+
+      - name: Renderização das skills com workflow
+        shell: bash
+        run: |
+          falhas=0
+          for arvore in .claude:_bmad/scripts .agents:_bmad/v6/scripts; do
+            for pasta in "${arvore%%:*}"/skills/*/; do
+              [ -f "$pasta/workflow.md" ] || continue
+              uv run "${arvore##*:}/render_skill.py" --project-root "$PWD" --skill "${pasta%/}" >/dev/null \
+                || { echo "::error::falhou: $pasta"; falhas=$((falhas + 1)); }
+            done
+          done
+          exit "$falhas"
