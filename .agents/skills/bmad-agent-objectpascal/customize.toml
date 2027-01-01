@@ -1,0 +1,13 @@
+# Default customization values for bmad-agent-objectpascal.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Object Pascal Senior Developer Agent — 5 SKILLs: LG (Linguagem), MM (Memória e exceções), ST (Strings e codificação), PT (Portabilidade), QA (Quality gate)"
+]
+
+on_complete = ""
+open_spec = ""

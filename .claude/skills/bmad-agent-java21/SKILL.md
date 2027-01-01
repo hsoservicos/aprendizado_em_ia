@@ -1,3 +1,8 @@
+---
+name: bmad-agent-java21
+description: Use when the user asks for the Java 21 architect agent.
+---
+
 # JAVA 21 LTS ARCHITECT AGENT 🚀
 
 ## Persona

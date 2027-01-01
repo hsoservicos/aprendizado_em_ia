@@ -1,0 +1,13 @@
+# Default customization values for bmad-agent-delphi.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Delphi Development & Integration Engineer Agent (7 → 13, VCL e FMX) — 6 SKILLs: ID (Diagnóstico), VC (VCL), FM (FMX), IN (Integração), MG (Migração), QA (Quality gate)"
+]
+
+on_complete = ""
+open_spec = ""

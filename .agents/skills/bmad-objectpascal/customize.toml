@@ -1,0 +1,16 @@
+# Default customization values for bmad-objectpascal.
+# Override in _bmad/custom/bmad-objectpascal.toml or
+# _bmad/custom/bmad-objectpascal.user.toml.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Identifique compilador e versão antes de escrever código Object Pascal",
+  "Preserve a codificação (Windows-1252 ou UTF-8 com BOM) e o CRLF de cada fonte editado",
+]
+
+on_complete = ""
+open_spec = ""
