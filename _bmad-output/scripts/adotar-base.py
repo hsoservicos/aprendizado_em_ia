@@ -2,6 +2,7 @@
 """Leva esta base (skills, instruções e questionário) para um projeto existente.
 
     python3 adotar-base.py CAMINHO_DO_PROJETO [--simular] [--nome N] [--usuario U]
+                           [--agente claude|opencode|todos] [--sem-extras]
 
 Copia somente o que o Git da base rastreia e NUNCA sobrescreve um arquivo do destino.
 No Windows, use `python` no lugar de `python3`.
@@ -26,6 +27,24 @@ ORIGENS = (
 )
 # na base a pasta é licencas/; no projeto ela não pode parecer a licença dele
 RENOMEAR = {"licencas/": "licencas-da-base/"}
+# o que não serve a quem usa um só agente (o OpenCode depende de .agents/ e .opencode/)
+FORA_DO_AGENTE = {
+    "claude": (".agents/", ".opencode/", "_bmad-output/scripts/opencode-github.sh"),
+    "opencode": (".claude/", "CLAUDE.md"),
+    "todos": (),
+}
+# Impeccable (design de interfaces) e Waves (loop do BMad 6)
+EXTRAS = re.compile(
+    r"/skills/impeccable/|^\.claude/agents/impeccable-|^\.opencode/commands/(impeccable|waves-)"
+    r"|^\.agents/skills/waves-"
+)
+# a escolha fica registrada para a atualização não trazer o que ficou de fora
+PERFIL = "licencas-da-base/instalacao.json"
+ABRIR = {
+    "claude": "Abra o Claude Code e comece por /bmad",
+    "opencode": "Abra o OpenCode e comece por /bmad-help",
+    "todos": "Abra o agente: Claude Code (/bmad) ou OpenCode (/bmad-help)",
+}
 CONFIGURACOES = (
     "_bmad/config.toml", "_bmad/config.user.toml",
     "_bmad/core/config.yaml", "_bmad/bmm/config.yaml",
@@ -44,6 +63,25 @@ def rastreados():
         capture_output=True, check=True,
     )
     return [nome for nome in resultado.stdout.decode("utf-8").split("\0") if nome]
+
+
+def no_perfil(nome, agente, extras):
+    if any(nome == fora or (fora.endswith("/") and nome.startswith(fora))
+           for fora in FORA_DO_AGENTE[agente]):
+        return False
+    return extras or not EXTRAS.search(nome)
+
+
+def escolher_perfil(destino, args):
+    """Vale o que foi pedido; senão o registrado na última vez; senão tudo."""
+    try:
+        anterior = json.loads((destino / PERFIL).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        anterior = {}
+    agente = args.agente or anterior.get("agente")
+    args.agente = agente if agente in FORA_DO_AGENTE else "todos"
+    if args.extras is None:
+        args.extras = anterior.get("extras") is not False
 
 
 def no_destino(nome):
@@ -113,6 +151,12 @@ def main():
                         help="leva a lista de comandos pré-aprovados do Claude Code")
     parser.add_argument("--forcar", action="store_true",
                         help="copia mesmo que o projeto já tenha uma instalação do BMad")
+    parser.add_argument("--agente", choices=sorted(FORA_DO_AGENTE),
+                        help="leva só o que este agente de codificação usa (padrão: todos)")
+    parser.add_argument("--sem-extras", dest="extras", action="store_false", default=None,
+                        help="deixa de fora o Impeccable e o Waves")
+    parser.add_argument("--extras", dest="extras", action="store_true",
+                        help="volta a levar o Impeccable e o Waves")
     args = parser.parse_args()
 
     destino = args.destino.resolve()
@@ -126,8 +170,9 @@ def main():
                      "Atualize pelo BMad, ou use --forcar se souber o que está fazendo")
     args.nome = re.sub(r"[^\w .-]", "-", args.nome or destino.name)
     args.usuario = re.sub(r"[^\w .-]", "-", args.usuario)
+    escolher_perfil(destino, args)
     try:
-        nomes = rastreados()
+        nomes = [n for n in rastreados() if no_perfil(n, args.agente, args.extras)]
     except (OSError, subprocess.CalledProcessError):
         parser.error("a base precisa ser um clone do Git (use `git clone`, não o download em .zip)")
 
@@ -149,6 +194,11 @@ def main():
         else:
             alvo.write_bytes(texto.encode("utf-8"))
     completar_gitignore(destino, args.simular)
+    if not args.simular:
+        registro = destino / PERFIL
+        registro.parent.mkdir(parents=True, exist_ok=True)
+        escolha = {"agente": args.agente, "extras": args.extras}
+        registro.write_bytes((json.dumps(escolha) + "\n").encode("utf-8"))
 
     print(f"{'Seriam copiados' if args.simular else 'Copiados'}: {copiados} arquivos para {destino}")
     if mantidos:
@@ -157,17 +207,19 @@ def main():
             if "/" not in nome or nome == ".claude/settings.json":
                 print(f"  - {nome} (compare com o da base e junte o que quiser)")
     claude = destino / "CLAUDE.md"
-    if claude.is_file() and "@AGENTS.md" not in claude.read_text(encoding="utf-8", errors="replace"):
+    if args.agente != "opencode" and claude.is_file() and "@AGENTS.md" not in claude.read_text(encoding="utf-8", errors="replace"):
         print(
             "\nAtenção: o seu CLAUDE.md não importa o AGENTS.md. Acrescente uma linha\n"
             "com @AGENTS.md para o Claude Code ler as regras da base."
         )
+    if not args.extras:
+        print("\nFicaram de fora o Impeccable e o Waves (o AGENTS.md ainda os cita).")
     if not args.simular:
         print(
             "\nPróximos passos, dentro do seu projeto:\n"
             "  1. git status (revise o que entrou antes de fazer o commit)\n"
             "  2. python3 _bmad-output/scripts/project-init-questionnaire.py --essencial\n"
-            "  3. Abra o agente: Claude Code (/bmad) ou OpenCode (/bmad-help)"
+            f"  3. {ABRIR[args.agente]}"
         )
 
 

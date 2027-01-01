@@ -78,6 +78,20 @@ class Documentos(unittest.TestCase):
         self.assertEqual(quebrados, [])
 
 
+class ModelosDoGitHub(unittest.TestCase):
+    def test_formularios_de_issue_e_modelo_de_pr(self):
+        pasta = ROOT / ".github" / "ISSUE_TEMPLATE"
+        for nome in ("problema.yml", "ideia.yml"):
+            with self.subTest(nome=nome):
+                self.assertTrue((pasta / nome).is_file(), f"falta {nome}")
+                texto = ler(pasta / nome)
+                for chave in ("name:", "description:", "body:"):
+                    self.assertRegex(texto, rf"(?m)^{chave}")
+                self.assertIn("dados pessoais", texto)
+        self.assertIn("SECURITY.md", ler(pasta / "config.yml"))
+        self.assertIn("unittest discover", ler(ROOT / ".github" / "pull_request_template.md"))
+
+
 class IntegracaoContinua(unittest.TestCase):
     def test_roda_nos_dois_sistemas_com_privilegio_minimo(self):
         self.assertTrue(CI.is_file(), "falta o workflow de testes")

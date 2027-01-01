@@ -67,6 +67,23 @@ No se sobrescribe ningún archivo tuyo. El script muestra lo que conservó; revi
 
 Revisa con `git status` y haz el commit. Así, deshacer la adopción es revertir un commit.
 
+#### Instalar solo lo que usa
+
+| Opción | Efecto | Archivos |
+|---|---|---|
+| (ninguna) | todo: Claude Code y OpenCode | 1174 |
+| `--agente claude` | solo lo que usa Claude Code | 589 |
+| `--agente opencode` | solo lo que usa OpenCode | 642 |
+| `--sem-extras` | sin Impeccable (diseño) ni Waves (loop de BMad 6) | — |
+
+La instalación mínima es `--agente claude --sem-extras` (522 archivos) u
+`--agente opencode --sem-extras` (466). La elección queda guardada en
+`licencas-da-base/instalacao.json`: al actualizar se mantiene, y `--agente todos --extras`
+vuelve a la completa.
+
+¿Quiere ver un caso completo antes? [**Ejemplo de principio a fin**](docs/exemplo-de-uso.md)
+(en portugués).
+
 ### Paso 2 — describir lo que necesita el proyecto
 
 Dentro de la carpeta de **tu** proyecto (las preguntas están en portugués):

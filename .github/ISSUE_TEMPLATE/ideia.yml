@@ -1,0 +1,24 @@
+name: Ideia ou pedido
+description: Sugerir uma melhoria, um especialista ou um guia
+title: "[ideia] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não escreva senhas, tokens, dados pessoais nem código de clientes.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você propõe
+  - type: input
+    id: licenca
+    attributes:
+      label: Licença, se envolver componente de terceiros
+      description: Só entra o que for livre ou open source.

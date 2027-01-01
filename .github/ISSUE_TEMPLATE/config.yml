@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/hsoservicos/aprendizado_em_ia/blob/main/SECURITY.md
+    about: Não abra issue pública; veja no SECURITY.md como avisar em privado.
