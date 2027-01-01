@@ -1,8 +1,8 @@
 # Tools Registry — Inventário de Ferramentas do Projeto
 
-**Last Updated**: 2026-11-10T00:00:00Z
+**Last Updated**: 2027-01-01T00:00:00Z
 **Maintainer**: Hsantos
-**Version**: 1.9.0
+**Version**: 1.10.0
 
 ---
 
@@ -106,6 +106,14 @@ Este artefato rastrea todas as ferramentas, dependências e recursos instalados 
 | **Claude Code** | 2.1.319 | `~/.local/bin/claude` | `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `PreToolUse` hook in `.claude/settings.json` (`rtk hook claude`) + `.claude/RTK.md` |
 
 Both agents run the **same 66 skills** and the **same toolchain**. See §3.
+
+> **Verificado em 2027-01-01** (auditoria, sem atualizações aplicadas). Instalado nesta máquina:
+> uv **0.13.9** · CrewAI **1.15.44** · gh **2.105.0** · RTK **1.2.1** · npm **12.2.3** ·
+> Claude Code **2.1.358** · OpenCode **2.4.3** · Superpowers **7.0.2** · Ubuntu **26.04.1** ·
+> Docker **29.8.2**. O MCP **REA está sem conectar** e os **hooks do Impeccable estão ausentes**;
+> onde as tabelas abaixo disserem o contrário, vale esta nota. Detalhes:
+> [`audit-report-2027-01-01.md`](audit-report-2027-01-01.md) e
+> [`update-plan-2027-01-01.md`](update-plan-2027-01-01.md).
 
 > **Atualizado em 2026-11-10** (instalação do Riaworks Waves): BMAD **6.12.4**
 > confirmado como a última versão publicada no npm (= piso do Waves) · Impeccable
@@ -668,6 +676,7 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | 2026-11-10 | markdown-studio-live · servicetec | BMAD 6.11.0/6.12.1 → 6.12.4, Impeccable 4.8.2, Waves, Superpowers(OpenCode); markdown-studio-live: `.claude/skills` defasado re-espelhado de `.agents/skills` (49 skills), 8 wrappers custom gerados, eslint passa a ignorar `.agents/ .claude/ _bmad/`; servicetec: rascunhos `docs/proposta` preservados. Commits enviados nos branches de trabalho (`perf/remove-gzip-duplicado-nginx`, `docs/refinamento-minimalista-design-system`) | Claude Code |
 | 2026-11-10 | PRs | megasena #4 **mesclado** (`main` protegida por checks ruff/pytest, verdes); hsoservicos #2 aberto — `master` exige 1 review aprovado, merge pelo usuário | Claude Code |
 | 2026-11-10 | tmux 3.6 + libnotify-bin | `sudo apt install -y tmux libnotify-bin` executado pelo usuário (classificador do modo automático bloqueia sudo); `waves validate` → `mux backends: tmux* (available, tmux 3.6)` em todos os projetos | Hsantos |
+| 2027-01-01 | Auditoria completa | Relatório + plano de atualizações (nada aplicado) | Claude Code |
 
 ---
 
