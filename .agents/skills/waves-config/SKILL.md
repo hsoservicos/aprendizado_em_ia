@@ -36,7 +36,7 @@ and arithmetic done in prose is where a session drifts.
 
 ### Step 1: Load config
 
-Run `uv run {project-root}/_bmad/scripts/resolve_config.py --project-root {project-root}`
+Run `uv run {project-root}/_bmad/v6/scripts/resolve_config.py --project-root {project-root}`
 for `communication_language` (speak it; resolver absent or failing → the invocation's
 language).
 

@@ -265,35 +265,45 @@ def indicado(especialista, respostas):
     return condicoes_atendidas(especialista, respostas)
 
 
-def roteiro(respostas, com_waves):
+def roteiro(respostas, com_loop):
+    """Passos na versão do BMad do agente principal: 7 no Claude Code, 6 nos demais."""
     legado = respostas.get("P01") == "legado"
+    claude = "claude" in (respostas.get("C01") or "Claude Code").lower()
     # sem a IDE respondida vale a mesma sugestão de T02 (Delphi quando só se fala em Delphi)
     ide = respostas.get("T02") or sugerir({"padrao": "Lazarus", "padrao_delphi": "Delphi"}, respostas)
     lazarus = usa_pascal(respostas) and "lazarus" in ide.lower()
     compilar = "compilar com `lazbuild`" if lazarus else "compilar o projeto"
+    tem_telas = re.search("desktop|web|móvel", respostas.get("T04", ""))
+    construir = "/bmad-agent-dev" if claude else "/bmad-build"
     if legado:
         passos = [
             "`/bmad-project-context`: registrar stack e convenções do código existente",
             f"Diagnóstico com o especialista de tecnologia e {compilar} antes de mudar qualquer coisa",
             "`/bmad-code-review`: linha de base de qualidade",
-            "`/bmad-build`: mudanças pequenas, uma por vez, com verificação",
+            f"`{construir}`: mudanças pequenas, uma por vez, com verificação",
         ]
     else:
-        passos = [
-            "`/bmad-help`: confirmar o caminho",
-            "`/bmad-create-prd` e `/bmad-architecture`: requisitos e decisões",
-        ]
-        if re.search("desktop|web|móvel", respostas.get("T04", "")):
-            passos.append("`/bmad-ux`: telas e fluxos")
+        if claude:
+            passos = ["`/bmad`: configurar e confirmar o caminho",
+                      "`/bmad-agent-pm` e `/bmad-agent-architect`: requisitos e decisões"]
+            telas, dividir = "/bmad-agent-ux-designer", "`/bmad-agent-po`: iniciativa, épicos e tickets"
+        else:
+            passos = ["`/bmad-help`: confirmar o caminho",
+                      "`/bmad-create-prd` e `/bmad-architecture`: requisitos e decisões"]
+            telas = "/bmad-ux"
+            dividir = "`/bmad-create-epics-and-stories` e `/bmad-sprint-planning`: dividir e acompanhar o trabalho"
+        if tem_telas:
+            passos.append(f"`{telas}`: telas e fluxos")
         passos += [
-            "`/bmad-create-epics-and-stories` e `/bmad-sprint-planning`: dividir e acompanhar o trabalho",
-            f"`/bmad-build` com o especialista de tecnologia; {compilar} e testar a cada história",
+            dividir,
+            f"`{construir}` com o especialista de tecnologia; {compilar} e testar a cada entrega",
             "`/bmad-code-review`: revisar antes de integrar",
         ]
-    if com_waves:
+    if com_loop:
         if legado:
-            passos.append("`/bmad-create-epics-and-stories` e `/bmad-sprint-planning`: o Waves precisa do `sprint-status.yaml`")
-        passos.append("Antes de rodar sem supervisão: `/waves-tests`, `waves validate` e `waves run --dry-run`")
+            passos.append("`/bmad-agent-po`: o loop precisa de uma iniciativa com tickets")
+        passos.append("Antes de rodar sem supervisão: preencha `[verify] commands`, "
+                      "`bmad-loop validate` e `bmad-loop run --dry-run`")
     terminais = respostas.get("T10", "")
     diagnosticos = [
         f"`{comando}`" for nome, comando in (
@@ -307,7 +317,7 @@ def roteiro(respostas, com_waves):
 
 
 def orquestracao(dados, respostas):
-    """Tabela de orquestradores e avisos; informa se o Waves foi indicado."""
+    """Tabela de orquestradores e avisos; informa se o loop foi indicado."""
     escolhidos = [o for o in dados["orquestrador"] if condicoes_atendidas(o, respostas)]
     linhas = ["### Orquestração", "", "| Orquestrador | Usar para | Indicado porque |", "|---|---|---|"]
     linhas += [f"| {o['nome']} | {o['usar_para']} | {o['motivo']} |" for o in escolhidos]
@@ -315,7 +325,7 @@ def orquestracao(dados, respostas):
     for aviso in dados["aviso"]:
         if condicoes_atendidas(aviso, respostas):
             linhas += [f"> ⚠️ {aviso['texto']}", ""]
-    return linhas, any("waves" in o["nome"].lower() for o in escolhidos)
+    return linhas, any("bmad-loop" in o["nome"] for o in escolhidos)
 
 
 def especialistas(dados, respostas):
@@ -337,8 +347,8 @@ def especialistas(dados, respostas):
         else:
             linhas.append(vazio)
         linhas.append("")
-    tabela, com_waves = orquestracao(dados, respostas)
-    return linhas + tabela + ["### Roteiro", ""] + roteiro(respostas, com_waves)
+    tabela, com_loop = orquestracao(dados, respostas)
+    return linhas + tabela + ["### Roteiro", ""] + roteiro(respostas, com_loop)
 
 
 def situacao(perguntas, respostas, confirmado):

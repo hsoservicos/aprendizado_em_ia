@@ -1,0 +1,99 @@
+"""Levar a base para um projeto existente não pode estragar o que já está lá."""
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+ADOTAR = ROOT / "_bmad-output" / "scripts" / "adotar-base.py"
+
+
+def adotar(*argumentos):
+    return subprocess.run(
+        [sys.executable, str(ADOTAR), *map(str, argumentos)],
+        capture_output=True, text=True, encoding="utf-8", timeout=300,
+    )
+
+
+def arquivos(pasta):
+    return sorted(str(p.relative_to(pasta)) for p in pasta.rglob("*") if p.is_file())
+
+
+@unittest.skipUnless(shutil.which("git") and (ROOT / ".git").exists(), "precisa do clone com git")
+class AdotarBase(unittest.TestCase):
+    def setUp(self):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.projeto = Path(pasta.name) / "loja-legada"
+        self.projeto.mkdir()
+
+    def ler(self, nome):
+        return (self.projeto / nome).read_text(encoding="utf-8")
+
+    def test_copia_skills_scripts_e_instrucoes(self):
+        resultado = adotar(self.projeto)
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        for nome in (
+            "AGENTS.md", "CLAUDE.md", ".editorconfig",
+            ".claude/skills/bmad/SKILL.md",
+            ".claude/skills/bmad-project-profile/references/perguntas.toml",
+            ".agents/skills/bmad-project-profile/SKILL.md",
+            "_bmad/scripts/render_skill.py", "_bmad/v6/scripts/render_skill.py",
+            "_bmad-output/scripts/project-init-questionnaire.py",
+        ):
+            self.assertTrue((self.projeto / nome).is_file(), nome)
+        for fora in ("app", "coolify-tg-relay", "README.md", ".claude/settings.local.json",
+                     "_bmad-output/scripts/tests"):
+            self.assertFalse((self.projeto / fora).exists(), fora)
+
+    def test_nao_leva_nomes_da_base_nem_permissoes(self):
+        self.assertEqual(adotar(self.projeto).returncode, 0)
+        for nome in ("AGENTS.md", "_bmad/config.toml", "_bmad/config.user.toml",
+                     "_bmad/core/config.yaml", "_bmad/bmm/config.yaml"):
+            self.assertNotIn("Hsantos", self.ler(nome), nome)
+        self.assertIn('project_name = "loja-legada"', self.ler("_bmad/config.toml"))
+        self.assertIn("project_name: loja-legada", self.ler("_bmad/bmm/config.yaml"))
+        self.assertNotIn("## Project State", self.ler("AGENTS.md"))
+        self.assertNotIn("permissions", json.loads(self.ler(".claude/settings.json")))
+
+    def test_nunca_sobrescreve_e_avisa(self):
+        (self.projeto / "AGENTS.md").write_text("regras da equipe\n", encoding="utf-8")
+        (self.projeto / ".gitignore").write_text("dist/", encoding="utf-8")
+        resultado = adotar(self.projeto)
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        self.assertEqual(self.ler("AGENTS.md"), "regras da equipe\n")
+        self.assertIn("AGENTS.md", resultado.stdout)
+        linhas = self.ler(".gitignore").splitlines()
+        self.assertEqual(linhas[0], "dist/")
+        self.assertIn("_bmad/render/", linhas)
+
+    def test_avisa_quando_o_claude_md_nao_importa_o_agents_md(self):
+        (self.projeto / "CLAUDE.md").write_text("# equipe\n", encoding="utf-8")
+        self.assertIn("@AGENTS.md", adotar(self.projeto).stdout)
+        (self.projeto / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+        self.assertNotIn("@AGENTS.md", adotar(self.projeto).stdout)
+
+    def test_repetir_nao_muda_nada(self):
+        self.assertEqual(adotar(self.projeto).returncode, 0)
+        antes = {n: (self.projeto / n).read_bytes() for n in arquivos(self.projeto)}
+        self.assertEqual(adotar(self.projeto).returncode, 0)
+        depois = {n: (self.projeto / n).read_bytes() for n in arquivos(self.projeto)}
+        self.assertEqual(antes, depois)
+
+    def test_simular_nao_grava(self):
+        resultado = adotar(self.projeto, "--simular")
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        self.assertEqual(arquivos(self.projeto), [])
+
+    def test_recusa_destino_inexistente_ou_a_propria_base(self):
+        for destino in (self.projeto / "nao-existe", ROOT, ROOT / "app"):
+            resultado = adotar(destino, "--simular")
+            self.assertNotEqual(resultado.returncode, 0, destino)
+
+
+if __name__ == "__main__":
+    unittest.main()

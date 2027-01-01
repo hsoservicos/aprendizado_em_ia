@@ -74,3 +74,6 @@ _bmad-output/samba-rede-local/
 
 # cópias de trabalho isoladas criadas pelos agentes (waves validate exige árvore limpa)
 .claude/worktrees/
+.bmad-loop/runs/
+.bmad-loop/cache/
+.bmad-loop/policy.toml

@@ -8,6 +8,10 @@ set -eu
 P=$(CDPATH= cd -- "${1:?uso: $0 <project-dir>}" && pwd)
 cd "$P"
 [ -d _bmad ] || { echo "sem _bmad/ em $P"; exit 2; }
+if [ -f .claude/skills/bmad/SKILL.md ]; then
+  echo "projeto em BMad 7: o Waves só suporta a v6. Use o bmad-loop (orchestrators-guide.md)." >&2
+  exit 2
+fi
 waves init --project "$P" --cli claude --cli opencode --force-skills
 # espelho para a árvore do OpenCode (paridade .agents/skills == .claude/skills)
 if [ -d .agents/skills ]; then

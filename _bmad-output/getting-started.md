@@ -1,218 +1,159 @@
-# Primeiros Passos — Onboarding do Repositório
+# Primeiros Passos
 
-**Versão**: 1.1.0
-**Data**: 2026-10-07
-**Autor**: Hsantos
-**Público-alvo**: Membro da equipe que vai usar este repositório para **implementar um projeto novo** ou **modernizar/atualizar um projeto legado**.
+Este guia leva você do zero até a primeira tarefa, num **projeto novo** ou num **projeto que
+já existe** (legado). Serve para desenvolvedores e para quem não programa todo dia e precisa
+de ajuda com um projeto: os agentes fazem perguntas, explicam e propõem antes de mudar.
 
----
-
-## Para que serve este guia
-
-Este é o **ponto de entrada único**. Ele coloca você do zero até a primeira tarefa
-produtiva, seja qual for a trilha:
-
-| Trilha | Quando usar | Vai para |
-|--------|-------------|----------|
-| **A — Projeto Novo (Greenfield)** | Não existe código ainda; ideia/produto a ser criado | [Trilha A](#trilha-a--projeto-novo-greenfield) |
-| **B — Projeto Legado (Brownfield)** | Já existe uma base de código a ser modernizada, corrigida ou estendida | [Trilha B](#trilha-b--projeto-legado-brownfield) |
-
-Os dois **agentes de codificação** — **OpenCode** e **Claude Code** — são
-equivalentes: todo comando `/bmad-*`, toda skill e toda ferramenta funcionam
-igual nos dois. Escolha um e siga.
-
-> **Ordem obrigatória:** faça os **Passos 0 a 5** uma única vez. Só depois entre
-> na Trilha A ou B. Não pule fases.
-
-> **Precisa do passo a passo detalhado, explicado sem jargão?** Depois do
-> pré-flight, use o **Manual de Implementação**:
-> **`_bmad-output/implementation-playbook.md`** — conceitos, comandos exatos,
-> entradas/saídas esperadas, Definition of Done e FAQ, para **qualquer nível de
-> conhecimento**, cobrindo projeto novo (Parte A) e legado (Parte B).
+**Versão**: 2.0.0 · **Atualizado em**: 2027-01-01
 
 ---
 
-## Passo 0 — Pré-requisitos da máquina
+## 1. Escolha o agente
 
-Ambiente exigido (instale o que faltar — o script automatizado faz tudo):
+O agente é o programa que conversa com você e trabalha nos arquivos. Os dois principais não
+usam a mesma versão do BMad:
 
-| Ferramenta | Versão | Verificar |
-|------------|--------|-----------|
-| Node.js | >= 20.12 | `node --version` |
-| Python | >= 3.12 | `python3 --version` |
-| uv | >= 0.12 | `uv --version` |
-| Git | >= 2.30 | `git --version` |
-| GitHub CLI (`gh`) | qualquer | `gh --version` |
-| ripgrep (`rg`) | >= 14.0 | `rg --version` |
-| RTK | >= 0.47 | `rtk --version` |
-| CrewAI | >= 1.15 (opcional) | `crewai version` |
-| Agente | OpenCode >= 1.18 **e/ou** Claude Code >= 2.1 | `opencode --version` / `claude --version` |
-| Superpowers | >= 6.4 (plugin — sem binário próprio) | `claude plugin list` / `cat .opencode/opencode.json` |
-| tmux | >= 3.2 (exigido pelo Riaworks Waves para abrir sessões do Claude) | `tmux -V` |
-| Riaworks Waves | 3.6.12.4 (instalado no Passo 2.6) | `waves --version` |
+| | Claude Code (principal) | OpenCode |
+|---|---|---|
+| BMad | 7.3.0 (`.claude/skills/`) | 6.12.4 (`.agents/skills/`) |
+| Primeiro comando | `/bmad` | `/bmad-help` |
+| Loop sem supervisão | `bmad-loop` (experimental) | não há |
 
-**Setup automatizado (recomendado):**
+Os dois são serviços de IA: precisam de conta ou chave, e o que você mostra a eles é enviado ao
+provedor do modelo. Não abra pastas com senhas ou dados de clientes sem autorização.
+
+## 2. Instale o necessário
+
+| Ferramenta | Para quê | Conferir |
+|------------|----------|----------|
+| Git | baixar a base e versionar o projeto | `git --version` |
+| Python 3.12 ou mais novo | questionário e adoção | `python3 --version` |
+| [uv](https://docs.astral.sh/uv/) | preparar as skills antes de usá-las | `uv --version` |
+| Claude Code **ou** OpenCode | o agente | `claude --version` / `opencode --version` |
+
+No Windows, use `python` onde o guia escreve `python3`.
+
+Opcionais, instale quando precisar:
+
+| Ferramenta | Para quê |
+|------------|----------|
+| [RTK](https://github.com/rtk-ai/rtk) | resume a saída do terminal para gastar menos. O Claude Code desta base o chama antes de cada comando; sem ele aparece um aviso (instale ou apague o bloco `hooks` de `.claude/settings.json`) |
+| Node.js 20.12+ | Impeccable (revisão de telas) e atualização do BMad |
+| GitHub CLI (`gh`), ripgrep (`rg`) | GitHub e busca rápida |
+| tmux 3.2+ | só para o `bmad-loop` |
+
+Há instaladores para a máquina toda em `_bmad-output/scripts/` (`install-linux.sh` e
+`install-windows.ps1`). Leia o script antes de executar: ele instala programas no sistema.
+
+## 3. Leve a base para o seu projeto
+
+Baixe a base **uma vez**, numa pasta só dela:
 
 ```bash
-# Linux (Ubuntu/Debian)
-chmod +x _bmad-output/scripts/install-linux.sh
-./_bmad-output/scripts/install-linux.sh --project-dir "$PWD"
-
-# Windows (PowerShell como Administrador)
-powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1 -ProjectDir "C:\projetos\app"
+git clone https://github.com/hsoservicos/aprendizado_em_ia.git
 ```
 
-O script instala toolchain + os dois agentes, roda `npx bmad-method@6.12.4 install` e
-conecta o RTK aos dois agentes. Setup manual detalhado:
-**`_bmad-output/project-replication-guide.md`**.
+Depois copie o que interessa para o seu projeto. Vale para os dois casos:
+
+```bash
+# projeto novo: crie a pasta antes
+mkdir meu-projeto && git -C meu-projeto init
+
+# projeto existente: faça um commit (ou uma cópia de segurança) e crie um branch
+git -C /caminho/do/projeto checkout -b adotar-base
+
+# primeiro só veja o que seria copiado, depois copie
+python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /caminho/do/projeto --simular
+python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /caminho/do/projeto --usuario "Seu Nome"
+```
+
+O script:
+
+- copia as skills, o questionário, os diagnósticos e as instruções dos agentes;
+- **nunca sobrescreve** um arquivo seu: lista o que manteve para você comparar;
+- acrescenta ao `.gitignore` os arquivos locais desta máquina;
+- **não** leva a lista de comandos pré-aprovados do Claude Code (`--com-permissoes` leva;
+  leia antes a lista em `.claude/settings.json` da base);
+- não copia as aplicações nem a documentação da própria base.
+
+Se o seu projeto já tem `CLAUDE.md`, acrescente nele uma linha com `@AGENTS.md`.
+
+## 4. Responda o questionário
+
+O perfil (`docs/perfil-do-projeto.md`) diz aos agentes o que é o projeto, em que tecnologia,
+com quais cuidados e **quais especialistas usar**. Dentro da pasta do seu projeto:
+
+```bash
+# sem IA, no terminal
+python3 _bmad-output/scripts/project-init-questionnaire.py --essencial   # só o indispensável
+python3 _bmad-output/scripts/project-init-questionnaire.py --atualizar   # completar depois
+python3 _bmad-output/scripts/project-init-questionnaire.py --especialistas
+python3 _bmad-output/scripts/project-init-questionnaire.py --validar     # pronto para começar?
+```
+
+Ou, dentro do agente, `/bmad-project-profile`: ele examina o código e pergunta uma coisa de
+cada vez. Nas perguntas, `?` explica e o que você não souber fica `pendente`. Não registre
+senha, token nem dado pessoal.
+
+## 5. Abra o agente
+
+```bash
+claude      # ou: opencode
+```
+
+Peça em português, com suas palavras. O primeiro comando mostra onde você está e o próximo
+passo: `/bmad` no Claude Code, `/bmad-help` no OpenCode. Na primeira vez, o Claude Code pede
+para confiar na pasta: confira o conteúdo antes de aceitar.
+
+> No Claude Code, o `/bmad setup` só é necessário para mudar respostas. Se ele oferecer remover
+> skills "aposentadas" ou restos da v6, responda **não**: são as do OpenCode.
 
 ---
 
-## Passo 1 — Obter o repositório
+## Projeto novo
 
-```bash
-# Novo projeto a partir deste material
-git clone https://github.com/hsoservicos/aprendizado_em_ia.git meu-projeto
-cd meu-projeto
+| Etapa | Claude Code | OpenCode |
+|-------|-------------|----------|
+| Amadurecer a ideia | `/bmad-brainstorming`, `/bmad-forge-idea` | os mesmos |
+| Requisitos | `/bmad-agent-pm` | `/bmad-create-prd` |
+| Arquitetura e telas | `/bmad-agent-architect`, `/bmad-agent-ux-designer` | `/bmad-architecture`, `/bmad-ux` |
+| Dividir em tarefas | `/bmad-agent-po` | `/bmad-create-epics-and-stories` |
+| Construir | `/bmad-agent-dev` | `/bmad-build` |
+| Revisar | `/bmad-code-review` | `/bmad-code-review` |
 
-# OU, projeto legado: adicione este material ao repo existente
-# (copie _bmad/, .agents/, .claude/, .opencode/, AGENTS.md, CLAUDE.md
-#  .editorconfig e _bmad-output/scripts/, depois rode `npx bmad-method@6.12.4 install`
-#  e, em seguida, restaure as skills próprias: ver AGENTS.md, seção Impeccable)
-```
+Mudança pequena vai direto para "Construir".
 
-Crie uma branch de trabalho antes de qualquer alteração:
+## Projeto existente (legado)
 
-```bash
-git checkout -b feat/onboarding-setup
-```
+Entenda antes de mudar:
 
----
+1. Confirme que o projeto compila ou roda **antes** de qualquer alteração e anote como.
+2. `/bmad-project-context`: registra a tecnologia, os comandos de build e teste e as convenções.
+3. `/bmad-code-review`: linha de base de defeitos e dívida técnica.
+4. Escreva testes que registrem o comportamento atual da parte que vai mudar.
+5. Mude uma coisa por vez: construir, revisar, commit.
 
-## Passo 2 — Instalar / atualizar o BMAD
+Legado em Delphi ou Object Pascal: comece por `/bmad-agent-delphi` (diagnóstico de versão,
+framework, dependências e codificação dos fontes).
 
-```bash
-npx bmad-method@6.12.4 install
-```
-
-Detecta instalação existente e oferece update. Regenera as duas árvores de skills
-(`.agents/skills/` e `.claude/skills/`) e os comandos do OpenCode.
-
-### Passo 2.5 — Instalar Impeccable e Superpowers
-
-```bash
-# Impeccable (design + detector de UI)
-npx impeccable install -y --providers=claude,opencode --scope=project
-cp -r .opencode/skills/impeccable .agents/skills/impeccable
-
-# Superpowers (metodologia de engenharia)
-opencode plugin superpowers@git+https://github.com/obra/superpowers.git
-claude plugin install superpowers@claude-plugins-official
-```
-
-> **Nota:** Superpowers fica no plugin cache, nunca em `.agents/skills/` — o
-> instalador do BMAD apaga pastas fora do manifesto.
-
-### Passo 2.6 — Instalar Riaworks Waves (loop de build autônomo + paralelismo por épico)
-
-O bundle de instalação está **vendorizado no repositório** (não existe pacote no PyPI):
-`_bmad-output/vendor/riaworks-waves-3.6.12.4-linux/` — wheel, `install.sh`, manuais em
-PT-BR (`manuais/01-MANUAL-INSTALACAO-BMAD-E-WAVES.md`, `02-MANUAL-USO-WAVES.md`) e docs.
-
-```bash
-# 1) pré-requisito de execução (uma vez por máquina; Linux/WSL)
-sudo apt install -y tmux libnotify-bin
-
-# 2) nível máquina (comando `waves` no env do uv) + nível projeto (skills, hooks, policy)
-#    Os hooks em .claude/settings.json são registrados com caminho ABSOLUTO do `waves`
-#    desta máquina — por isso cada colaborador precisa rodar o init na sua: ele substitui
-#    o caminho antigo (`waves validate` acusa `hooks.relay-stale` enquanto não rodar).
-sh _bmad-output/vendor/riaworks-waves-3.6.12.4-linux/install.sh \
-  --project "$PWD" --cli claude --cli opencode --no-bootstrap
-
-# 3) espelhar as skills waves-* para a árvore do OpenCode (paridade) e conferir
-for s in .claude/skills/waves-*; do rm -rf ".agents/skills/$(basename "$s")"; cp -r "$s" .agents/skills/; done
-waves validate        # esperado: tudo ok, exceto `sprint status file not found` antes do planejamento
-```
-
-> **Nunca** use `install.sh --via-bmad` neste repo: ele roda o instalador do BMAD, que
-> apaga as skills custom e o Impeccable. As entradas do `/bmad-help` já estão em
-> `_bmad/_config/bmad-help.csv`. Antes do primeiro `waves run`: abra `claude` uma vez no
-> projeto (aceitar trust + hooks) e, para OpenCode, `opencode auth login`.
+Passo a passo sem jargão: [`implementation-playbook.md`](implementation-playbook.md)
+(escrito com os comandos da v6; no Claude Code use a tabela acima).
 
 ---
 
-## Passo 3 — Verificar toolchain + os dois agentes + RTK
+## Especialistas
 
-```bash
-# Toolchain
-node --version && python3 --version && uv --version && git --version \
-  && rg --version | head -1 && rtk --version && gh --version | head -1
+| Assunto | Comando |
+|---------|---------|
+| Object Pascal (Lazarus/Free Pascal e Delphi) | `/bmad-agent-objectpascal` |
+| Delphi 7 a 13, VCL e FireMonkey | `/bmad-agent-delphi` |
+| APIs e serviços em Pascal (Horse) | `/bmad-agent-pascal-services` |
+| Angular 21 | `/bmad-agent-angular21` |
+| Java 21 | `/bmad-agent-java21` |
+| Terminal Windows | `/bmad-agent-windows` |
+| Terminal Linux | `/bmad-agent-linux` |
 
-# Agentes
-opencode --version ; claude --version
-
-# Skills idênticas nos dois agentes
-diff -rq .agents/skills .claude/skills && echo "OK: árvores idênticas"
-
-# RTK conectado aos dois agentes
-rtk init --show
-#   esperado: [ok] OpenCode: plugin installed
-#             [ok] settings.json: RTK hook configured   (global)
-#   + o repo já traz o hook de projeto em .claude/settings.json
-
-# Se algo faltar, conecte o RTK aos dois de uma vez (uma vez por máquina):
-rtk init -g --auto-patch          # hook global do Claude Code
-rtk init -g --auto-patch --opencode  # plugin do OpenCode
-
-# Superpowers (metodologia de engenharia) — plugin nos dois agentes
-claude plugin list | grep -i superpowers   # esperado: superpowers@claude-plugins-official
-cat .opencode/opencode.json                # esperado: superpowers@git+.../obra/superpowers.git
-
-# Impeccable (design + detector) — CLI + hooks
-npx impeccable detect --version            # CLI respondendo
-test -f .claude/settings.local.json && echo "OK: hooks Impeccable"
-
-# Riaworks Waves — tool + hooks + skills nos dois agentes
-waves --version                            # esperado: waves 3.6.12.4
-tmux -V                                    # esperado: tmux 3.x
-waves validate                             # `hooks registered for claude`, `bundled skills up to date: 11`
-```
-
-Checklist rápido: **`_bmad-output/scripts/installation-validation-report.md`**.
-
----
-
-## Passo 4 — Configurar o projeto
-
-Edite os overrides (o `_bmad/config.toml` é gerado pelo instalador — **não edite**):
-
-**`_bmad/custom/config.toml`** — configuração da equipe, **commitada**:
-
-```toml
-[core]
-project_name = "meu-projeto"
-document_output_language = "Português do Brasil"   # ou "English"
-output_folder = "_bmad-output"
-```
-
-**`_bmad/config.user.toml`** — pessoal, **no gitignore**:
-
-```toml
-[core]
-user_name = "SeuNome"
-communication_language = "Português do Brasil"
-
-[modules.bmm]
-user_skill_level = "intermediate"   # beginner | intermediate | advanced
-```
-
-Configure as chaves de API do agente (Anthropic / OpenAI conforme o uso) e
-confirme o idioma de comunicação.
-
----
-
-### Dúvida ou problema no terminal?
+## Problemas no terminal
 
 Rode o diagnóstico, que só lê, e chame o especialista do seu sistema:
 
@@ -224,214 +165,37 @@ bash _bmad-output/scripts/diagnostico-linux.sh      # depois: /bmad-agent-linux
 powershell -NoProfile -ExecutionPolicy Bypass -File _bmad-output\scripts\diagnostico-windows.ps1   # depois: /bmad-agent-windows
 ```
 
-A saída tem dados do terminal: não a publique.
+A saída tem dados da sua máquina: não a publique.
 
 ---
 
-> Qual orquestrador usar e o que funciona em cada agente:
-> [`orchestrators-guide.md`](orchestrators-guide.md).
+## Opcionais
 
-## Passo 5 — Registrar o perfil do projeto (novo ou legado)
+- **Loop sem supervisão** (`bmad-loop`, só Claude Code, experimental): executa comandos **sem
+  pedir aprovação**. Leia a seção em [`orchestrators-guide.md`](orchestrators-guide.md) antes.
+- **Impeccable** (revisão de telas): já vem com a skill; para os avisos automáticos,
+  `npx impeccable install -y --providers=claude,opencode --scope=project`.
+- **Superpowers** (testes primeiro, depuração): `claude plugin install
+  superpowers@claude-plugins-official`.
+- **Orquestradores** (BMad, Waves, CrewAI): [`orchestrators-guide.md`](orchestrators-guide.md).
 
-O perfil é a referência do projeto: o que será feito, em que tecnologia, com quais
-cuidados e **quais especialistas usar**. Os agentes o leem antes de trabalhar.
-Duas formas, mesmo resultado (`docs/perfil-do-projeto.md`):
+## Contribuindo com esta base
 
 ```bash
-# dentro do agente: examina o código, pergunta uma coisa de cada vez
-/bmad-project-profile
-
-# no terminal, sem IA (Python >= 3.12; no Windows use `python`)
-python3 _bmad-output/scripts/project-init-questionnaire.py --essencial   # só o indispensável
-python3 _bmad-output/scripts/project-init-questionnaire.py --atualizar   # completar depois
-python3 _bmad-output/scripts/project-init-questionnaire.py --especialistas
-python3 _bmad-output/scripts/project-init-questionnaire.py --validar     # pronto para começar?
+python3 -m unittest discover -s _bmad-output/scripts/tests
 ```
 
-Serve para projeto **novo** e **legado**. Só grava o perfil: não altera `AGENTS.md`,
-`CLAUDE.md` nem a configuração. `?` explica a pergunta; o que ficar sem resposta
-fica `pendente`. Não registre senha, token nem dado pessoal. Com outro diretório,
-use `--project-root <caminho>`.
-
-Para **Object Pascal**, a base padrão é o [Lazarus](https://www.lazarus-ide.org/)
-com Free Pascal (no Ubuntu: `sudo apt install lazarus`).
-
-> Projeto novo a partir de um clone desta base: `app/` e `coolify-tg-relay/` são
-> aplicações da própria base. Remova-as antes, para o questionário não sugerir
-> "legado".
-
----
-
-## Passo 6 — Escolher o agente e abrir
-
-```bash
-opencode      # OU
-claude
-```
-
-Dentro do agente, o **primeiro comando é sempre**:
-
-```
-/bmad-help
-```
-
-Ele lê o estado atual do repositório e recomenda o próximo passo. A partir daqui,
-siga a trilha correspondente.
-
----
-
-## Trilha A — Projeto Novo (Greenfield)
-
-Você tem uma ideia e nenhum código. Siga o **ciclo de vida de 5 fases**:
-
-| # | Fase | Skills | Saída |
-|---|------|--------|-------|
-| 1 | **Clarify** | `/bmad-help` → `/bmad-brainstorming` → `/bmad-forge-idea` | Ideia validada |
-| 2 | **Plan** | `/bmad-create-prd` → `/bmad-architecture` → `/bmad-ux` → `/bmad-create-epics-and-stories` | PRD + Arquitetura + UX + Stories |
-| 3 | **Build** | `/bmad-sprint-planning` → `/bmad-build` (uma story por vez) | Código funcionando |
-| 4 | **Review** | `/bmad-code-review` → `/bmad-qa-generate-e2e-tests` | Código validado |
-| 5 | **Learn** | `/bmad-retrospective` → deploy (Coolify) | Lições + Produção |
-
-**Superpowers por fase** (disciplina de engenharia que acompanha cada fase):
-
-| Fase | Skill Superpowers |
-|------|-------------------|
-| 1 Clarify | `brainstorming` |
-| 2 Plan | `writing-plans` |
-| 3 Build | `test-driven-development` + `verification-before-completion` |
-| 4 Review | `requesting-code-review` / `receiving-code-review` |
-| 5 Learn | `finishing-a-development-branch` |
-
-**Mudanças pequenas** podem ir direto para `/bmad-build`.
-
-📖 **Passo a passo detalhado, sem jargão, com exemplos e checklists de qualidade:**
-**`_bmad-output/implementation-playbook.md`** → Parte A.
-Referência de operação e rotina diária: **`_bmad-output/bmad-project-lifecycle-guide.md`**.
-
----
-
-## Trilha B — Projeto Legado (Brownfield)
-
-Já existe código. **Antes de modernizar, capture o contexto** — nunca comece a
-alterar às cegas.
-
-### B.1 — Linha de base segura
-
-```bash
-git status                       # árvore limpa
-git checkout -b feat/modernizacao
-```
-
-### B.2 — Capturar o contexto do repositório legado
-
-```
-/bmad-project-context
-```
-
-Audita/gera o bloco de instruções do repo (`AGENTS.md` / `CLAUDE.md`): stack,
-comandos de build/test, convenções, e registra "pitfalls" observados. É o que faz
-os agentes trabalharem bem num código que eles não conhecem.
-> Alias: `bmad-document-project`.
-
-### B.3 — Diagnóstico de qualidade da base atual
-
-```
-/bmad-code-review
-```
-
-Gera uma linha de base de bugs e dívida técnica **antes** de mexer. Repita depois
-de cada bloco de modernização para medir o progresso.
-
-### B.4 — Enquadrar o trabalho
-
-| Situação | Caminho |
-|----------|---------|
-| Correção/ajuste pontual | direto `/bmad-build` |
-| Feature nova sobre o legado | `/bmad-create-prd` (escopo) → `/bmad-architecture` (só o delta) → `/bmad-create-epics-and-stories` → `/bmad-build` |
-| Migração de stack (Docker, Python 3.14, PHP 8.4, PostgreSQL 18) | `/bmad-agent-docker` / `/bmad-agent-python314` / `/bmad-agent-php84` / `/bmad-agent-postgres18` para decidir, depois `/bmad-build` |
-| Mudança de rumo no meio do sprint | `/bmad-correct-course` |
-
-### B.5 — Modernizar em ciclos curtos
-
-```
-Selecionar escopo → /bmad-build → /bmad-code-review → commit → repetir
-```
-
-Uma unidade de mudança por vez. Cada commit referencia a story/issue.
-Ao fechar um épico: `/bmad-retrospective`.
-
-**Superpowers por etapa** (disciplina de engenharia no legado):
-
-| Etapa | Skill Superpowers |
-|-------|-------------------|
-| B.1 Linha de base | `using-git-worktrees` |
-| B.2 Contexto do legado | `writing-plans` |
-| B.3 Diagnóstico | `systematic-debugging` |
-| B.4 Enquadramento | `subagent-driven-development` (alternativa ao `bmad-build-auto`) |
-| B.5 Ciclos curtos | `test-driven-development` + `verification-before-completion` |
-
-📖 **Passo a passo detalhado do trabalho em legado** (mapear, diagnosticar,
-estratégia por incremento, testes de caracterização, ciclos curtos):
-**`_bmad-output/implementation-playbook.md`** → Parte B. As Fases 2–5 do
-`bmad-project-lifecycle-guide.md` valem para features maiores em legado.
-
----
-
-## Checklist de Onboarding (copie e marque)
-
-```
-Pré-flight (uma vez)
-[ ] Passo 0  Pré-requisitos instalados (node, python, uv, git, gh, rg, rtk)
-[ ] Passo 1  Repositório clonado/integrado + branch de trabalho criada
-[ ] Passo 2  npx bmad-method@6.12.4 install executado
-[ ] Passo 2.5 Impeccable instalado (skill + hooks) e espelhado em .agents/skills
-[ ] Passo 2.5 Superpowers instalado (plugin OpenCode .opencode/opencode.json + plugin Claude)
-[ ] Passo 2.5 Superpowers telemetry OFF (SUPERPOWERS_DISABLE_TELEMETRY=1)
-[ ] Passo 2.6 tmux instalado + Riaworks Waves (install.sh do vendor) + waves-* espelhadas em .agents/skills
-[ ] Passo 2.6 waves validate sem FAIL (exceto sprint-status antes do planejamento)
-[ ] Passo 3  diff .agents/skills .claude/skills == idêntico
-[ ] Passo 3  rtk init --show → OpenCode plugin + Claude hook OK
-[ ] Passo 4  _bmad/custom/config.toml (projeto) e config.user.toml (pessoal) ajustados
-[ ] Passo 4  Chaves de API do agente configuradas
-[ ] Passo 5  Perfil do projeto registrado (/bmad-project-profile) e confirmado
-[ ] Passo 6  Agente aberto (opencode | claude) e /bmad-help executado
-
-Trilha A — Novo projeto
-[ ] Fase 1 Clarify concluída (ideia validada)
-[ ] Fase 2 Plan concluída (PRD + Arquitetura + UX + Stories)
-[ ] Fase 3 Build — stories implementadas uma a uma
-[ ] Fase 4 Review — code review + testes E2E
-[ ] Fase 5 Learn — retrospectiva + deploy
-
-Trilha B — Projeto legado
-[ ] B.1 Linha de base git limpa + branch
-[ ] B.2 /bmad-project-context executado (AGENTS.md/CLAUDE.md do legado gerado)
-[ ] B.3 /bmad-code-review — linha de base de qualidade registrada
-[ ] B.4 Trabalho enquadrado (pontual | feature | migração | correct-course)
-[ ] B.5 Modernização em ciclos curtos build → review → commit
-```
-
----
+Skills próprias mudam nas **duas** árvores (`.claude/skills/` e `.agents/skills/`). Não rode o
+instalador da v6 aqui. Regras completas: [`AGENTS.md`](../AGENTS.md).
 
 ## Referências
 
-| Documento | Localização | Para quê |
-|-----------|-------------|----------|
-| **Este guia** | `_bmad-output/getting-started.md` | Primeiros passos (você está aqui) |
-| **Migração OpenCode v1→v2** | `_bmad-output/opencode-v1-v2-migration.md` | Continuidade entre terminais v1 e v2 |
-| **Questionário do perfil** | `_bmad-output/scripts/project-init-questionnaire.py` ou `/bmad-project-profile` | Definições do projeto novo ou legado e especialistas a usar |
-| **Manual de Implementação** | `_bmad-output/implementation-playbook.md` | Passo a passo detalhado e sem jargão — Parte A (novo) e Parte B (legado) |
-| Guia de Replicação | `_bmad-output/project-replication-guide.md` | Preparar a máquina em detalhe |
-| Ciclo de Vida (5 fases) | `_bmad-output/bmad-project-lifecycle-guide.md` | Referência de operação e rotina diária |
-| Registro de Ferramentas | `_bmad-output/tools-registry.md` | Inventário de tudo que está instalado |
-| Integração RTK | `_bmad-output/rtk-installation-guide.md` | RTK nos dois agentes |
-| Instruções do projeto | `AGENTS.md` (OpenCode) / `CLAUDE.md` (Claude Code) | Contrato dos agentes |
-| Scripts de instalação | `_bmad-output/scripts/README.md` | Automação Linux/Windows |
-| Deploy | `_bmad-output/coolify-deploy-guide.md` | Entrega em produção |
-| Guia de Instalação da Toolchain | `_bmad-output/toolchain-installation-guide.md` | Instalar/ativar/usar BMAD + Impeccable + Superpowers |
-| Estudo do Superpowers | `_bmad-output/superpowers-study-2026-10-07.md` | Estudo/auditoria do obra/superpowers |
-| Riaworks Waves — instalação e uso | `_bmad-output/vendor/riaworks-waves-3.6.12.4-linux/manuais/` | Manuais PT-BR (instalação + uso do loop e das ondas) |
-
----
-
-**Próximo passo:** conclua os Passos 0–5, depois abra o agente e execute `/bmad-help`.
+| Documento | Para quê |
+|-----------|----------|
+| [`orchestrators-guide.md`](orchestrators-guide.md) | Qual orquestrador usar e o que funciona em cada agente |
+| [`implementation-playbook.md`](implementation-playbook.md) | Passo a passo detalhado, projeto novo e legado |
+| [`bmad-project-lifecycle-guide.md`](bmad-project-lifecycle-guide.md) | As cinco fases e a rotina |
+| [`project-replication-guide.md`](project-replication-guide.md) | Preparar uma máquina em detalhe |
+| [`tools-registry.md`](tools-registry.md) | Inventário de ferramentas e versões |
+| [`coolify-deploy-guide.md`](coolify-deploy-guide.md) | Publicação em produção |
+| [`scripts/README.md`](scripts/README.md) | Scripts de instalação |

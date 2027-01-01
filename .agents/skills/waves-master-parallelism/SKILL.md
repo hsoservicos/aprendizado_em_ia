@@ -94,7 +94,7 @@ Each entry of `{workflow.persistent_facts}` is a fact loaded for the whole sessi
 
 ### Step 4: Load Config
 
-Run `uv run {project-root}/_bmad/scripts/resolve_config.py --project-root {project-root}`
+Run `uv run {project-root}/_bmad/v6/scripts/resolve_config.py --project-root {project-root}`
 (the BMad Method's own resolver: the four central TOML layers, merged) and resolve:
 `planning_artifacts`, `implementation_artifacts`, `communication_language`,
 `document_output_language`, `user_name`; `date` = the system's current date (YYYY-MM-DD).

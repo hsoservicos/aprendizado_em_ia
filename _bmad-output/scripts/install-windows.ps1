@@ -23,7 +23,7 @@ $ProgressPreference = "SilentlyContinue"
 
 $NodeVersion = "24"
 $UVVersion = "0.12.9"
-$BMADVersion = "6.12.4"  # fixado: o 7.x é incompatível com o Riaworks Waves
+$BMADVersion = if ($env:BMAD_VERSION) { $env:BMAD_VERSION } else { "7.3.0" }  # 7.x só para o Claude Code
 
 # ─── Colors ────────────────────────────────────────────────────────
 function Write-Step    { param([string]$Msg) Write-Host "`n═══ $Msg ═══" -ForegroundColor Cyan }
@@ -221,7 +221,13 @@ if (Test-Path "_bmad") {
     Write-Info "BMAD already installed"
 } else {
     Write-Info "Installing BMAD Method..."
-    npx "bmad-method@$BMADVersion" install
+    if ($BMADVersion -like "6.*") {
+        npx "bmad-method@$BMADVersion" install
+    } else {
+        npx "bmad-method@$BMADVersion" install -m method,bmad-loop -t claude-code -y
+        Write-Info "Claude Code: diga 'bmad setup' no agente para concluir."
+        Write-Info "Projeto so com OpenCode/FreeBuff? Defina BMAD_VERSION=6.12.4. Uma versao por projeto."
+    }
 }
 
 # ─── Phase 10: Project Structure ──────────────────────────────────
@@ -357,7 +363,7 @@ Write-Host ".opencode\commands\:           $CommandsCount"
 if ($AgentsSkills -eq $ClaudeSkills -and $AgentsSkills -gt 0) {
     Write-OK "Skill trees match across both agents"
 } else {
-    Write-Warn "Skill trees differ — run: npx bmad-method@6.12.4 install"
+    Write-Info "Árvores diferentes: esperado quando o Claude Code está no BMad 7 e os demais no 6."
 }
 
 Write-Host ""

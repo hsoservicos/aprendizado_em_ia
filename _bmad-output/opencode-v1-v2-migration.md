@@ -217,7 +217,7 @@ for converter:
 - [ ] Instalar a v2: `curl -fsSL https://opencode.ai/install | bash` (substitui o binário v1).
 - [ ] Verificar modelo/credenciais/agentes/MCP: `opencode` → `/mcps`, `/models`.
 - [ ] Confirmar que as 55 skills aparecem (auto-descoberta de `.agents/skills/`).
-- [ ] Toolchain da máquina: rodar o pré-flight do `getting-started.md` (Passo 0)
+- [ ] Toolchain da máquina: rodar o pré-flight do `getting-started.md` (seção 2)
       e os updates de máquina listados em §10.
 
 ### Ambos
@@ -252,7 +252,7 @@ for converter:
 
 > As ferramentas de máquina (Node, npm, uv, CrewAI, gh, registros MCP, plugins)
 > **não vivem no repositório** — cada colaborador precisa atualizá-las uma vez.
-> O `getting-started.md` (Passo 0) cobre o pré-flight completo.
+> O `getting-started.md` (seção 2) cobre o pré-flight completo.
 
 ---
 

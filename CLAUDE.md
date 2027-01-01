@@ -1,36 +1,23 @@
 # CLAUDE.md
 
-Claude Code's entry point for this repository. It is the Claude Code counterpart
-of `AGENTS.md` (which OpenCode reads). **Both coding agents are first-class here**
-and share one source of truth, the same 77 skills (65 BMAD + 1 Impeccable + 11 Riaworks
-Waves), and the same tooling.
+Claude Code's entry point for this repository. **Claude Code is the primary agent** and the
+only one on **BMad 7.3.0** (`.claude/skills/`, 45 skills) with the `bmad-loop` module.
+OpenCode and FreeBuff stay on BMad 6.12.4 (`.agents/skills/`). The version rules and the
+v6 → v7 command table are at the top of `AGENTS.md` and are binding.
 
 @AGENTS.md
 
 ---
 
-## Coding agent parity
+## Coding agents
 
-| Concern | OpenCode | Claude Code |
-|---------|----------|-------------|
-| Instructions | `AGENTS.md` | `CLAUDE.md` → imports `AGENTS.md` |
-| BMAD skills | `.agents/skills/` (77) via `.opencode/commands/*.md` | `.claude/skills/` (77), auto-discovered |
-| Slash commands | `/bmad-*`, `/impeccable`, `/waves-*` (command files) | `/bmad-*`, `/impeccable`, `/waves-*` (native skill discovery) |
-| Waves orchestrator | not working with OpenCode 2.x (see `_bmad-output/orchestrators-guide.md`) | hooks in `.claude/settings.json` (`waves relay <Event>`) + `.claude/agents/waves-agent.md` |
-| Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
-| RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`) |
-| RTK reference | — | `.claude/RTK.md` |
-
-The `.agents/skills/` and `.claude/skills/` trees are kept byte-identical — a
-change to one must be mirrored to the other (BMAD's installer does this on
-`npx bmad-method@6.12.4 install`).
-
-FreeBuff is a **secondary** agent (reads `AGENTS.md` and both skill trees; no hooks,
-RTK or Waves; mind its data policy) — see `_bmad-output/tools-registry.md` §3.8.
+See `AGENTS.md` → *Versões do BMad por agente* and *Coding Agents*. FreeBuff is a
+**secondary** agent (no hooks, RTK or loop; mind its data policy) — see
+`_bmad-output/tools-registry.md` §3.8.
 
 ## Claude Code specifics
 
-- **Skills**: invoke with `/bmad-help`, `/bmad-build`, `/bmad-code-review`, the
+- **Skills**: invoke with `/bmad`, `/bmad-agent-dev`, `/bmad-code-review`, the
   technology agents (`/bmad-agent-angular21`, `/bmad-agent-java21`,
   `/bmad-agent-objectpascal`, `/bmad-agent-delphi`,
   `/bmad-agent-pascal-services`, `/bmad-agent-windows`, `/bmad-agent-linux`), etc. — or
@@ -69,17 +56,10 @@ RTK or Waves; mind its data policy) — see `_bmad-output/tools-registry.md` §3
   `subagent-driven-development` and `bmad-build-auto` in the same session.
   Telemetry is disabled via `env.SUPERPOWERS_DISABLE_TELEMETRY=1` in
   `.claude/settings.json`. Update with `claude plugin update superpowers`.
-- **Riaworks Waves** (unattended build loop + epic parallelism, 3.6.12.4): tool
-  `~/.local/bin/waves`, 11 skills `waves-*` in `.claude/skills/`, hooks
-  `SessionStart`/`Stop`/`SessionEnd`/`PreCompact`/`Notification` → `waves relay
-  <Event>` in `.claude/settings.json`, generated agent `.claude/agents/waves-agent.md`,
-  per-machine policy `.waves/loop/policy.toml` (gitignored). Doors:
-  `/waves-master-tui` (launch/resume/watch a `waves run`), `/waves-master-parallelism
-  <epic>` (plan + execute waves/fronts via subagents), `/waves-tests`, `/waves-config`.
-  Preflight: `waves validate`. **Runs need `tmux` (installed, 3.6) and a
-  `sprint-status.yaml` from `/bmad-sprint-planning`.** Never run a `waves` loop and
-  `bmad-build-auto`/`subagent-driven-development` on the same stories at once. Full
-  section + upgrade/restore steps: `@AGENTS.md` → *Riaworks Waves*.
+- **bmad-loop** (unattended loop, replaces Waves): tool `~/.local/bin/bmad-loop`, skills
+  `bmad-loop-*`; hooks are registered per machine by `bmad-loop init` (not tracked here), per-machine
+  policy `.bmad-loop/policy.toml`. Preflight: `bmad-loop validate --probes`. Full section:
+  `@AGENTS.md` → *bmad-loop*.
 - **Per-machine setup** for both agents at once:
   `rtk init -g --auto-patch --opencode`.
 

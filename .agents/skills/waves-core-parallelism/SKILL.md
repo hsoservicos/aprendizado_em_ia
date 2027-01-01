@@ -73,7 +73,7 @@ Each entry of `{workflow.persistent_facts}` (`file:` prefix = path/glob) is a se
 
 ### Step 4: Load Config
 
-Run `uv run {project-root}/_bmad/scripts/resolve_config.py --project-root {project-root}`
+Run `uv run {project-root}/_bmad/v6/scripts/resolve_config.py --project-root {project-root}`
 (the BMad Method's own resolver: the four central TOML layers, merged) and resolve:
 `planning_artifacts`, `implementation_artifacts`, `communication_language`,
 `document_output_language`. Speak `{communication_language}`. Resolver absent or

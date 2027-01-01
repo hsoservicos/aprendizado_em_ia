@@ -1,5 +1,9 @@
 # Manual de Implementação — Passo a Passo para Projetos Novos e Legados
 
+> ⚠️ **Os comandos BMad deste documento são os da v6 (6.12.4)**, usados por OpenCode e
+> FreeBuff. No Claude Code (BMad 7.3.0) use a tabela de equivalência no topo do
+> [`AGENTS.md`](../AGENTS.md) e **não rode o instalador da v6 nesta base**.
+
 **Versão**: 1.2.0
 **Data**: 2026-10-07
 **Autor**: Hsantos
@@ -142,7 +146,7 @@ Ele lê o estado atual do repositório e recomenda o próximo passo.
 Rode `/bmad-project-profile` (ou
 `python3 _bmad-output/scripts/project-init-questionnaire.py`). Ele grava
 `docs/perfil-do-projeto.md` com as definições do projeto novo ou legado e indica os
-especialistas e o roteiro. Detalhes no Passo 5 de `getting-started.md`.
+especialistas e o roteiro. Detalhes na seção 4 de `getting-started.md`.
 
 ## 4. Princípios de um projeto profissional
 
