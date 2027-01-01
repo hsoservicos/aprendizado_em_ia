@@ -54,14 +54,14 @@ def test_mark_failed_schedules_retry(tmp_path):
 def test_audit_persists_rows(tmp_path):
     store = Store(str(tmp_path / "relay.db"))
 
-    store.audit(42, 99, "deploy", "sound-music-app", "ok")
+    store.audit(42, 99, "deploy", "projeto-b", "ok")
 
     rows = store.audit_rows()
     assert len(rows) == 1
     assert rows[0]["user_id"] == 42
     assert rows[0]["chat_id"] == 99
     assert rows[0]["action"] == "deploy"
-    assert rows[0]["target"] == "sound-music-app"
+    assert rows[0]["target"] == "projeto-b"
     assert rows[0]["result"] == "ok"
 
 

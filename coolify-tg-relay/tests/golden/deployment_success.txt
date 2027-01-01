@@ -1,6 +1,6 @@
 ✅ <b>Deploy concluído</b>
 
-<b>Aplicação:</b> sound-music-app
+<b>Aplicação:</b> projeto-b
 <b>Projeto:</b> Serviços · <b>Ambiente:</b> production
 <b>Commit:</b> <code>bb24bb91</code> fix: corrige reprodução de faixas
 <b>Duração:</b> 2 min 44 s

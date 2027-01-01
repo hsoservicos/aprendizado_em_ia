@@ -17,7 +17,7 @@ class FakeTelegram:
 def _event(name: str, uuid: str, status: str = "finished") -> dict:
     return {
         "event": name,
-        "application_name": "sound-music-app",
+        "application_name": "projeto-b",
         "deployment_uuid": uuid,
         "status": status,
     }
@@ -67,7 +67,7 @@ async def test_digest_aggregates_counts(tmp_path):
         {
             "event": "task_failed",
             "task_name": "backup",
-            "application_name": "sound-music-app",
+            "application_name": "projeto-b",
             "task_uuid": "t1",
             "status": "failed",
         },

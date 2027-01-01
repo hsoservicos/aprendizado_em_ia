@@ -37,8 +37,8 @@ class FakeCoolify:
 
     async def list_applications(self):
         return [
-            {"uuid": "app-1", "name": "sound-music-app", "status": "running:healthy"},
-            {"uuid": "app-2", "name": "markdown-studio", "status": "exited"},
+            {"uuid": "app-1", "name": "projeto-b", "status": "running:healthy"},
+            {"uuid": "app-2", "name": "projeto-c", "status": "exited"},
         ]
 
     async def get_application(self, uuid: str):
@@ -120,7 +120,7 @@ def _texts(telegram) -> str:
 async def test_action_requires_confirmation(tmp_path):
     bot, telegram, coolify, _store, _clock = _bot(tmp_path)
 
-    data = await _propose(bot, telegram, "/deploy sound-music-app")
+    data = await _propose(bot, telegram, "/deploy projeto-b")
 
     assert coolify.calls == []
     assert data.startswith("c:deploy:")
@@ -129,7 +129,7 @@ async def test_action_requires_confirmation(tmp_path):
 
 async def test_confirmation_expires_after_60s(tmp_path):
     bot, telegram, coolify, _store, clock = _bot(tmp_path)
-    data = await _propose(bot, telegram, "/parar sound-music-app")
+    data = await _propose(bot, telegram, "/parar projeto-b")
 
     clock.advance(61)
     await bot.handle_update(_callback(data))
@@ -140,7 +140,7 @@ async def test_confirmation_expires_after_60s(tmp_path):
 
 async def test_callback_is_single_use(tmp_path):
     bot, telegram, coolify, _store, _clock = _bot(tmp_path)
-    data = await _propose(bot, telegram, "/reiniciar sound-music-app")
+    data = await _propose(bot, telegram, "/reiniciar projeto-b")
 
     await bot.handle_update(_callback(data))
     await bot.handle_update(_callback(data))
@@ -151,8 +151,8 @@ async def test_callback_is_single_use(tmp_path):
 
 async def test_rate_limits_actions_per_app(tmp_path):
     bot, telegram, coolify, _store, clock = _bot(tmp_path)
-    first = await _propose(bot, telegram, "/deploy sound-music-app")
-    second = await _propose(bot, telegram, "/deploy sound-music-app")
+    first = await _propose(bot, telegram, "/deploy projeto-b")
+    second = await _propose(bot, telegram, "/deploy projeto-b")
 
     await bot.handle_update(_callback(first))
     clock.advance(5)
@@ -164,7 +164,7 @@ async def test_rate_limits_actions_per_app(tmp_path):
 
 async def test_audit_written_for_action(tmp_path):
     bot, telegram, coolify, store, _clock = _bot(tmp_path)
-    data = await _propose(bot, telegram, "/iniciar sound-music-app")
+    data = await _propose(bot, telegram, "/iniciar projeto-b")
 
     await bot.handle_update(_callback(data))
 

@@ -397,9 +397,9 @@ Rate limit: 1 ação por (usuário, app) a cada 30 s. Auditoria em `audit`.
 
 ### Tarefa 9: Validação ponta a ponta e corte do canal nativo
 
-- [x] **Passo 1:** deploy real em `sound-music-app` → mensagem com commit `bb24bb91` e duração de 36 s.
+- [x] **Passo 1:** deploy real em `projeto-b` → mensagem com commit `bb24bb91` e duração de 36 s.
 - [x] **Passo 2:** falha de deploy validada com payload sintético `deployment_failed` (template + entrega); não foi feito deploy com commit inválido para não alterar a configuração da aplicação.
-- [x] **Passo 3:** `docker stop` real tentado em `sound-music-app`, sem evento: o Coolify 4.6.0 não dispara `Application\StatusChanged` (classe sem dispatcher). Cobertura por payload sintético.
+- [x] **Passo 3:** `docker stop` real tentado em `projeto-b`, sem evento: o Coolify 4.6.0 não dispara `Application\StatusChanged` (classe sem dispatcher). Cobertura por payload sintético.
 - [x] **Passo 4:** `task_success`/`task_failed` validados com payloads sintéticos; tarefa agendada real não foi criada para evitar resíduos no Coolify.
 - [x] **Passo 5:** enviar payloads de exemplo para os eventos sem gatilho natural (backup, disco, patch, traefik) e conferir — 19/19 entregues.
 - [x] **Passo 6:** matriz de eventos preenchida 19/19 (real em `deployment_success`; sintéticos nos demais).
