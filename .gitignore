@@ -71,3 +71,6 @@ _bmad-output/samba-rede-local/
 
 # Motor do Impeccable: baixado e verificado no primeiro uso, por máquina
 **/skills/impeccable/scripts/bin/
+
+# cópias de trabalho isoladas criadas pelos agentes (waves validate exige árvore limpa)
+.claude/worktrees/
