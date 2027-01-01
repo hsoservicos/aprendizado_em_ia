@@ -39,7 +39,7 @@ class Linux(unittest.TestCase):
         for nome in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME"):
             ambiente.pop(nome, None)
         r = subprocess.run(["bash", str(SH)], cwd=casa, env=ambiente,
-                           capture_output=True, text=True, timeout=120)
+                           capture_output=True, text=True, encoding="utf-8", timeout=120)
         return r, casa
 
     def test_relata_as_secoes_sem_erro(self):
@@ -93,7 +93,7 @@ class Windows(unittest.TestCase):
 
     def pwsh(self, codigo, **extra):
         return subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-Command", codigo],
-                              capture_output=True, text=True, timeout=120,
+                              capture_output=True, text=True, encoding="utf-8", timeout=120,
                               env=dict(os.environ, POWERSHELL_TELEMETRY_OPTOUT="1", **extra))
 
     @unittest.skipUnless(PWSH, "precisa do pwsh")
@@ -130,7 +130,7 @@ class Windows(unittest.TestCase):
     @unittest.skipUnless(PWSH, "precisa do pwsh")
     def test_diagnostico_termina_mesmo_sem_os_cmdlets_do_windows(self):
         r = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-File", str(PS1)],
-                           capture_output=True, text=True, timeout=120,
+                           capture_output=True, text=True, encoding="utf-8", timeout=120,
                            env=dict(os.environ, POWERSHELL_TELEMETRY_OPTOUT="1", API_TOKEN=SECRETO))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         for secao in ("Sistema", "Privilégio", "Recursos", "Pendências", "Serviços parados",

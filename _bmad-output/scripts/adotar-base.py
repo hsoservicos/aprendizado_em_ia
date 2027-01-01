@@ -95,7 +95,15 @@ def completar_gitignore(destino, simular):
         arquivo.write_bytes(atual + separador + ("\n".join(IGNORAR) + "\n").encode("utf-8"))
 
 
+def usar_utf8():
+    """No Windows, entrada e saída redirecionadas usam cp1252 e quebram nos acentos e setas."""
+    for fluxo in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(fluxo, "reconfigure"):
+            fluxo.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main():
+    usar_utf8()
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("destino", type=Path, help="pasta do projeto que vai receber a base")
     parser.add_argument("--simular", action="store_true", help="só mostra o que faria")

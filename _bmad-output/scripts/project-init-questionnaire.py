@@ -524,7 +524,15 @@ def validar(perguntas, caminho):
     return 0
 
 
+def usar_utf8():
+    """No Windows, entrada e saída redirecionadas usam cp1252 e quebram nos acentos e setas."""
+    for fluxo in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(fluxo, "reconfigure"):
+            fluxo.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main():
+    usar_utf8()
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--project-root", type=Path, default=Path.cwd())
     modo = parser.add_mutually_exclusive_group()
