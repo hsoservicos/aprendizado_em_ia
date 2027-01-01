@@ -182,3 +182,13 @@ Correções ao texto acima: o repositório tem **duas** aplicações, e o *Proje
 
 Não revisado: conteúdo do PRD, de `DESIGN.md`, `EXPERIENCE.md` e da análise do Coolify; build da
 imagem desta aplicação.
+
+## 10. Verificação de pacotes e dependências (somente leitura)
+
+Nada foi instalado nem atualizado.
+
+- **Relay:** sem vulnerabilidades conhecidas na OSV para os 31 pacotes do lock. Há 3 patches, 1 minor
+  e 3 trocas de `0.x` (FastAPI, Uvicorn, httpx), já testadas na seção 4 (81 testes passam).
+- **Sistema e ferramentas:** 2 pacotes de segurança no `apt` (`libtirpc`), `corepack` 0.37.0 e
+  CrewAI 1.15.56. Pacotes `pip` do usuário têm versões novas, mas não convém atualizar em lote.
+- O restante da máquina está em um relatório privado, fora do git.
