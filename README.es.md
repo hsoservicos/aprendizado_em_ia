@@ -125,9 +125,13 @@ ejecutes el instalador de BMad 6 dentro de este repositorio: deshace la versión
 
 ## Licencia y créditos
 
-El responsable declara el proyecto como MIT; todavía no se ha incluido el archivo `LICENSE`.
-Los componentes de terceros tienen su propia licencia: [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD),
-[Impeccable](https://github.com/pbakaus/impeccable), [Superpowers](https://github.com/obra/superpowers)
-y el paquete de Riaworks Waves en `_bmad-output/vendor/`.
+El contenido propio está bajo la [licencia MIT](LICENSE). La regla del proyecto es usar **solo
+componentes libres o de código abierto**, con una excepción declarada: Claude Code, el agente
+principal, es propietario (OpenCode es la alternativa MIT), y los modelos de IA son servicios de
+terceros.
+
+La [**compilación de licencias**](licencas/README.md) (en portugués) enumera lo que se
+redistribuye, las dependencias, las herramientas y las excepciones. Este proyecto no es oficial ni
+está respaldado por BMad Code, LLC.
 
 Mantenido por **Hsantos**.

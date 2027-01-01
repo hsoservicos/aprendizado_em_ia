@@ -60,6 +60,13 @@ class AdotarBase(unittest.TestCase):
         self.assertNotIn("## Project State", self.ler("AGENTS.md"))
         self.assertNotIn("permissions", json.loads(self.ler(".claude/settings.json")))
 
+    def test_leva_as_licencas_sem_criar_license_no_projeto(self):
+        self.assertEqual(adotar(self.projeto).returncode, 0)
+        for nome in ("README.md", "aprendizado-em-ia.txt", "bmad-method-7.txt", "impeccable.txt"):
+            self.assertTrue((self.projeto / "licencas-da-base" / nome).is_file(), nome)
+        self.assertFalse((self.projeto / "LICENSE").exists())
+        self.assertFalse((self.projeto / "licencas").exists())
+
     def test_nunca_sobrescreve_e_avisa(self):
         (self.projeto / "AGENTS.md").write_text("regras da equipe\n", encoding="utf-8")
         (self.projeto / ".gitignore").write_text("dist/", encoding="utf-8")

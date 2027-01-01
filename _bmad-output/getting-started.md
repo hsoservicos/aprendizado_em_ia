@@ -74,6 +74,7 @@ O script:
 - acrescenta ao `.gitignore` os arquivos locais desta máquina;
 - **não** leva a lista de comandos pré-aprovados do Claude Code (`--com-permissoes` leva;
   leia antes a lista em `.claude/settings.json` da base);
+- leva as licenças do que copiou para `licencas-da-base/`, sem criar `LICENSE` no seu projeto;
 - não copia as aplicações nem a documentação da própria base.
 
 Se o seu projeto já tem `CLAUDE.md`, acrescente nele uma linha com `@AGENTS.md`.
@@ -199,3 +200,4 @@ instalador da v6 aqui. Regras completas: [`AGENTS.md`](../AGENTS.md).
 | [`tools-registry.md`](tools-registry.md) | Inventário de ferramentas e versões |
 | [`coolify-deploy-guide.md`](coolify-deploy-guide.md) | Publicação em produção |
 | [`scripts/README.md`](scripts/README.md) | Scripts de instalação |
+| [`../licencas/README.md`](../licencas/README.md) | Licenças do projeto, dependências, ferramentas e exceções |

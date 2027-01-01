@@ -122,9 +122,11 @@ instalador do BMad 6 dentro deste repositório: ele desfaz a versão 7 do Claude
 
 ## Licença e créditos
 
-O mantenedor declara o projeto como MIT; o arquivo `LICENSE` ainda não foi incluído.
-Componentes de terceiros têm licença própria: [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD),
-[Impeccable](https://github.com/pbakaus/impeccable), [Superpowers](https://github.com/obra/superpowers)
-e o pacote do Riaworks Waves em `_bmad-output/vendor/`.
+O conteúdo próprio está sob a [licença MIT](LICENSE). A regra do projeto é usar **somente
+componentes livres ou open source**, com uma exceção declarada: o Claude Code, agente principal,
+é proprietário (o OpenCode é a alternativa MIT), e os modelos de IA são serviços de terceiros.
+
+A [**compilação de licenças**](licencas/README.md) lista o que é redistribuído, as dependências,
+as ferramentas e as exceções. Este projeto não é oficial nem endossado pela BMad Code, LLC.
 
 Mantido por **Hsantos**.

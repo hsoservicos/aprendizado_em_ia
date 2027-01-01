@@ -294,6 +294,14 @@ porque = "Os agentes enviam o que leem a um serviço externo."
 essencial = true
 
 [[pergunta]]
+id = "S05"
+secao = "Licenças"
+texto = "Que licença as dependências e ferramentas podem ter?"
+porque = "Os especialistas só sugerem o que couber nessa regra e registram o que entrar."
+opcoes = ["somente livres ou open source", "comerciais também, com aprovação"]
+padrao = "somente livres ou open source"
+
+[[pergunta]]
 id = "C01"
 secao = "Agentes e automação"
 texto = "Quais agentes de codificação serão usados?"
