@@ -48,66 +48,6 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/hsantos/.local/bin/bmad-loop relay SessionStart"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/hsantos/.local/bin/bmad-loop relay Stop"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/hsantos/.local/bin/bmad-loop relay SessionEnd"
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/hsantos/.local/bin/bmad-loop relay PreCompact"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/hsantos/.local/bin/bmad-loop relay Notification"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/hsantos/.local/bin/bmad-loop relay StopFailure"
-          }
-        ]
-      }
     ]
   }
 }

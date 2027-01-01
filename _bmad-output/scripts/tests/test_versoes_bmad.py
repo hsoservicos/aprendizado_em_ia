@@ -48,7 +48,15 @@ class SeparacaoDasVersoes(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in skills.glob("waves-*")), [])
         ajustes = (ROOT / ".claude" / "settings.json").read_text(encoding="utf-8")
         self.assertNotIn("waves relay", ajustes)
-        self.assertIn("bmad-loop relay", ajustes)
+
+
+class BaseClonavel(unittest.TestCase):
+    """O que vai para o repositório precisa funcionar em outra máquina."""
+
+    def test_ajustes_do_claude_nao_trazem_caminho_de_usuario_nem_registro_de_loop(self):
+        ajustes = (ROOT / ".claude" / "settings.json").read_text(encoding="utf-8")
+        self.assertNotRegex(ajustes, r"/home/|/Users/|[A-Za-z]:\\\\Users")
+        self.assertNotIn(" relay ", ajustes)
 
 
 if __name__ == "__main__":

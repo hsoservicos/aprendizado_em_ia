@@ -57,7 +57,7 @@ See `AGENTS.md` → *Versões do BMad por agente* and *Coding Agents*. FreeBuff 
   Telemetry is disabled via `env.SUPERPOWERS_DISABLE_TELEMETRY=1` in
   `.claude/settings.json`. Update with `claude plugin update superpowers`.
 - **bmad-loop** (unattended loop, replaces Waves): tool `~/.local/bin/bmad-loop`, skills
-  `bmad-loop-*`, hooks in `.claude/settings.json` → `bmad-loop relay <Event>`, per-machine
+  `bmad-loop-*`; hooks are registered per machine by `bmad-loop init` (not tracked here), per-machine
   policy `.bmad-loop/policy.toml`. Preflight: `bmad-loop validate --probes`. Full section:
   `@AGENTS.md` → *bmad-loop*.
 - **Per-machine setup** for both agents at once:

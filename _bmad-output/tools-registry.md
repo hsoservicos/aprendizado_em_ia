@@ -250,7 +250,7 @@ Removed in `d6e8139`: `bmad-docker`, `bmad-python314`, `bmad-php84`,
 | Component | Location | Purpose |
 |-----------|----------|---------|
 | **Instructions** | `CLAUDE.md` | Entry point; `@AGENTS.md` import + Claude-specific notes |
-| **Settings** | `.claude/settings.json` | Tool allow-list (`uv`, `rtk`, `rg`, `gh`, `crewai`, `npx bmad-method`) + RTK `PreToolUse` hook + Waves relay hooks (`SessionStart`/`Stop`/`SessionEnd`/`PreCompact`/`Notification` → `/home/hsantos/.local/bin/waves relay <Event>`) |
+| **Settings** | `.claude/settings.json` | Tool allow-list (`uv`, `rtk`, `rg`, `gh`, `crewai`, `npx bmad-method`) + RTK `PreToolUse` hook. Hooks do `bmad-loop` não são versionados: `bmad-loop init` os grava por máquina |
 | **Settings (local)** | `.claude/settings.local.json` | Impeccable hooks (gitignored, per-machine) |
 | **RTK reference** | `.claude/RTK.md` | RTK command reference for the agent |
 | **Skills** | `.claude/skills/` (66) | Auto-discovered; invoked as `/bmad-*`, `/impeccable`, `/waves-*`, or model-selected |
@@ -553,6 +553,8 @@ pelos dados. Confira o aviso no seletor de modelo e
 | Instalação v7 | `npx bmad-method@7.3.0 install --modules method,bmad-loop --tools claude-code` + `bmad setup` |
 | Removido do Claude | 32 skills aposentadas pela v7 e as 11 `waves-*` (continuam em `.agents/`) |
 | Não executado | limpeza `migrate_v6.py --clean` e `bmad migrate` (não há planejamento a migrar) |
+| Hooks do bmad-loop | por máquina (`bmad-loop init`), **não versionados**: trazem caminho absoluto |
+| Levar a outro projeto | `_bmad-output/scripts/adotar-base.py` (não sobrescreve; não leva `permissions`) |
 
 **Como voltar:** reverter o commit da atualização no Git e `uv tool uninstall bmad-loop`.
 
@@ -656,7 +658,7 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 ├── .claude/                 # Claude Code integration
 │   ├── skills/              # 66 skills (byte-identical mirror)
 │   ├── agents/              # impeccable-*.md (4) + waves-agent.md (generated)
-│   ├── settings.json        # tool allow-list + RTK PreToolUse hook + waves relay hooks
+│   ├── settings.json        # tool allow-list + RTK PreToolUse hook
 │   └── RTK.md               # RTK command reference for the agent
 ├── .opencode/commands/      # 66 OpenCode command wrappers
 ├── .waves/loop/             # Waves per-machine state: policy.toml, runs/, cache/ (gitignored)

@@ -1,621 +1,132 @@
-# BMAD Method — Agile AI-Driven Development
+# Help and support for new and legacy projects, with AI agents
 
-![Version](https://img.shields.io/badge/version-6.12.4-blue)
-![Skills](https://img.shields.io/badge/skills-77-green)
-![CrewAI](https://img.shields.io/badge/CrewAI-1.15.56-purple)
-![Coolify](https://img.shields.io/badge/Coolify-4.3.14-orange)
-![License](https://img.shields.io/badge/license-MIT-yellow)
+![BMad 7.3.0](https://img.shields.io/badge/BMad%207.3.0-Claude%20Code-blue)
+![BMad 6.12.4](https://img.shields.io/badge/BMad%206.12.4-OpenCode-lightgrey)
 
 **Languages:** English | [Português Brasil](README.pt-BR.md) | [Español](README.es.md)
 
----
+**This project exists to help developers, and anyone else who needs a hand, with their
+projects.** It is for people starting a **new** project and for people maintaining or
+modernizing a **legacy** one that is still being worked on. It is a support base: you bring it
+into your project, and AI agents help you understand, plan, build, review and document, while
+the decisions stay yours.
 
-> **BMad versions differ by agent.** Claude Code (primary) uses **7.3.0**; OpenCode and
-> FreeBuff use **6.12.4**. Never run the v6 installer inside this repository. See
-> [`AGENTS.md`](AGENTS.md#versões-do-bmad-por-agente--leia-primeiro).
+> The agents are configured to answer in Brazilian Portuguese, and the detailed guides are
+> written in Portuguese.
 
-## Overview
+## What you get
 
-BMAD Method (Breakthrough Method for Agile Development) is an AI-powered development framework that integrates specialized agents and skills into your development workflow. This project provides a complete environment for agile software development using AI assistants, with **Coolify deployment** support for self-hosted PaaS infrastructure.
+- **A questionnaire** that turns your needs into a project profile and names the specialists to
+  use. It also works without AI, in the terminal.
+- **Specialists** for Object Pascal (Lazarus and Delphi), Pascal APIs and services, Angular,
+  Java, and for Windows and Linux terminals.
+- **The BMad method**, from shaping the idea to reviewing the code.
+- **Guides** for new and legacy projects, and safety rules for operating the terminal.
 
-**Key Features:**
-- 77 specialized skills for different development tasks
-- 2 technology-specific agents (Angular 21, Java 21)
-- **Riaworks Waves** — unattended build loop (`waves run`) + epic-level parallelism (`/waves-master-parallelism`), driving `bmad-build-auto` in fresh sessions
-- Integration with OpenCode and Claude Code IDEs
-- Automated validation and rendering scripts
-- Token compression via RTK
-- **CrewAI** CLI for products with AI agents (not integrated with BMad)
-- **Coolify deployment** guides and automation scripts
+## Get started
 
----
-
-## First Steps (start here)
-
-If you are a team member picking up this repository to **build a new project** or
-to **modernize/update a legacy one**, follow the onboarding guide first:
-
-**➡️ [`_bmad-output/getting-started.md`](_bmad-output/getting-started.md)**
-
-The pre-flight (do once, in order):
-
-| # | Step | Command |
-|---|------|---------|
-| 0 | Install the toolchain + both agents | `./_bmad-output/scripts/install-linux.sh --project-dir "$PWD"` |
-| 1 | Get the repo + working branch | `git clone … && cd … && git checkout -b feat/setup` |
-| 2 | Install/update BMAD | `npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code` |
-| 3 | Verify toolchain, both agents, RTK | `diff -rq .agents/skills .claude/skills && rtk init --show` |
-| 4 | Configure the project | edit `_bmad/custom/config.toml` + `_bmad/config.user.toml` |
-| 5 | Open an agent, then orient | `opencode` or `claude` → `/bmad-help` |
-
-Then pick a track:
-
-| Track | When | Where it goes |
-|-------|------|---------------|
-| **A — New project (greenfield)** | no code yet | `/bmad-help` → 5-phase lifecycle |
-| **B — Legacy project (brownfield)** | existing codebase to modernize | `/bmad-project-context` → `/bmad-code-review` → `/bmad-build` |
-
-### Detailed step-by-step (any skill level)
-
-For a fully documented, jargon-free walkthrough of both tracks — concepts,
-exact commands, expected inputs/outputs, quality gates, troubleshooting — use the
-implementation playbook. It is written for team members **regardless of software
-engineering background**:
-
-**➡️ [`_bmad-output/implementation-playbook.md`](_bmad-output/implementation-playbook.md)** — *Manual de Implementação (PT-BR)*
-
-| Guide | Use it for |
-|-------|-----------|
-| [`getting-started.md`](_bmad-output/getting-started.md) | 5-minute orientation + pre-flight + track selector |
-| [`implementation-playbook.md`](_bmad-output/implementation-playbook.md) | **The detailed how-to for a new or legacy project (Parts A & B), glossary, Definition of Done, FAQ** |
-| [`bmad-project-lifecycle-guide.md`](_bmad-output/bmad-project-lifecycle-guide.md) | Operator reference: the 5 phases and the daily routine |
-
----
-
-## Quick Start
-
-### Prerequisites
-
-| Tool | Required Version | Purpose |
-|------|-----------------|---------|
-| Node.js | >= 20.12 | JavaScript runtime |
-| Python | >= 3.12 | Script execution |
-| uv | >= 0.12 | Python package management |
-| Git | Any | Version control |
-| GitHub CLI (`gh`) | Any | Repo / PR / release operations |
-| RTK | >= 0.47 | Token compression for both agents (optional) |
-| ripgrep | >= 14.0 | Fast search, RTK dependency (recommended) |
-| CrewAI | >= 1.15 | Multi-agent orchestration (optional) |
-| Coding agent | — | OpenCode >= 1.18 and/or Claude Code >= 2.1 |
-
-> Every tool above is usable from **both** OpenCode and Claude Code. See
-> [Coding Agents](#coding-agents).
-
-### Automated Installation
+You need Git, Python 3.12+, [uv](https://docs.astral.sh/uv/) and one agent: Claude Code or
+OpenCode (both require an account or an API key from a model provider).
 
 ```bash
-# Linux (Ubuntu/Debian)
-chmod +x _bmad-output/scripts/install-linux.sh
-./_bmad-output/scripts/install-linux.sh
+# 1. download the base once
+git clone https://github.com/hsoservicos/aprendizado_em_ia.git
 
-# Windows (PowerShell as Administrator)
-powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1
+# 2. bring it into your project, new or existing (nothing of yours is overwritten)
+python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project --simular   # dry run
+python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project --usuario "Your Name"
+
+# 3. inside your project, describe what you need
+python3 _bmad-output/scripts/project-init-questionnaire.py --essencial
+
+# 4. open the agent
+claude      # first command: /bmad
+opencode    # first command: /bmad-help
 ```
 
-### Manual Installation
+On Windows, use `python` instead of `python3`. Full walkthrough, requirements and optional
+tools: [**Getting started**](_bmad-output/getting-started.md).
+
+## Which is your case?
+
+| | New project | Legacy project |
+|---|---|---|
+| Start by | shaping the idea and writing requirements | checking it builds and capturing its context |
+| Commands | `/bmad-brainstorming`, `/bmad-agent-pm` (OpenCode: `/bmad-create-prd`) | `/bmad-project-context`, `/bmad-code-review` |
+| Then | architecture, tasks, build, review | tests for current behaviour, small changes, review |
+
+Jargon-free details: [Implementation playbook](_bmad-output/implementation-playbook.md).
+
+## Agents
+
+| | Claude Code (primary) | OpenCode |
+|---|---|---|
+| BMad | 7.3.0 | 6.12.4 |
+| Skills | `.claude/skills/` | `.agents/skills/` |
+| Start with | `/bmad` | `/bmad-help` |
+| Unattended loop | `bmad-loop` (experimental) | none |
+
+FreeBuff is a secondary agent: do not use it on private code, since the service may use content
+for ads and training. Command mapping between versions: [`AGENTS.md`](AGENTS.md).
+
+## Specialists
+
+| Subject | Command |
+|---------|---------|
+| Object Pascal (Lazarus/Free Pascal by default) | `/bmad-agent-objectpascal` |
+| Delphi 7 to 13, VCL and FireMonkey | `/bmad-agent-delphi` |
+| REST APIs and services in Pascal (Horse), Windows and Linux | `/bmad-agent-pascal-services` |
+| Angular 21 | `/bmad-agent-angular21` |
+| Java 21 | `/bmad-agent-java21` |
+| Windows terminal | `/bmad-agent-windows` |
+| Linux terminal | `/bmad-agent-linux` |
+
+## Before you rely on it
+
+- Agents run commands and change files. Work on a branch, read what they propose, and do not
+  hand them passwords, tokens or customer data.
+- For `sudo`, elevated or destructive commands, the rule in this base is to explain and wait for
+  your approval.
+- **Not tested yet:** `bmad-loop` was only validated up to its dry run; the Windows scripts and
+  the adoption script were checked on Linux, not run on Windows.
+
+## What is in the repository
+
+| Path | Content |
+|------|---------|
+| `.claude/`, `.agents/`, `.opencode/` | skills and settings for each agent |
+| `AGENTS.md`, `CLAUDE.md` | rules the agents read |
+| `_bmad/` | BMad engine and configuration |
+| `_bmad-output/` | guides, reports and scripts |
+| `app/`, `coolify-tg-relay/` | the base's own applications (not copied on adoption; `app/` is not deployed and has open defects) |
+
+## Documentation
+
+| Document | Purpose |
+|----------|---------|
+| [Getting started](_bmad-output/getting-started.md) | install, adopt and begin |
+| [Implementation playbook](_bmad-output/implementation-playbook.md) | step by step for new and legacy |
+| [Lifecycle guide](_bmad-output/bmad-project-lifecycle-guide.md) | the five phases and the daily routine |
+| [Orchestrators](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves and CrewAI |
+| [Tools registry](_bmad-output/tools-registry.md) | versions, paths and history |
+| [Setting up a machine](_bmad-output/project-replication-guide.md) | detailed installation |
+| [Deploying with Coolify](_bmad-output/coolify-deploy-guide.md) | self-hosted deployment |
+| [RTK](_bmad-output/rtk-installation-guide.md) | saving tokens on terminal output |
+
+## Contributing
 
 ```bash
-# Install BMAD Method (regenerates both skill trees + OpenCode commands)
-npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code
-
-# Wire RTK into both coding agents (per machine)
-rtk init -g --auto-patch --opencode
-
-# Start either agent — the BMAD commands are identical
-opencode        # or: claude
-
-# In either agent
-/bmad-help
+python3 -m unittest discover -s _bmad-output/scripts/tests
 ```
 
----
+Custom skills change in both trees (`.claude/skills/` and `.agents/skills/`). Do not run the
+BMad 6 installer inside this repository: it undoes the version 7 setup used by Claude Code.
 
-## Coding Agents
+## License and credits
 
-**Claude Code is the primary agent** and is on a newer BMad than the others.
+The maintainer states the project is MIT; the `LICENSE` file has not been added yet.
+Third-party components keep their own licenses: [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD),
+[Impeccable](https://github.com/pbakaus/impeccable), [Superpowers](https://github.com/obra/superpowers)
+and the Riaworks Waves bundle in `_bmad-output/vendor/`.
 
-| Concern | OpenCode (and FreeBuff) | Claude Code |
-|---------|----------|-------------|
-| BMad | 6.12.4 | 7.3.0 |
-| Skills | `.agents/skills/` (77) | `.claude/skills/` (45) |
-| Start with | `/bmad-help` | `/bmad` |
-| Unattended loop | none | `bmad-loop` (experimental) |
-
-The two skill trees differ on purpose. Details and the command mapping are at the top of
-[`AGENTS.md`](AGENTS.md). RTK on a new machine: `rtk init -g --auto-patch --opencode`.
-
----
-
-## Project Structure
-
-```
-<project-root>/
-├── .agents/skills/          # 77 BMAD skills (OpenCode)
-├── .claude/                 # Claude Code integration
-│   ├── skills/              # 45 skills (BMad 7)
-│   ├── settings.json        # tool allow-list + RTK PreToolUse hook
-│   └── RTK.md               # RTK command reference for the agent
-├── .opencode/commands/      # 77 OpenCode command wrappers
-├── .git/                    # Git repository
-├── AGENTS.md                # OpenCode instructions
-├── CLAUDE.md                # Claude Code instructions (imports AGENTS.md)
-├── _bmad/                   # BMAD framework
-│   ├── _config/             # Manifests & configs
-│   ├── core/                # Core skills
-│   ├── bmm/                 # BMM skills
-│   ├── scripts/             # Python scripts
-│   ├── config.toml          # Main config
-│   └── config.user.toml     # User config
-├── _bmad-output/            # Implementation artifacts
-│   ├── getting-started.md              # First steps / onboarding (new + legacy)
-│   ├── implementation-playbook.md      # Detailed step-by-step, any skill level (Parts A & B)
-│   ├── bmad-project-lifecycle-guide.md # 5-phase lifecycle, step by step
-│   ├── coolify-deploy-guide.md         # Coolify deploy overview
-│   ├── coolify-github-deploy-guide.md  # GitHub repo deploy guide
-│   ├── coolify-local-deploy-guide.md   # Local deploy guide (no Git)
-│   ├── coolify-cloudflare-tunnel-deploy-playbook.md  # Cloudflare tunnel playbook
-│   ├── crewai-integration-guide.md     # CrewAI + BMAD integration
-│   ├── docker-skill-implementation.md  # Docker agent docs
-│   ├── php84-skill-implementation.md   # PHP 8.4 agent docs
-│   ├── postgres18-skill-implementation.md  # PostgreSQL 18 docs
-│   ├── project-replication-guide.md    # Full setup guide
-│   ├── python314-skill-implementation.md   # Python 3.14 docs
-│   ├── rtk-installation-guide.md       # RTK setup
-│   ├── tools-registry.md              # Tools inventory
-│   └── scripts/
-│       ├── coolify-deploy.sh           # Coolify deploy automation
-│       ├── install-linux.sh            # Linux installation
-│       ├── install-windows.ps1         # Windows installation
-│       ├── installation-validation-report.md
-│       ├── README.md
-│       ├── test-local.sh              # Local testing
-│       └── windows-script-validation-report.md
-├── docs/                    # Project knowledge
-└── README.md                # This file
-```
-
----
-
-## BMAD Skills (77 Total)
-
-> The list below is the BMad 6 set (`.agents/skills/`). Claude Code uses the BMad 7 names.
-
-> 65 `bmad-*` + 1 `impeccable` + 11 `waves-*` (Riaworks Waves — see `AGENTS.md`). Both agents expose the same 77.
-
-### Core Skills (24)
-
-| Skill | Purpose |
-|-------|---------|
-| `bmad-help` | Orient to workflow, get recommendations |
-| `bmad-build` | Main code implementation |
-| `bmad-build-auto` | Autonomous build loop |
-| `bmad-brainstorming` | Ideation and creative exploration |
-| `bmad-forge-idea` | Pressure-test ideas |
-| `bmad-create-prd` | Product requirements document |
-| `bmad-architecture` | System architecture design |
-| `bmad-ux` | UX patterns and design specs |
-| `bmad-create-epics-and-stories` | Break work into stories |
-| `bmad-sprint-planning` | Sprint readiness |
-| `bmad-code-review` | Adversarial code review |
-| `bmad-retrospective` | Epic retrospective |
-| `bmad-angular21` | Angular 21: standalone APIs, signals, new control flow |
-| `bmad-java21` | Java 21: virtual threads, pattern matching, records |
-| `bmad-objectpascal` | Object Pascal (Delphi and Free Pascal): memory, exceptions, generics, Unicode |
-| `bmad-delphi` | Delphi 7 to 13: VCL, FMX, integration, migration |
-| `bmad-pascal-services` | Object Pascal REST APIs and microservices for Windows and Linux (Horse) |
-| `bmad-project-profile` | Project questionnaire (new or legacy) and which specialists to use; Lazarus is the default for Object Pascal |
-| `bmad-windows` | Safe operation of Microsoft Windows terminals (PowerShell, services, programs, network) |
-| `bmad-linux` | Safe operation of Linux terminals (packages, services, permissions, network) |
-| ... | and more |
-
-### Technology Agents (5)
-
-| Agent | Skills | Focus |
-|-------|--------|-------|
-| `bmad-agent-angular21` | 1 | Standalone APIs, signals, new control flow, SSR/hydration |
-| `bmad-agent-java21` | 1 | Virtual threads, pattern matching, sequenced collections, records |
-| `bmad-agent-objectpascal` | 5 | Language, memory, encoding, portability, code quality |
-| `bmad-agent-delphi` | 7 | Diagnosis, VCL, FMX, integration, migration, quality gate, IDE and AI |
-| `bmad-agent-delphi` | 7 | Diagnosis, VCL, FMX, integration, migration, quality gate, IDE and AI |
-| `bmad-agent-pascal-services` | 6 | Architecture, API contract, implementation, security, deployment, quality gate |
-| `bmad-agent-windows` | 6 | Diagnostics, programs, services, network, development, PowerShell |
-| `bmad-agent-linux` | 6 | Diagnostics, packages, services, network, development, shell scripts |
-
----
-
-## BMAD Workflow Phases
-
-1. **Clarify** — `bmad-help`, `bmad-brainstorming`, `bmad-forge-idea`
-2. **Plan** — `bmad-create-prd`, `bmad-architecture`, `bmad-ux`, `bmad-create-epics-and-stories`
-3. **Build** — `bmad-build`, `bmad-build-auto`
-4. **Review** — `bmad-code-review`, `bmad-checkpoint-preview`
-5. **Learn** — `bmad-retrospective`
-
-Small changes can skip straight to build. Complex work follows the full path.
-
----
-
-## CrewAI
-
-CrewAI (1.15.56) is installed as a standalone CLI for projects whose **product** uses AI
-agents. **It is not integrated with BMad**: this repository ships no bridge module, and
-`_bmad-output/crewai-integration-guide.md` is a design sketch. To orchestrate the
-development work itself, see `_bmad-output/orchestrators-guide.md`.
-
-```bash
-cd /path/outside/this/repo
-crewai create crew my-product --skip-provider --classic
-cd my-product && crewai install
-crewai run   # needs an LLM provider API key in .env
-```
-
----
-
-## Coolify Deployment
-
-Self-hosted PaaS deployment using **Coolify v4.3.14**. Deploy applications via Git repositories or locally without Git.
-
-### Deployment Methods
-
-| Method | Source | Auth | Best For |
-|--------|--------|------|----------|
-| **Public Repository** | Git HTTPS URL | None | Open source projects |
-| **Deploy Key** | Git SSH URL | SSH key | Single private repo |
-| **GitHub App** | Git (multi-repo) | OAuth + Webhook | Teams, multiple repos |
-| **Docker Image** | Registry (Docker Hub/GHCR) | None/Token | Pre-built images |
-| **Dockerfile** | Pasted in Coolify UI | None | Simple apps without Git |
-| **Docker Compose Empty** | Pasted in Coolify UI | None | Multi-service stacks |
-| **Service One-Click** | Coolify templates | None | Popular apps (300+) |
-
-### Quick Deploy via CLI
-
-```bash
-# Install Coolify CLI
-curl -fsSL https://raw.githubusercontent.com/coollabsio/coolify-cli/main/scripts/install.sh | bash
-
-# Configure context
-coolify context add -d production https://coolify.seudominio.com <TOKEN>
-
-# Deploy from public Git repo
-./_bmad-output/scripts/coolify-deploy.sh \
-  --name my-app \
-  --repo https://github.com/user/repo \
-  --port 3000
-
-# Deploy Docker image
-./_bmad-output/scripts/coolify-deploy.sh \
-  --name nginx \
-  --docker-image nginx:alpine \
-  --port 80
-```
-
-### Guides
-
-- **Overview**: `_bmad-output/coolify-deploy-guide.md` (12 sections, 26K)
-- **GitHub repos**: `_bmad-output/coolify-github-deploy-guide.md` (9 sections, 18.5K)
-- **Local deploy**: `_bmad-output/coolify-local-deploy-guide.md` (10 sections, 18.8K)
-- **Cloudflare tunnel playbook**: `_bmad-output/coolify-cloudflare-tunnel-deploy-playbook.md` (10 sections) — **real execution learnings**; read before publishing behind a Cloudflare tunnel
-- **Proxy layer (Traefik × nginx)**: `_bmad-output/proxy-layer-traefik-nginx-guide.md` (10 sections) — redundancy, performance and proxy decision matrix
-
----
-
-## Technology Stack
-
-### Docker Agent & Skill
-
-- **Dockerfile validation**: 15 rules (D001-D015)
-- **Compose validation**: 7 rules (C001-C007)
-- **BuildKit optimization**: Multi-stage builds
-- **Security hardening**: Non-root users, read-only filesystem
-- **Documentation sync**: Automated updates
-
-### Python 3.14 Agent & Skill
-
-- **Free-threading**: No-GIL mode for true parallelism
-- **Subinterpreters**: Isolated execution environments
-- **t-strings**: Type-safe string interpolation
-- **compression.zstd**: Built-in Zstandard support
-- **Deferred annotations**: Runtime type resolution
-
-### PHP 8.4 Agent & Skill
-
-- **Property Hooks**: Get/set hooks replacing boilerplate
-- **Asymmetric Visibility**: `public private(set)` patterns
-- **DOM API**: HTML5 native parsing
-- **Array Functions**: `array_find`, `array_any`, `array_all`
-- **Expression Syntax**: `new Foo()->bar()` without parentheses
-
-### PostgreSQL 18 Agent & Skill
-
-- **AIO**: `io_method = io_uring` for 3x performance
-- **B-Tree Skip Scan**: Multi-column index optimization
-- **UUIDv7**: Ordered primary keys
-- **Virtual Generated Columns**: Default in PG18
-- **RETURNING OLD/NEW**: Direct delta extraction
-- **pgvector**: HNSW indexing, hybrid search
-
----
-
-## Installation Scripts
-
-| Script | OS | Usage |
-|--------|-----|-------|
-| `install-linux.sh` | Ubuntu/Debian | `./install-linux.sh --project-dir /path` |
-| `install-windows.ps1` | Windows 10/11 | `powershell -ExecutionPolicy Bypass -File install-windows.ps1` |
-
-See `_bmad-output/scripts/README.md` for detailed instructions.
-
----
-
-## Project Materials & Tools (Index)
-
-Every document, script, config file and tool in this repository, with **what it
-is** and **when to use it** — so any team member can locate study and reference
-material quickly. The authoritative, detailed machine inventory (versions, paths,
-install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
-
-### 1. Start-here guides (read in this order)
-
-| # | Document | What it is | Read it when |
-|---|----------|-----------|--------------|
-| 1 | `_bmad-output/getting-started.md` | 5-minute onboarding: the Steps 0–5 pre-flight (toolchain, both agents, RTK, project config) + Track A/B selector. | You just cloned the repo and need to get productive. |
-| 2 | `_bmad-output/implementation-playbook.md` | **Manual de Implementação (PT-BR)** — the detailed, jargon-free walkthrough: glossary, 6 principles, **Part A (new project / greenfield)** and **Part B (legacy modernization / brownfield)** step by step, Definition of Done, decision table, FAQ. Written for **any skill level**. | You are actually building — new system or modernizing an existing one. |
-| 3 | `_bmad-output/bmad-project-lifecycle-guide.md` | Operator reference: the 5 phases (Clarify → Plan → Build → Review → Learn), per-phase checklists, the daily routine, command cheat-sheet, golden rules. | You know the flow and want a quick operational reference. |
-| 4 | `_bmad-output/project-replication-guide.md` (v1.1.0) | How to reproduce the full environment on a **new machine**: hardware/OS requirements, per-tool install, IDE setup, validation script, troubleshooting. | Setting up a second machine or a new team member's box. |
-
-### 2. Integration & tooling guides
-
-| Document | What it is | Read it when |
-|----------|-----------|--------------|
-| `_bmad-output/crewai-integration-guide.md` | Design sketch for combining CrewAI and BMad (not implemented). See also `orchestrators-guide.md`. | When your product needs AI agents. |
-| `_bmad-output/rtk-installation-guide.md` | **RTK** (token compression) full report: install, the OpenCode plugin **and** the Claude Code `PreToolUse` hook, architecture diagrams, command reference, troubleshooting. | Verifying / fixing RTK, or understanding what it does. |
-| `_bmad-output/tools-registry.md` | **Canonical inventory** — every runtime, framework, agent, script and integration with version, path, "used by", directory map and dated install log. | You need the exact version/path of something, or a change history. |
-
-### 3. Technology agent references
-
-| Document | What it is |
-|----------|-----------|
-| `_bmad-output/docker-skill-implementation.md` | Docker Agent & Skill: Dockerfile/Compose validation rules (D001–D015, C001–C007), BuildKit, security hardening, doc-sync. |
-| `_bmad-output/python314-skill-implementation.md` | Python 3.14 Agent & Skill: free-threading, subinterpreters, t-strings, `compression.zstd`, deferred annotations. |
-| `_bmad-output/php84-skill-implementation.md` | PHP 8.4 Agent & Skill: Property Hooks, Asymmetric Visibility, DOM API, new array functions. |
-| `_bmad-output/postgres18-skill-implementation.md` | PostgreSQL 18 Agent & Skill: AIO (`io_uring`), B-Tree Skip Scan, UUIDv7, `RETURNING OLD/NEW`, pgvector. |
-
-### 4. Deployment (Coolify)
-
-| Document | What it is |
-|----------|-----------|
-| `_bmad-output/coolify-deploy-guide.md` | Overview + preparation + CLI + step-by-step (12 sections). Start here for deployment. |
-| `_bmad-output/coolify-github-deploy-guide.md` | GitHub sources: public repo, Deploy Key, GitHub App (9 sections). |
-| `_bmad-output/coolify-local-deploy-guide.md` | No-Git sources: Docker Image, pasted Dockerfile, Compose Empty, one-click Service (10 sections). |
-| `_bmad-output/coolify-cloudflare-tunnel-deploy-playbook.md` | **Reusable playbook** for publishing behind a Cloudflare tunnel: topology, API/token, `http://` scheme (critical rule), Docker/nginx packaging, checklist, troubleshooting. |
-| `_bmad-output/proxy-layer-traefik-nginx-guide.md` | **Proxy layer**: Traefik × nginx roles, evidence (Traefik cannot serve statics), performance measurements, "each function once" rule and audit checklist. |
-| `_bmad-output/scripts/coolify-deploy.sh` | Executable — automated Coolify deploy via CLI (public + private repos, Docker image). |
-
-### 5. Installation scripts & validation
-
-| File | What it is |
-|------|-----------|
-| `_bmad-output/scripts/install-linux.sh` (v1.1.0) | One-shot Linux/Ubuntu setup: toolchain + both agents + `npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code` + RTK wired into both agents + parity checks. |
-| `_bmad-output/scripts/install-windows.ps1` (v1.1.0) | The same for Windows 10/11 (PowerShell as Administrator). |
-| `_bmad-output/scripts/README.md` | How to run the install scripts, post-install steps, troubleshooting, uninstall. |
-| `_bmad-output/scripts/test-local.sh` | Local dry-run/validation of the installation flow. |
-| `_bmad-output/scripts/installation-validation-report.md` | Environment validation results. |
-| `_bmad-output/scripts/windows-script-validation-report.md` | 73 test cases exercised against the Windows script. |
-
-### 6. Agent instructions & configuration
-
-| File | What it is |
-|------|-----------|
-| `AGENTS.md` | Project contract read by **OpenCode**: setup, coding-agent parity, skills, onboarding, prerequisites. |
-| `CLAUDE.md` | Entry point read by **Claude Code** — imports `AGENTS.md` + Claude-specific notes. |
-| `.claude/settings.json` | Claude Code tool allow-list (`uv`, `rtk`, `rg`, `gh`, `crewai`, `npx bmad-method`) + RTK `PreToolUse` hook. |
-| `.claude/RTK.md` | RTK command reference surfaced to Claude Code. |
-| `.opencode/commands/*.md` | 77 OpenCode command wrappers (`/bmad-*`) pointing at `.agents/skills/`. |
-| `_bmad/config.toml` | Installer-managed base config (project name, output folder, agent descriptors). **Do not edit.** |
-| `_bmad/config.user.toml` | Your personal install answers (name, language, skill level). Gitignored. |
-| `_bmad/custom/config.toml` | Team overrides, committed — the place to pin project settings. |
-| `_bmad/_config/manifest.yaml` | Installation metadata (modules, IDE targets, versions). |
-
-### 7. BMAD engine scripts (`_bmad/scripts/`)
-
-| Script | What it does |
-|--------|--------------|
-| `render_skill.py` | Renders a skill's workflow to a runnable snapshot. The **only** supported way to run a skill: `uv run _bmad/scripts/render_skill.py --project-root "$PWD" --skill .claude/skills/<name>` (or `.agents/skills/<name>`). |
-| `validate_dockerfile.py` | Validates Dockerfiles against 15 rules (D001–D015). |
-| `validate_compose.py` | Validates `docker-compose` files against 7 rules (C001–C007). |
-| `docsync_docker.py` | Keeps Docker documentation in sync. |
-| `memlog.py` | Memory-logging utility for skill runs. |
-| `config_utils.py` / `resolve_config.py` / `resolve_customization.py` | Config resolution helpers used by the skills. |
-
-### 8. Installed tools
-
-| Tool | Version | Path | Purpose | Learn more |
-|------|---------|------|---------|------------|
-| **Node.js** | v24.22.2 | nvm | JS runtime; runs `npx bmad-method`, OpenCode | `project-replication-guide.md` |
-| **npm** | 12.2.2 | with Node | Package manager | — |
-| **Python** | 3.14.4 | system | Runs BMAD scripts & skill rendering (needs `>=3.12`) | `project-replication-guide.md` |
-| **uv** | 0.13.7 | `~/.local/bin/uv` | Fast Python runner — `uv run` renders skills; `uv tool install` | `tools-registry.md` §1.4 |
-| **Git** | 2.53.0 | system | Version control | — |
-| **GitHub CLI (`gh`)** | 2.103.3 | `~/.local/bin/gh` | Repo / PR / release ops; `gh auth setup-git` for push | `tools-registry.md` §1.7 |
-| **ripgrep (`rg`)** | 15.2.0 | `~/.local/bin/rg` | Fast search; RTK dependency | `rtk-installation-guide.md` |
-| **RTK** | 1.2.0 | `~/.local/bin/rtk` | Token compression proxy — active in **both** agents (OpenCode plugin + Claude `PreToolUse` hook). `RTK_DISABLED=1 <cmd>` for raw output. | `rtk-installation-guide.md` |
-| **CrewAI** | 1.15.56 | `~/.local/bin/crewai` | Building products with AI agents (not integrated with BMad) | `orchestrators-guide.md` |
-| **OpenCode** | v2.2.6 | `~/.opencode/bin/opencode` | Coding agent — reads `AGENTS.md`, `.opencode/commands/`, `.agents/skills/` | `AGENTS.md` |
-| **Claude Code** | 2.1.319 | `~/.local/bin/claude` | Coding agent — reads `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `CLAUDE.md` |
-| **BMAD Method** | 7.3.0 (Claude Code) · 6.12.4 | `_bmad/` | The framework — 77 skills, 5-phase lifecycle, technology agents | `AGENTS.md`, `tools-registry.md` §2 |
-| **Riaworks Waves** | 3.6.12.4 | `~/.local/bin/waves` (uv tool) + 11 `waves-*` skills | Unattended build loop + epic parallelism on top of BMAD (needs `tmux`; bundle vendored in `_bmad-output/vendor/`) | `AGENTS.md` → *Riaworks Waves*, `tools-registry.md` §3.6 |
-
-### 9. "I want to… → read this"
-
-| Goal | Start with |
-|------|-----------|
-| Get onboarded | `getting-started.md` |
-| Build a **new** project end-to-end | `implementation-playbook.md` → Part A |
-| Modernize / update a **legacy** project | `implementation-playbook.md` → Part B |
-| Quick operational reference for the 5 phases | `bmad-project-lifecycle-guide.md` |
-| Set up a new machine | `project-replication-guide.md` + `scripts/install-*.sh` |
-| Choose an orchestrator for repeated or parallel work | `orchestrators-guide.md` |
-| Understand / fix token compression | `rtk-installation-guide.md` |
-| Deploy to production | `coolify-deploy-guide.md` (+ github / local variants) |
-| Look up an exact version, path or change | `tools-registry.md` |
-| Work on Docker / Python 3.14 / PHP 8.4 / PostgreSQL 18 | the matching `*-skill-implementation.md` + `/bmad-agent-*` |
-| Translated overview | `README.pt-BR.md` · `README.es.md` |
-
----
-
-## Usage Examples
-
-### Start a New Project
-
-```bash
-# Clone the repository
-git clone https://github.com/your-org/your-repo.git
-cd your-repo
-
-# Run installation script (installs both agents + wires RTK into both)
-chmod +x _bmad-output/scripts/install-linux.sh
-./_bmad-output/scripts/install-linux.sh
-
-# Start either coding agent
-opencode        # or: claude
-
-# In either agent
-/bmad-help
-```
-
-### Complete Project Lifecycle (Recommended)
-
-For new projects, follow the **5-phase lifecycle** documented in the project lifecycle guide:
-
-| Phase | Skills | Duration | Output |
-|-------|--------|----------|--------|
-| **1. Clarify** | `bmad-help` → `bmad-brainstorming` → `bmad-forge-idea` | 30 min | Validated idea |
-| **2. Plan** | `bmad-create-prd` → `bmad-architecture` → `bmad-ux` → `bmad-create-epics-and-stories` | 1-2h | PRD + Architecture + UX + Stories |
-| **3. Build** | `bmad-build` (per story) | Variable | Working code |
-| **4. Review** | `bmad-code-review` → `bmad-qa-generate-e2e-tests` | 30 min | Validated code |
-| **5. Learn** | `bmad-retrospective` → Deploy to Coolify | 30 min | Lessons learned + Production |
-
-**📖 Full guide:** `_bmad-output/bmad-project-lifecycle-guide.md`
-
-### Quick Reference: All Phases
-
-```
-/bmad-help              → Start here, get oriented
-/bmad-brainstorming     → Structured ideation session
-/bmad-forge-idea        → Pressure-test your idea
-/bmad-create-prd        → Create Product Requirements Document
-/bmad-architecture      → Define architecture spine
-/bmad-ux                → Create DESIGN.md + EXPERIENCE.md
-/bmad-create-epics-and-stories → Break work into trackable stories
-/bmad-sprint-planning   → Plan sprint execution
-/bmad-build             → Implement code (one story at a time)
-/bmad-build-auto        → Autonomous build loop
-/bmad-code-review       → Adversarial code review
-/bmad-retrospective     → Epic retrospective with evidence
-```
-
-### Use Technology Agents
-
-```
-# Angular 21 tasks
-/bmad-angular21
-/bmad-agent-angular21
-
-# Java 21 tasks
-/bmad-java21
-/bmad-agent-java21
-
-# Object Pascal, Delphi (7 to 13) and services/REST APIs
-/bmad-agent-objectpascal
-/bmad-agent-delphi
-/bmad-agent-pascal-services
-```
-
-### Render a Skill
-
-```bash
-# Claude Code
-uv run _bmad/scripts/render_skill.py \
-  --project-root "$PWD" \
-  --skill .claude/skills/bmad-angular21
-
-# OpenCode
-uv run _bmad/scripts/render_skill.py \
-  --project-root "$PWD" \
-  --skill .agents/skills/bmad-angular21
-```
-
----
-
-## Configuration
-
-### Main Config
-
-`_bmad/config.toml` — Managed by installer, do not edit directly.
-
-### Team Config
-
-`_bmad/custom/config.toml` — Team overrides, committed to repo.
-
-### User Config
-
-`_bmad/config.user.toml` — Personal settings, gitignored.
-
-### Coding Agent Config
-
-| File | Agent | Committed | Purpose |
-|------|-------|-----------|---------|
-| `AGENTS.md` | OpenCode | ✅ | Project instructions |
-| `CLAUDE.md` | Claude Code | ✅ | Entry point; imports `AGENTS.md` |
-| `.claude/settings.json` | Claude Code | ✅ | Tool allow-list + RTK `PreToolUse` hook |
-| `.claude/RTK.md` | Claude Code | ✅ | RTK command reference |
-| `~/.config/opencode/plugins/rtk.ts` | OpenCode | machine-local | RTK plugin |
-
----
-
-## Updating
-
-```bash
-# Update BMAD Method
-npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code
-
-# Update tools
-npm update -g opencode @anthropic-ai/claude-code
-```
-
----
-
-## Support
-
-- **Documentation**: See `_bmad-output/` for detailed guides — start with the
-  [Project Materials & Tools index](#project-materials--tools-index)
-- **Issues**: Open an issue on the project repository
-- **BMAD Method**: https://github.com/bmadmethod/bmad-method — the framework
-  (77 skills, 5-phase lifecycle, technology agents); installed at `_bmad/`,
-  updated with `npx bmad-method@7.3.0 install -m method,bmad-loop -t claude-code`
-- **CrewAI**: https://github.com/crewAIInc/crewAI · docs https://docs.crewai.com
-  — standalone framework for products with AI agents; see
-  [`_bmad-output/orchestrators-guide.md`](_bmad-output/orchestrators-guide.md)
-
----
-
-## License
-
-MIT License — See `_bmad/core/config.yaml` for details.
-
----
-
-## Contributors
-
-- **Hsantos** — Project maintainer
-- **BMAD Method** — Framework authors
+Maintained by **Hsantos**.

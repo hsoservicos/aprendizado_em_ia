@@ -79,7 +79,7 @@ git init
 npx bmad-method@7.3.0 install --modules method,bmad-loop --tools claude-code --yes
 # no Claude Code: "bmad setup"
 uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@1bb0c431bc7c"
-bmad-loop init --project . --cli claude
+bmad-loop init --project . --cli claude   # grava hooks em .claude/settings.json (faça commit)
 # no Claude Code, com bmad-agent-po: criar a iniciativa e os tickets
 ```
 
@@ -89,6 +89,10 @@ Depois: `active_initiative` em `_bmad/custom/config.user.toml`, `[stories] sourc
 aceite a confiança da pasta e os hooks.
 
 ### Projeto legado
+
+Para levar esta base a um projeto que já existe, sem sobrescrever nada:
+`python3 _bmad-output/scripts/adotar-base.py /caminho/do/projeto --simular` e depois sem
+`--simular`.
 
 1. `/bmad-project-profile` e `/bmad-project-context`.
 2. Confirme que compila; registre o comportamento atual em testes antes de mudar.

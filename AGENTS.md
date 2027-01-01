@@ -58,7 +58,7 @@ Regras desta base:
 | Instructions | `AGENTS.md` | `CLAUDE.md` → `@AGENTS.md` |
 | Skill source | `.agents/skills/` (77, BMad 6) | `.claude/skills/` (45, BMad 7) |
 | Skill invocation | `.opencode/commands/*.md` wrappers | native discovery |
-| Unattended loop | none | `bmad-loop` — hooks in `.claude/settings.json` (`bmad-loop relay <Event>`) |
+| Unattended loop | none | `bmad-loop` — `bmad-loop init` registers its hooks per machine |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`), ref `.claude/RTK.md` |
 
@@ -100,6 +100,11 @@ Antes de operar um terminal (pacotes, serviços, arquivos, rede, implantação),
 - Registrar as mudanças em `docs/operacoes/`.
 
 ## Onboarding — first steps
+
+This repository is **help and support for developers, and anyone else who needs a hand, with
+their new or legacy projects**. To bring it into another project without overwriting anything:
+`python3 _bmad-output/scripts/adotar-base.py <project-folder> --simular`, then without
+`--simular`.
 
 Anyone using this repo to **start a new project** or to **work on a legacy
 codebase being modernized** must run the pre-flight in
@@ -446,6 +451,10 @@ versão nova dele. Instalado: `bmad-loop` no commit `1bb0c431bc7c` do ramo `main
 uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@1bb0c431bc7c"
 bmad-loop init --project . --cli claude      # hooks + policy (.bmad-loop/, por máquina)
 ```
+
+Os hooks **não vêm no repositório**: o `init` os grava em `.claude/settings.json` com o caminho
+absoluto desta máquina. No seu projeto, faça commit depois do `init` (o `run` exige a árvore
+limpa); ao contribuir com esta base, não envie essas linhas.
 
 1. Planeje uma iniciativa com `bmad-agent-po` e informe-a em `_bmad/custom/config.user.toml`
    (`[core] active_initiative`).
