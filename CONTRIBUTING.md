@@ -25,11 +25,11 @@ Relatos de problema, dúvidas e correções são bem-vindos, em português, ingl
 
 ```bash
 python3 -m unittest discover -s _bmad-output/scripts/tests
-cd coolify-tg-relay && uv run pytest     # só se mexer na aplicação
+cd coolify-tg-relay && uv run pytest     # só se mexer na aplicação (Linux)
 ```
 
-Alguns testes são pulados quando falta `pwsh` ou `shellcheck`. No GitHub, os testes rodam no
-Linux e no Windows a cada *pull request*.
+Alguns testes são pulados quando falta `pwsh` ou `shellcheck`, e os de `sh`/`bash` são pulados no
+Windows. No GitHub, os testes da base rodam no Linux e no Windows a cada *pull request*.
 
 ## Enviar
 

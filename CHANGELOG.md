@@ -23,6 +23,8 @@ publicada; a primeira será a `1.0.0`.
 
 ### Corrigido
 
+- No Windows, o questionário e o `adotar-base.py` quebravam ou trocavam acentos quando a saída
+  era redirecionada, como quando um agente os executa.
 - *Hooks* locais do `bmad-loop` não quebram os testes nem vão para o projeto que adota (#8).
 
 ### Removido

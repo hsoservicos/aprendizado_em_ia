@@ -29,7 +29,9 @@ jobs:
         shell: bash
         run: python -m unittest discover -v -s _bmad-output/scripts/tests
 
+      # a aplicação só roda em contêiner Linux; o Windows não traz a base de fusos horários
       - name: Testes do coolify-tg-relay
+        if: runner.os == 'Linux'
         shell: bash
         working-directory: coolify-tg-relay
         run: uv run --all-groups pytest -q
