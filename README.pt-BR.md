@@ -78,6 +78,7 @@ conteúdo para anúncios e treinamento. Tabela de comandos entre as versões:
 | Java 21 | `/bmad-agent-java21` |
 | Terminal do Windows | `/bmad-agent-windows` |
 | Terminal do Linux | `/bmad-agent-linux` |
+| Explicações claras, diagramas e vídeos no estilo [ASD-STE100](.claude/skills/asd-ste100/references/processo.md) | `/asd-ste100` |
 
 ## Antes de confiar
 

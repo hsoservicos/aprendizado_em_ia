@@ -36,6 +36,7 @@ a licença do produto (por exemplo, o Delphi) continua sendo a do fabricante.
 | bmad-loop | `main` 1bb0c431 | MIT | `.claude/skills/bmad-loop-*` | [`bmad-loop.txt`](bmad-loop.txt) |
 | Impeccable | 4.13.22 | Apache-2.0 | `*/skills/impeccable/` | [`impeccable.txt`](impeccable.txt), [`impeccable-NOTICE.md`](impeccable-NOTICE.md) |
 | modern-screenshot (dentro do Impeccable) | — | MIT | `modern-screenshot.umd.js` | [`modern-screenshot.txt`](modern-screenshot.txt) |
+| asd-ste100 (skill de Nuel Young, com acréscimos em português) | 0.6.0 | MIT | `*/skills/asd-ste100/` | [`asd-ste100-skill.txt`](asd-ste100-skill.txt) |
 | Riaworks Waves | 3.6.12.4 | MIT | `_bmad-output/vendor/`, `.agents/skills/waves-*`, `riaworks_waves-3.6.12.4-py3-none-any.whl` | [`riaworks-waves.txt`](riaworks-waves.txt) |
 
 ## Dependências das aplicações (`app/` e `coolify-tg-relay/`)
@@ -103,6 +104,9 @@ Instaladas por quem usa; não são redistribuídas aqui.
 | REA (`rea-agents`) | MIT |
 | Ghidra | Apache-2.0 |
 | GitHub MCP Server | MIT |
+| Manim Community (vídeo) | MIT; usa `pycairo` (LGPL-2.1 ou MPL-1.1), `manimpango` (MIT) e PyAV (BSD-3-Clause) |
+| Piper (voz) | GPL-3.0; a voz `pt_BR-faber-medium` usa um conjunto de dados CC0 |
+| Mermaid | MIT |
 | Lazarus (IDE) | GPL; biblioteca LCL em LGPL modificada |
 | Free Pascal | compilador GPL; RTL em LGPL modificada (permite ligar a programas fechados) |
 | Horse | MIT |
@@ -121,10 +125,18 @@ Instaladas por quem usa; não são redistribuídas aqui.
 | Modelos de IA (Anthropic e outros provedores) | serviço pago ou com termos próprios | os agentes dependem de um modelo | modelo de pesos abertos local no OpenCode (não testado nesta base) |
 | FreeBuff | código publicado como MIT/Apache-2.0, mas o serviço é fechado e pode usar o conteúdo | secundário, opcional | OpenCode |
 | Delphi / RAD Studio | comercial (a Community Edition é gratuita com restrições, não é open source) | só em projetos que já usam Delphi | **Lazarus + Free Pascal**, a base padrão |
+| Norma e dicionário ASD-STE100 | © ASD; gratuitos a pedido, sem direito de redistribuir | referência da skill `asd-ste100`; o PDF fica só na máquina de cada um | — |
 | Windows / Windows Server | proprietário | sistema suportado | Linux |
 | Hopper e IDA | proprietários | provedores opcionais do REA | Ghidra |
 | GitHub, Cloudflare | serviços de terceiros | hospedagem e túnel, opcionais para quem adota | Git em servidor próprio, Traefik |
 | Docker Desktop | termos próprios, pago em empresas grandes | não é necessário | Docker Engine |
+
+## Textos de terceiros apenas citados
+
+O processo de explicação da skill `asd-ste100` segue o
+[guia de Luca Amann](https://amanndev.com/asd-ste100), que tem direitos reservados: a base
+descreve as etapas com palavras próprias e dá o link. ASD-STE100 é marca registrada da ASD, e
+este projeto não tem vínculo com ela.
 
 ## Marcas
 

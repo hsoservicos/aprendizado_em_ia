@@ -153,6 +153,7 @@ Passo a passo sem jargão: [`implementation-playbook.md`](implementation-playboo
 | Java 21 | `/bmad-agent-java21` |
 | Terminal Windows | `/bmad-agent-windows` |
 | Terminal Linux | `/bmad-agent-linux` |
+| Explicações claras, diagramas e vídeos (ASD-STE100) | `/asd-ste100` |
 
 ## Problemas no terminal
 

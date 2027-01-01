@@ -81,6 +81,7 @@ contenido para anuncios y entrenamiento. Equivalencia de comandos entre versione
 | Java 21 | `/bmad-agent-java21` |
 | Terminal de Windows | `/bmad-agent-windows` |
 | Terminal de Linux | `/bmad-agent-linux` |
+| Explicaciones claras, diagramas y videos al estilo [ASD-STE100](.claude/skills/asd-ste100/references/processo.md) | `/asd-ste100` |
 
 ## Antes de confiar
 

@@ -1,0 +1,13 @@
+titulo = "O que é um commit?"
+
+[[cenas]]
+titulo = "Uma foto do projeto"
+texto = "O Git guarda o estado dos seus arquivos. Cada estado guardado é um commit."
+
+[[cenas]]
+titulo = "Como criar"
+texto = "Primeiro, escolha os arquivos com git add. Depois, grave o commit com uma mensagem curta."
+
+[[cenas]]
+titulo = "Para que serve"
+texto = "O commit permite voltar a um estado anterior. Ele também mostra quem mudou cada linha."

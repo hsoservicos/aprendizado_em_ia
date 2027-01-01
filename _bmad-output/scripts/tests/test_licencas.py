@@ -24,6 +24,7 @@ COMPONENTES = {
         {"modern-screenshot.txt": "MIT License"},
     ),
     "Riaworks Waves": (".agents/skills/waves-setup", {"riaworks-waves.txt": "riaworks"}),
+    "asd-ste100": (".claude/skills/asd-ste100/SKILL.md", {"asd-ste100-skill.txt": "Nuel Young"}),
 }
 DE_TERCEIROS = re.compile(r"\.(min\.js|umd\.js|whl|jar|dll|so|exe|woff2?|ttf|otf)$", re.IGNORECASE)
 
