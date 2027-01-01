@@ -8,6 +8,9 @@
 
 ---
 
+> **Correção (2027-01-01):** as seções 1 a 8 descrevem `d2d04aa`, que estava 3 commits atrás da
+> `main` remota (`fb779f6`). A segunda aplicação e os achados dela estão na **seção 9**.
+
 ## 1. Resumo executivo
 
 | # | Achado | Severidade | Plano |
@@ -151,3 +154,31 @@ fixação de versão.
   varredura de CVE do sistema ou das imagens.
 - `impeccable detect` não se aplica: não há interface web no repositório.
 - Outros projetos e contêineres da máquina ficaram fora do escopo.
+
+## 9. Adendo — commits da `main` remota (`d2d04aa..fb779f6`)
+
+A auditoria leu a pasta local sem fazer `git fetch`. Os 3 commits (16 arquivos, 2.190 linhas)
+acrescentam uma segunda aplicação (`app/`, `modules/`, `tests/`, `Dockerfile`, `pyproject.toml`,
+`.env.example`), PRD, arquitetura, `DESIGN.md`, `EXPERIENCE.md`, análise do Coolify, o override
+PT-BR em `_bmad/custom/config.toml` e uma `SKILL.md` do Impeccable alterada.
+
+Verificado em cópia descartável de `fb779f6`:
+
+| # | Achado | Severidade | Plano |
+|---|--------|------------|-------|
+| N1 | `app/onboarding.html:243` usa `${require(...)}` fora de template string: `SyntaxError`, o formulário inteiro não executa | **Alta** | B4 |
+| N2 | Nenhuma rota serve o onboarding (`/onboarding` → 404) | Alta | B4 |
+| N3 | Os 4 testes falham: o caminho usa `.parent.parent.parent` e sai do repositório. Corrigido o caminho, 2 ainda falham (pergunta 7 sem `options`; HTML sem `7/7` ou `step7`) | Alta | B4 |
+| N4 | CORS com `allow_origins=["*"]` e `allow_credentials=True` devolve qualquer origem como permitida com credenciais. Sem autenticação hoje, vira falha real quando houver | Média | B5 |
+| N5 | Health check em `/health`; a arquitetura define `/api/v1/health` (404) | Baixa | B5 |
+| N6 | `SKILL.md` do Impeccable em `.claude/` aponta para scripts em `.opencode/` | Média | C6 |
+| N7 | `impeccable detect`: 5 anti-padrões, entre eles contraste 1,1:1 e 3,8:1 | Média | B4 |
+| N8 | Sem lockfile; `ruff check app tests` aponta 2 erros | Baixa | B5 |
+| N9 | Arquitetura cita agentes removidos ou inexistentes (`python314`, `postgres18`, `docker`, `fastapi`, `tailwind`) | Baixa | E2 |
+
+Não há épicos nem `sprint-status.yaml`. Não encontrei contêiner desta aplicação nesta máquina.
+Correções ao texto acima: o repositório tem **duas** aplicações, e o *Project State* do `AGENTS.md`
+("no application code") está errado também por causa desta.
+
+Não revisado: conteúdo do PRD, de `DESIGN.md`, `EXPERIENCE.md` e da análise do Coolify; build da
+imagem desta aplicação.

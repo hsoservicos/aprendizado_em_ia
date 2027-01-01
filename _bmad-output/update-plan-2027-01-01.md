@@ -26,7 +26,7 @@ atrás. Majors bloqueadas ficam registradas com o gatilho para reavaliar.
 4. Atualizar o CrewAI mantendo Python 3.14 (o pacote declara `<3.14`) → combinação não suportada.
 5. Erro de rede no relay não pode perder nem travar notificação → testes em B1.
 
-**Ordem:** A → C1 → B → C2–C9 → D → E.
+**Ordem:** A (A2 primeiro) → C1 → B → C2–C9 → D → E.
 
 ---
 
@@ -50,6 +50,11 @@ git check-ignore .env   # deve imprimir ".env"
 
 - [ ] Conferir que há `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `HOOK_SECRET`, `COOLIFY_API_TOKEN`.
 - [ ] Guardar uma cópia no cofre de senhas.
+
+### A2. Atualizar a pasta local
+
+- [ ] `cd /home/hsantos/aprendizado_em_ia && git pull --ff-only` (3 commits; `samba-rede-local/` não
+      conflita). Todos os itens abaixo partem da `main` atualizada.
 
 ---
 
@@ -149,6 +154,27 @@ O volume `relay-data` é preservado porque o nome do projeto Compose vem do nome
       `sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
 - [ ] Verificar: `docker ps` com os contêineres `healthy`.
 - [ ] Decidir sobre `cloudflared.list` (o túnel em uso é o contêiner) e o PPA `deadsnakes` (remover).
+
+### B4. Onboarding funcionando
+
+**Files:** `app/main.py`, `app/onboarding.html`, `tests/test_onboarding.py`.
+
+- [ ] Trocar `.parent.parent.parent` por `.parent.parent` nos testes.
+- [ ] Teste novo: `GET /onboarding` → 200 com `onboardingForm`; `GET /api/v1/onboarding/questions`
+      → 200 com 7 perguntas. Rodar e ver falhar.
+- [ ] Criar as duas rotas em `main.py`, lendo `modules/onboarding_questions.json`.
+- [ ] No HTML, substituir `${require(...)}` por `fetch('/api/v1/onboarding/questions')`.
+- [ ] Decidir o contrato dos 2 testes restantes: a pergunta 7 (`textarea`) não precisa de `options`;
+      o teste de etapas deve verificar o comportamento, não o texto `7/7`.
+- [ ] Corrigir o contraste apontado por `npx impeccable detect app/onboarding.html`.
+- [ ] `uv run --extra dev pytest -q` verde; testar o formulário no navegador (celular e desktop).
+
+### B5. Ajustes da API antes do primeiro deploy
+
+- [ ] CORS: ler `CORS_ORIGINS_WHITELIST` do ambiente; sem `*` com credenciais.
+- [ ] Expor `/api/v1/health` (manter `/health` para o `HEALTHCHECK`).
+- [ ] Gerar e versionar `uv.lock`; `uv run --extra dev ruff check app tests --fix`.
+- [ ] Servir o CSS gerado em vez do `cdn.tailwindcss.com`, indicado só para desenvolvimento.
 
 ---
 
