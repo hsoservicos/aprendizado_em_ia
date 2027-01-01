@@ -94,6 +94,15 @@ class AdotarBase(unittest.TestCase):
         depois = {n: (self.projeto / n).read_bytes() for n in arquivos(self.projeto)}
         self.assertEqual(antes, depois)
 
+    def test_recusa_projeto_que_ja_usa_bmad_para_nao_misturar(self):
+        (self.projeto / "_bmad" / "core").mkdir(parents=True)
+        (self.projeto / "_bmad" / "core" / "config.yaml").write_text("x\n", encoding="utf-8")
+        resultado = adotar(self.projeto)
+        self.assertNotEqual(resultado.returncode, 0)
+        self.assertIn("já usa o BMad", resultado.stderr)
+        self.assertEqual(len(arquivos(self.projeto)), 1)
+        self.assertEqual(adotar(self.projeto, "--forcar").returncode, 0)
+
     def test_simular_nao_grava(self):
         resultado = adotar(self.projeto, "--simular")
         self.assertEqual(resultado.returncode, 0, resultado.stderr)

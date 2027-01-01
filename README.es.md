@@ -23,39 +23,98 @@ y las decisiones siguen siendo tuyas.
 - **El método BMad**, desde madurar la idea hasta revisar el código.
 - **Guías** para proyectos nuevos y heredados, y reglas de seguridad para operar la terminal.
 
-## Empezar
+## Cómo usarlo en tu proyecto
 
-Necesitas Git, Python 3.12+, [uv](https://docs.astral.sh/uv/) y un agente: Claude Code u
-OpenCode (ambos exigen una cuenta o una clave del proveedor del modelo).
+La base **no es tu proyecto**: la descargas una vez y copias sus herramientas dentro de cada
+proyecto, nuevo o heredado. En Windows, usa `python` donde diga `python3`.
+
+### Paso 0 — preparar (una vez por máquina)
+
+Instala Git, Python 3.12+, [uv](https://docs.astral.sh/uv/) y un agente (Claude Code u
+OpenCode, con cuenta o clave del proveedor del modelo). Después descarga la base:
 
 ```bash
-# 1. descarga la base una vez
 git clone https://github.com/hsoservicos/aprendizado_em_ia.git
-
-# 2. llévala a tu proyecto, nuevo o existente (no se sobrescribe nada tuyo)
-python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto --simular   # ensayo
-python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto --usuario "Tu Nombre"
-
-# 3. dentro de tu proyecto, describe lo que necesitas
-python3 _bmad-output/scripts/project-init-questionnaire.py --essencial
-
-# 4. abre el agente
-claude      # primer comando: /bmad
-opencode    # primer comando: /bmad-help
 ```
 
-En Windows, usa `python` en lugar de `python3`. El recorrido completo, con requisitos y
-herramientas opcionales: [**Primeros pasos**](_bmad-output/getting-started.md).
+### Paso 1 — llevar la base al proyecto
 
-## ¿Cuál es tu caso?
+**Proyecto nuevo:**
 
-| | Proyecto nuevo | Proyecto heredado |
-|---|---|---|
-| Empieza por | madurar la idea y definir requisitos | confirmar que compila y registrar el contexto |
-| Comandos | `/bmad-brainstorming`, `/bmad-agent-pm` (OpenCode: `/bmad-create-prd`) | `/bmad-project-context`, `/bmad-code-review` |
-| Después | arquitectura, tareas, construcción, revisión | pruebas del comportamiento actual, cambios pequeños, revisión |
+```bash
+mkdir mi-proyecto
+git -C mi-proyecto init
+python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py mi-proyecto --usuario "Tu Nombre"
+```
 
-Detalles sin jerga: [Manual de implementación](_bmad-output/implementation-playbook.md).
+**Proyecto heredado** (confirma antes que compila o funciona y que no hay cambios sin commit):
+
+```bash
+cd /ruta/del/proyecto
+git checkout -b adoptar-base
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py . --simular   # ensayo
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py . --usuario "Tu Nombre"
+```
+
+No se sobrescribe ningún archivo tuyo. El script muestra lo que conservó; revisa estos casos:
+
+| Si el proyecto ya tiene | Haz esto |
+|---|---|
+| `CLAUDE.md` | añade una línea con `@AGENTS.md` |
+| `AGENTS.md` | copia del `AGENTS.md` de la base las secciones *Versões do BMad por agente*, *Perfil do projeto*, *Operação dos terminais*, *Licenciamento* y *Explicações claras* |
+| `.claude/settings.json` | compáralo con el de la base y une lo que quieras |
+| `_bmad/` (ya usa BMad) | el script **se niega**: actualiza con el propio BMad |
+
+Revisa con `git status` y haz el commit. Así, deshacer la adopción es revertir un commit.
+
+### Paso 2 — describir lo que necesita el proyecto
+
+Dentro de la carpeta de **tu** proyecto (las preguntas están en portugués):
+
+```bash
+python3 _bmad-output/scripts/project-init-questionnaire.py --essencial
+```
+
+| En la pregunta | Qué hacer |
+|---|---|
+| No entiendo | escribe `?` para ver la explicación |
+| Hay una sugerencia | `Enter` la acepta |
+| Todavía no lo sé | `Enter` la salta; queda `pendente` |
+| Al final: *As respostas estão corretas? (s/N)* | responde **`s`** (sí); solo `Enter` deja el perfil pendiente |
+
+No escribas contraseñas, tokens ni datos personales. El resultado es
+`docs/perfil-do-projeto.md`, con los **especialistas recomendados** y una hoja de ruta. Luego usa
+`--atualizar` (completar), `--validar` (¿falta algo?) y `--especialistas` (revisar).
+
+### Paso 3 — trabajar con el agente
+
+Abre `claude` u `opencode` en la carpeta del proyecto. La primera vez, Claude Code pide confiar
+en la carpeta: revisa lo que entró antes de aceptar.
+
+| Etapa | Proyecto nuevo (Claude Code) | Proyecto heredado (Claude Code) | En OpenCode |
+|---|---|---|---|
+| Empezar | `/bmad` | `/bmad-project-context` | `/bmad-help` |
+| Entender | `/bmad-brainstorming` | `/bmad-code-review` (como está hoy) | los mismos |
+| Planificar | `/bmad-agent-pm`, `/bmad-agent-architect`, `/bmad-agent-po` | pruebas del comportamiento actual | `/bmad-create-prd`, `/bmad-architecture`, `/bmad-create-epics-and-stories` |
+| Construir | `/bmad-agent-dev` | `/bmad-agent-dev`, un cambio cada vez | `/bmad-build` |
+| Revisar | `/bmad-code-review` | `/bmad-code-review` | `/bmad-code-review` |
+
+Ejemplo de qué decir: *"Lee el perfil del proyecto, explica el siguiente paso y espera mi
+aprobación antes de cambiar archivos."* Heredado en Delphi u Object Pascal: empieza por
+`/bmad-agent-delphi`.
+
+### Actualizar después
+
+```bash
+git -C /ruta/aprendizado_em_ia pull
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto
+```
+
+Esto añade lo **nuevo**. Un archivo que ya existe no se reemplaza: para recibir la versión nueva,
+bórralo en tu proyecto, ejecuta de nuevo y compara con `git diff`.
+
+Requisitos opcionales y solución de problemas: [**Primeros pasos**](_bmad-output/getting-started.md).
+Recorrido sin jerga: [Manual de implementación](_bmad-output/implementation-playbook.md).
 
 ## Agentes
 

@@ -103,6 +103,8 @@ def main():
     parser.add_argument("--usuario", default="Dev", help="como os agentes chamam você")
     parser.add_argument("--com-permissoes", action="store_true",
                         help="leva a lista de comandos pré-aprovados do Claude Code")
+    parser.add_argument("--forcar", action="store_true",
+                        help="copia mesmo que o projeto já tenha uma instalação do BMad")
     args = parser.parse_args()
 
     destino = args.destino.resolve()
@@ -110,6 +112,10 @@ def main():
         parser.error(f"a pasta não existe: {destino}")
     if destino == BASE or BASE in destino.parents:
         parser.error("o destino é a própria base; informe a pasta do seu projeto")
+    # `licencas-da-base/` indica que o `_bmad/` veio daqui, numa adoção anterior
+    if (destino / "_bmad").exists() and not (destino / "licencas-da-base").exists() and not args.forcar:
+        parser.error("o projeto já usa o BMad; copiar por cima misturaria as instalações. "
+                     "Atualize pelo BMad, ou use --forcar se souber o que está fazendo")
     args.nome = re.sub(r"[^\w .-]", "-", args.nome or destino.name)
     args.usuario = re.sub(r"[^\w .-]", "-", args.usuario)
     try:
