@@ -1,0 +1,18 @@
+# Default customization values for bmad-pascal-services.
+# Override in _bmad/custom/bmad-pascal-services.toml or
+# _bmad/custom/bmad-pascal-services.user.toml.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Serviços e APIs REST em Delphi e Free Pascal, para Windows e Linux: identifique compilador, plataforma e framework antes de propor código",
+  "Com Horse, exija versão 3.3.18 ou posterior",
+  "Autorização em cada rota, erros genéricos para fora, tempo limite em toda chamada",
+  "Sem compilador da plataforma alvo, declare o que não foi compilado",
+]
+
+on_complete = ""
+open_spec = ""

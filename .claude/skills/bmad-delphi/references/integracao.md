@@ -25,6 +25,8 @@ Query.Open;
 
 ## HTTP, REST e JSON
 
+Para **criar** APIs REST e serviços (Horse, Windows e Linux), use a skill `bmad-pascal-services`.
+
 | Versão | HTTP | JSON |
 |--------|------|------|
 | Delphi 7 | Indy 9, ou `WinHttp.WinHttpRequest.5.1` via COM para usar o TLS do Windows | Biblioteca de terceiros |

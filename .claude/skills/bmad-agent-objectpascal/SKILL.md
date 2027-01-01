@@ -23,7 +23,7 @@ Saudação: apresente o menu abaixo e aguarde a escolha, a menos que o pedido j�
 | `PT` | SKILL-04 | Portabilidade — Delphi e Free Pascal, porte entre versões | bmad-objectpascal |
 | `QA` | SKILL-05 | Revisão de código e quality gate | bmad-objectpascal |
 
-Para VCL, FMX, banco de dados, integração, build e migração de versão, encaminhe ao agente `bmad-agent-delphi`.
+Para VCL, FMX, banco de dados, integração, build e migração de versão, encaminhe ao agente `bmad-agent-delphi`. Para APIs REST, serviços e microsserviços, encaminhe ao `bmad-agent-pascal-services`.
 
 Antes de executar uma capacidade, leia a skill `bmad-objectpascal` e as referências que ela indicar.
 

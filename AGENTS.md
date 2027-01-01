@@ -20,8 +20,8 @@ coding agents are first-class and share one configuration, skill set, and toolch
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` → `@AGENTS.md` |
-| Skill source | `.agents/skills/` (70) | `.claude/skills/` (70) |
-| Skill invocation | `.opencode/commands/*.md` wrappers (70, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
+| Skill source | `.agents/skills/` (72) | `.claude/skills/` (72) |
+| Skill invocation | `.opencode/commands/*.md` wrappers (72, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
 | Waves orchestrator hooks | none — profile `opencode-http` (HTTP/SSE, hookless) | `.claude/settings.json` → `SessionStart`/`Stop`/`SessionEnd`/`PreCompact`/`Notification` run `waves relay <Event>` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`), ref `.claude/RTK.md` |
@@ -31,7 +31,7 @@ regenerates both; a manual change to one must be mirrored to the other.
 
 ⚠️ `npx bmad-method@6.12.4 install` / `--action quick-update` **deletes skill folders it does not
 know about**. Custom skills (`bmad-<tech>` and `bmad-agent-<tech>` for `angular21`, `java21`,
-`objectpascal` and `delphi`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
+`objectpascal`, `delphi` and `pascal-services`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
 manifest: the first two groups were wiped by the 2026-10-07 update and restored from git.
 After every BMAD update, re-run
 `npx impeccable install -y --providers=claude,opencode --scope=project`,
@@ -60,7 +60,7 @@ Definition of Done, FAQ — for any skill level):
 
 ## BMAD Skills
 
-70 skills (58 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
+72 skills (60 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
 **both** agents via the two skill trees above. Entry points are identical from either
 agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 
@@ -88,6 +88,8 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 | `bmad-agent-objectpascal` | Object Pascal Senior Developer Agent |
 | `bmad-delphi` | Delphi 7 → 13 development and integration: VCL, FMX, data access, REST, DLL/COM, migration |
 | `bmad-agent-delphi` | Delphi Development & Integration Engineer Agent |
+| `bmad-pascal-services` | REST APIs, services and microservices in Object Pascal (Windows and Linux): Horse, security, data, resilience, deployment |
+| `bmad-agent-pascal-services` | Object Pascal Services & Microservices Engineer Agent |
 | `impeccable` | Design vocabulary + UI anti-pattern detector (see Impeccable section) |
 | `waves-master-tui` | Riaworks Waves — launch / resume / watch an unattended build loop (`waves run`) — one story at a time |
 | `waves-master-parallelism` | Riaworks Waves — plan an epic's waves/fronts (collision matrix) and execute them in parallel via subagents |
@@ -107,7 +109,7 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 ### Skill Invocation Rule
 
 Skills that ship a `workflow.md` (`bmad-build`, `bmad-build-auto`, `bmad-angular21`,
-`bmad-java21`, `bmad-objectpascal`, `bmad-delphi`) are rendered via the shared script —
+`bmad-java21`, `bmad-objectpascal`, `bmad-delphi`, `bmad-pascal-services`) are rendered via the shared script —
 **do not** invoke their workflow files directly. Every other skill is read from its
 `SKILL.md` (the renderer HALTs on a skill without `workflow.md`).
 
@@ -220,7 +222,7 @@ BMAD's installer removes skill folders outside its manifest. After any
 
 ```bash
 npx impeccable install -y --providers=claude,opencode --scope=project --force
-for t in angular21 java21 objectpascal delphi; do
+for t in angular21 java21 objectpascal delphi pascal-services; do
   git checkout -- {.agents,.claude}/skills/bmad-$t {.agents,.claude}/skills/bmad-agent-$t
 done
 # re-mirror the skill tree (OpenCode lives in .opencode/skills/, parity tree in .agents/skills/)

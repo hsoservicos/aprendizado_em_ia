@@ -2,7 +2,7 @@
 
 **Last Updated**: 2027-01-01T00:00:00Z
 **Maintainer**: Hsantos
-**Version**: 1.11.0
+**Version**: 1.12.0
 
 ---
 
@@ -105,14 +105,14 @@ Este artefato rastrea todas as ferramentas, dependências e recursos instalados 
 | **OpenCode** | v2.2.6 | `~/.opencode/bin/opencode` | `AGENTS.md`, `.opencode/commands/`, `.agents/skills/` | `~/.config/opencode/plugins/rtk.ts` |
 | **Claude Code** | 2.1.319 | `~/.local/bin/claude` | `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `PreToolUse` hook in `.claude/settings.json` (`rtk hook claude`) + `.claude/RTK.md` |
 
-Both agents run the **same 70 skills** and the **same toolchain**. See §3.
+Both agents run the **same 72 skills** and the **same toolchain**. See §3.
 
 > **Atualizado em 2027-01-01** (onde as tabelas abaixo divergirem, vale esta nota):
 > Node **24.24.0** · npm **12.2.3** · corepack **0.37.0** · nvm **0.42.0** · uv **0.14.0** ·
 > CrewAI **1.15.56** (Python 3.13) · gh **2.108.0** · RTK **1.4.0** · Coolify CLI **1.12.0** ·
 > OpenCode **2.7.0** · Claude Code **2.1.358** · Superpowers **7.0.2** (Claude) / **7.1.0**
 > (OpenCode, fixado) · Impeccable **4.13.22** (motor 0.1.57) · BMAD **6.12.4** (fixado; o 7.3.0
-> é incompatível com o Waves) · Waves **3.6.12.4** · **70 skills** · REA **7.2.0** (global) · Ubuntu **26.04.1** · Docker **29.8.2**. Os hooks do Impeccable ficam em `.claude/settings.local.json`, por máquina (rodar o instalador).
+> é incompatível com o Waves) · Waves **3.6.12.4** · **72 skills** · REA **7.2.0** (global) · Ubuntu **26.04.1** · Docker **29.8.2**. Os hooks do Impeccable ficam em `.claude/settings.local.json`, por máquina (rodar o instalador).
 > Detalhes: [`audit-report-2027-01-01.md`](audit-report-2027-01-01.md) e
 > [`update-plan-2027-01-01.md`](update-plan-2027-01-01.md).
 
@@ -148,15 +148,15 @@ Both agents run the **same 70 skills** and the **same toolchain**. See §3.
 | **Manifest** | `_bmad/_config/manifest.yaml` |
 | **Status** | ✅ Active |
 
-### 2.2 Skills (70 Total)
+### 2.2 Skills (72 Total)
 
 | Category | Count | Location |
 |----------|-------|----------|
 | **Official BMAD skills** | 50 | `_bmad/core/`, `_bmad/bmm/` (incl. 21 deprecated v6-shims) |
-| **Custom skills (Technology Agents)** | 8 | `.agents/skills/`, `.claude/skills/` |
+| **Custom skills (Technology Agents)** | 10 | `.agents/skills/`, `.claude/skills/` |
 | **Impeccable (design)** | 1 | `.agents/skills/`, `.claude/skills/`, `.opencode/skills/` |
 | **Riaworks Waves (`waves-*`)** | 11 | `.claude/skills/` (source, checked by `waves validate`), mirrored to `.agents/skills/` — see §3.6 |
-| **Total** | 70 | `.agents/skills/`, `.claude/skills/` (byte-identical except Impeccable's provider-flavoured copy; parity verified 2026-11-10) |
+| **Total** | 72 | `.agents/skills/`, `.claude/skills/` (byte-identical except Impeccable's provider-flavoured copy; parity verified 2026-11-10) |
 
 #### Custom Skills Created (Technology Agents)
 
@@ -165,7 +165,8 @@ Both agents run the **same 70 skills** and the **same toolchain**. See §3.
 | `bmad-angular21` | `bmad-agent-angular21` | Standalone APIs, signals, new control flow, SSR/hydration |
 | `bmad-java21` | `bmad-agent-java21` | Virtual threads, pattern matching, sequenced collections, records |
 | `bmad-objectpascal` | `bmad-agent-objectpascal` | Linguagem Object Pascal (Delphi e Free Pascal), memória, Unicode, codificação de fontes |
-| `bmad-delphi` | `bmad-agent-delphi` | Delphi 7 → 13: VCL, FMX, integração, migração, build e testes |
+| `bmad-delphi` | `bmad-agent-delphi` | Delphi 7 → 13: VCL, FMX, integração, migração, build, testes, IDE e IA |
+| `bmad-pascal-services` | `bmad-agent-pascal-services` | APIs REST e microsserviços em Object Pascal (Windows e Linux): Horse, segurança, dados, resiliência, implantação |
 
 > **Removed in `d6e8139` (2026-09):** `bmad-docker`, `bmad-python314`,
 > `bmad-php84`, `bmad-postgres18` and their `bmad-agent-*` counterparts. Their
@@ -210,14 +211,14 @@ Every capability in this registry is reachable from **both** OpenCode and Claude
 | RTK compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook |
 | RTK reference | — | `.claude/RTK.md` |
 
-### 3.1 OpenCode Commands (70 Total)
+### 3.1 OpenCode Commands (72 Total)
 
 | Category | Count |
 |----------|-------|
 | **Core Commands** | 50 |
-| **Custom Commands** | 9 |
+| **Custom Commands** | 11 |
 | **Riaworks Waves (`waves-*.md`, generated from each SKILL.md frontmatter)** | 11 |
-| **Total** | 70 |
+| **Total** | 72 |
 
 #### Custom Commands Created
 
@@ -231,6 +232,8 @@ Every capability in this registry is reachable from **both** OpenCode and Claude
 | `bmad-agent-objectpascal` | `.opencode/commands/bmad-agent-objectpascal.md` | Object Pascal agent |
 | `bmad-delphi` | `.opencode/commands/bmad-delphi.md` | Delphi skill |
 | `bmad-agent-delphi` | `.opencode/commands/bmad-agent-delphi.md` | Delphi agent |
+| `bmad-pascal-services` | `.opencode/commands/bmad-pascal-services.md` | Object Pascal services skill |
+| `bmad-agent-pascal-services` | `.opencode/commands/bmad-agent-pascal-services.md` | Object Pascal services agent |
 | `impeccable` | `.opencode/commands/impeccable.md` | Design skill + UI anti-pattern detector |
 
 Removed in `d6e8139`: `bmad-docker`, `bmad-python314`, `bmad-php84`,
@@ -684,6 +687,7 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | 2026-11-10 | PRs | megasena #4 **mesclado** (`main` protegida por checks ruff/pytest, verdes); hsoservicos #2 aberto — `master` exige 1 review aprovado, merge pelo usuário | Claude Code |
 | 2026-11-10 | tmux 3.6 + libnotify-bin | `sudo apt install -y tmux libnotify-bin` executado pelo usuário (classificador do modo automático bloqueia sudo); `waves validate` → `mux backends: tmux* (available, tmux 3.6)` em todos os projetos | Hsantos |
 | 2027-01-01 | Especialistas Object Pascal e Delphi | `bmad-objectpascal`, `bmad-delphi` + agentes, em `.claude/` e `.agents/`, 4 wrappers OpenCode; exemplos verificados por `_bmad-output/scripts/check-pascal-examples.sh` (FPC 3.2.2) | Claude Code |
+| 2027-01-01 | Especialista em serviços e microsserviços | `bmad-pascal-services` + agente (Horse 3.3.18, Windows e Linux); referência `ide-e-ia.md` no especialista Delphi; análise em `_bmad-output/horse-ecosystem-analysis.md` | Claude Code |
 | 2027-01-01 | Impeccable 4.8.2 → 4.13.22 | `npx impeccable@4.13.22 install -y --providers=claude,opencode --scope=project --force`; re-espelhado para `.agents/skills/` | Claude Code |
 | 2027-01-01 | Superpowers (OpenCode) 7.0.2 → 7.1.0 | tag `#v7.1.0` em `.opencode/opencode.json`; Claude Code segue em 7.0.2 (marketplace oficial) | Claude Code |
 | 2027-01-01 | Scripts de instalação | BMAD 6.11.0 → 6.12.4; pacote npm do OpenCode corrigido para `@opencode/cli` | Claude Code |
@@ -718,12 +722,10 @@ The BMAD installer **removes skill folders it does not know about** (proven on
 
 ```bash
 # 1. restore the custom Technology-Agent skills the installer deleted
-git checkout -- .agents/skills/bmad-angular21 .agents/skills/bmad-java21 \
-  .agents/skills/bmad-agent-angular21 .agents/skills/bmad-agent-java21 \
-  .claude/skills/bmad-angular21 .claude/skills/bmad-java21 \
-  .claude/skills/bmad-agent-angular21 .claude/skills/bmad-agent-java21 \
-  .opencode/commands/bmad-angular21.md .opencode/commands/bmad-java21.md \
-  .opencode/commands/bmad-agent-angular21.md .opencode/commands/bmad-agent-java21.md
+for t in angular21 java21 objectpascal delphi pascal-services; do
+  git checkout -- {.agents,.claude}/skills/bmad-$t {.agents,.claude}/skills/bmad-agent-$t \
+    .opencode/commands/bmad-$t.md .opencode/commands/bmad-agent-$t.md
+done
 
 # 2. re-install Impeccable (skill + hooks + subagents) and re-mirror the tree
 npx impeccable install -y --providers=claude,opencode --scope=project --force

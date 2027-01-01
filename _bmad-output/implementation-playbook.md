@@ -558,6 +558,10 @@ compilado e entrega os comandos para rodar no Windows. Para dúvidas só de
 linguagem, use `> /bmad-agent-objectpascal`. Migração de versão, Unicode, BDE e
 Win64 seguem as etapas de `bmad-delphi`, `references/modernizacao.md`.
 
+Para criar ou consumir **APIs REST, serviços e microsserviços** em Object Pascal
+(Windows ou Linux), use `> /bmad-agent-pascal-services`. Em projeto que já usa Horse,
+comece conferindo a versão: anteriores à 3.3.18 têm falhas publicadas.
+
 ---
 
 ### B2 — Diagnosticar (linha de base de qualidade)

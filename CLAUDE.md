@@ -2,7 +2,7 @@
 
 Claude Code's entry point for this repository. It is the Claude Code counterpart
 of `AGENTS.md` (which OpenCode reads). **Both coding agents are first-class here**
-and share one source of truth, the same 70 skills (58 BMAD + 1 Impeccable + 11 Riaworks
+and share one source of truth, the same 72 skills (60 BMAD + 1 Impeccable + 11 Riaworks
 Waves), and the same tooling.
 
 @AGENTS.md
@@ -14,7 +14,7 @@ Waves), and the same tooling.
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` → imports `AGENTS.md` |
-| BMAD skills | `.agents/skills/` (70) via `.opencode/commands/*.md` | `.claude/skills/` (70), auto-discovered |
+| BMAD skills | `.agents/skills/` (72) via `.opencode/commands/*.md` | `.claude/skills/` (72), auto-discovered |
 | Slash commands | `/bmad-*`, `/impeccable`, `/waves-*` (command files) | `/bmad-*`, `/impeccable`, `/waves-*` (native skill discovery) |
 | Waves orchestrator | profile `opencode-http` (hookless HTTP/SSE) | hooks in `.claude/settings.json` (`waves relay <Event>`) + `.claude/agents/waves-agent.md` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
@@ -29,7 +29,8 @@ change to one must be mirrored to the other (BMAD's installer does this on
 
 - **Skills**: invoke with `/bmad-help`, `/bmad-build`, `/bmad-code-review`, the
   technology agents (`/bmad-agent-angular21`, `/bmad-agent-java21`,
-  `/bmad-agent-objectpascal`, `/bmad-agent-delphi`), etc. — or
+  `/bmad-agent-objectpascal`, `/bmad-agent-delphi`,
+  `/bmad-agent-pascal-services`), etc. — or
   let the model pick.
 - **Skill rendering** (never run workflow files directly):
   ```bash

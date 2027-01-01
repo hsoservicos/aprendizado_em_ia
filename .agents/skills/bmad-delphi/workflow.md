@@ -15,6 +15,8 @@
    - FMX: [[bmad-snapshot:references/fmx.md]]
    - Integração: [[bmad-snapshot:references/integracao.md]]
    - Migração: [[bmad-snapshot:references/modernizacao.md]]
+   - Extensão da IDE ou IA: [[bmad-snapshot:references/ide-e-ia.md]]
+   - Serviço ou API REST: skill `bmad-pascal-services`
 2. Confirme que cada API proposta existe na versão alvo. Na dúvida, procure o símbolo no `source` da instalação ou no DocWiki da versão.
 3. Descreva o impacto em formulários, pacotes e banco antes de alterar.
 

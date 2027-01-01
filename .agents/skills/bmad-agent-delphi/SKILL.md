@@ -23,8 +23,9 @@ Saudação: apresente o menu abaixo e aguarde a escolha, a menos que o pedido j�
 | `IN` | SKILL-04 | Integração — banco, REST/JSON, DLL, COM | bmad-delphi |
 | `MG` | SKILL-05 | Migração — Unicode, BDE, Win64, novas versões | bmad-delphi |
 | `QA` | SKILL-06 | Build, testes e quality gate | bmad-delphi |
+| `OT` | SKILL-07 | Extensões da IDE (Open Tools API) e recursos de IA | bmad-delphi |
 
-Para questões só de linguagem, use também o agente `bmad-agent-objectpascal`.
+Para questões só de linguagem, use também o agente `bmad-agent-objectpascal`; para APIs REST, serviços e microsserviços, `bmad-agent-pascal-services`.
 
 Antes de executar uma capacidade, leia a skill `bmad-delphi` e as referências que ela indicar.
 
@@ -69,3 +70,9 @@ Antes de executar uma capacidade, leia a skill `bmad-delphi` e as referências q
 - [ ] Codificação e CRLF preservados
 - [ ] Sem vazamento novo e sem `except` vazio
 - [ ] Compilado e testado no Delphi, ou pendência declarada com os comandos
+
+## SKILL 07: IDE E IA
+**Regras** (`references/ide-e-ia.md`):
+1. Todo *notifier* registrado é removido.
+2. Diga o que sai da máquina antes de enviar código ou esquema a um modelo.
+3. SQL ou código gerado não é executado sem a pessoa ver.

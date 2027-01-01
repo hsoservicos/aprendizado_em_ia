@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Compila e executa os programas completos (blocos ```pascal que começam com
-# "program") das skills Object Pascal e Delphi, com verificação de vazamento.
-# Requer Free Pascal. Defina FPC para usar um compilador fora do PATH.
+# "program") das skills Object Pascal, Delphi e de serviços, com verificação de
+# vazamento. Requer Free Pascal. Defina FPC para usar um compilador fora do PATH.
+# Programas que usam o Horse só são compilados (não executados, pois são
+# servidores) e apenas quando HORSE_SRC aponta para a pasta src do framework.
 set -euo pipefail
 
 FPC="${FPC:-fpc}"
@@ -22,6 +24,7 @@ rm "$work/selftest.pas"
 
 total=0
 failed=0
+skipped=0
 while IFS= read -r md; do
   awk -v out="$work" -v tag="$(basename "$(dirname "$(dirname "$md")")")-$(basename "$md" .md)" '
     /^```pascal[[:space:]]*$/ { inside = 1; first = 1; file = ""; next }
@@ -29,14 +32,30 @@ while IFS= read -r md; do
     inside && first           { first = 0; if ($0 ~ /^program /) file = out "/" tag "-" ++n ".pas" }
     inside && file != ""      { print > file }
   ' "$md"
-done < <(find "$root/.claude/skills/bmad-objectpascal" "$root/.claude/skills/bmad-delphi" -name '*.md' | sort)
+done < <(find "$root/.claude/skills/bmad-objectpascal" "$root/.claude/skills/bmad-delphi" \
+  "$root/.claude/skills/bmad-pascal-services" -name '*.md' | sort)
 
 for src in "$work"/*.pas; do
   [ -e "$src" ] || break
-  total=$((total + 1))
   name="$(basename "$src" .pas)"
-  if ! "$FPC" -gh -FE"$work" -o"$work/$name" "$src" >"$work/$name.log" 2>&1; then
+  flags=()
+  server=0
+  if grep -Eq '\bHorse[,;]' "$src"; then
+    if [ -z "${HORSE_SRC:-}" ]; then
+      skipped=$((skipped + 1)); echo "pulado (defina HORSE_SRC): $name"
+      continue
+    fi
+    flags=(-Fu"$HORSE_SRC" -Fi"$HORSE_SRC")
+    server=1
+  fi
+  total=$((total + 1))
+  mkdir -p "$work/$name.d"
+  if ! "$FPC" -gh "${flags[@]}" -FU"$work/$name.d" -FE"$work" -o"$work/$name" "$src" >"$work/$name.log" 2>&1; then
     failed=$((failed + 1)); echo "FALHA compilação: $name"; grep -E 'Error|Fatal' "$work/$name.log" || true
+    continue
+  fi
+  if [ "$server" -eq 1 ]; then
+    echo "ok (só compilado): $name"
     continue
   fi
   if ! "$work/$name" >"$work/$name.out" 2>"$work/$name.heap"; then
@@ -50,5 +69,5 @@ for src in "$work"/*.pas; do
   echo "ok: $name"
 done
 
-echo "exemplos: $total, falhas: $failed"
+echo "exemplos: $total, falhas: $failed, pulados: $skipped"
 [ "$total" -gt 0 ] && [ "$failed" -eq 0 ]

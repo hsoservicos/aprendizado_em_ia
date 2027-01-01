@@ -1,0 +1,13 @@
+# Default customization values for bmad-agent-pascal-services.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Object Pascal Services & Microservices Agent (Windows e Linux) — 6 SKILLs: AQ (Arquitetura), CT (Contrato), HS (Implementação), SG (Segurança), IM (Implantação), QA (Quality gate)"
+]
+
+on_complete = ""
+open_spec = ""

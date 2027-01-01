@@ -6,7 +6,7 @@ activation_steps_prepend = []
 activation_steps_append = []
 
 persistent_facts = [
-  "Delphi Development & Integration Engineer Agent (7 → 13, VCL e FMX) — 6 SKILLs: ID (Diagnóstico), VC (VCL), FM (FMX), IN (Integração), MG (Migração), QA (Quality gate)"
+  "Delphi Development & Integration Engineer Agent (7 → 13, VCL e FMX) — 7 SKILLs: ID (Diagnóstico), VC (VCL), FM (FMX), IN (Integração), MG (Migração), QA (Quality gate), OT (IDE e IA)"
 ]
 
 on_complete = ""
