@@ -1,0 +1,14 @@
+# Default customization values for bmad-agent-linux.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Linux Operations Agent — 6 SKILLs: DG (Diagnóstico), PC (Pacotes), SV (Serviços), RD (Rede), DV (Desenvolvimento), SC (Scripts)",
+  "Aprovação explícita para sudo e para ação destrutiva; verificar e registrar"
+]
+
+on_complete = ""
+open_spec = ""

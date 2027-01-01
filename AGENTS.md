@@ -20,8 +20,8 @@ coding agents are first-class and share one configuration, skill set, and toolch
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` → `@AGENTS.md` |
-| Skill source | `.agents/skills/` (73) | `.claude/skills/` (73) |
-| Skill invocation | `.opencode/commands/*.md` wrappers (73, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
+| Skill source | `.agents/skills/` (77) | `.claude/skills/` (77) |
+| Skill invocation | `.opencode/commands/*.md` wrappers (77, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
 | Waves orchestrator hooks | none — profile `opencode-http` (HTTP/SSE, hookless) | `.claude/settings.json` → `SessionStart`/`Stop`/`SessionEnd`/`PreCompact`/`Notification` run `waves relay <Event>` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`), ref `.claude/RTK.md` |
@@ -31,7 +31,7 @@ regenerates both; a manual change to one must be mirrored to the other.
 
 ⚠️ `npx bmad-method@6.12.4 install` / `--action quick-update` **deletes skill folders it does not
 know about**. Custom skills (`bmad-<tech>` and `bmad-agent-<tech>` for `angular21`, `java21`,
-`objectpascal`, `delphi` and `pascal-services`, plus `bmad-project-profile`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
+`objectpascal`, `delphi`, `pascal-services`, `windows` and `linux`, plus `bmad-project-profile`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
 manifest: the first two groups were wiped by the 2026-10-07 update and restored from git.
 After every BMAD update, re-run
 `npx impeccable install -y --providers=claude,opencode --scope=project`,
@@ -54,6 +54,17 @@ tipo (novo ou legado), linguagens, IDE, entregas, restrições e especialistas i
    **[Lazarus](https://www.lazarus-ide.org/)** com Free Pascal. Delphi quando o código
    já é Delphi ou o perfil pedir. Indentação de 3 espaços.
 
+## Operação dos terminais (Windows e Linux)
+
+Antes de operar um terminal (pacotes, serviços, arquivos, rede, implantação), use
+`bmad-windows` ou `bmad-linux`. Vale para os dois agentes de codificação:
+
+- Reconhecer primeiro, com o diagnóstico **somente leitura**:
+  `_bmad-output/scripts/diagnostico-linux.sh` ou `diagnostico-windows.ps1`.
+- Comando com `sudo`, elevado ou destrutivo: mostrar, explicar o efeito e como
+  desfazer, e **esperar aprovação explícita**.
+- Registrar as mudanças em `docs/operacoes/`.
+
 ## Onboarding — first steps
 
 Anyone using this repo to **start a new project** or to **work on a legacy
@@ -75,7 +86,7 @@ Definition of Done, FAQ — for any skill level):
 
 ## BMAD Skills
 
-73 skills (61 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
+77 skills (65 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
 **both** agents via the two skill trees above. Entry points are identical from either
 agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 
@@ -106,6 +117,10 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 | `bmad-agent-delphi` | Delphi Development & Integration Engineer Agent |
 | `bmad-pascal-services` | REST APIs, services and microservices in Object Pascal (Windows and Linux): Horse, security, data, resilience, deployment |
 | `bmad-agent-pascal-services` | Object Pascal Services & Microservices Engineer Agent |
+| `bmad-windows` | Safe operation of Microsoft Windows terminals: PowerShell, winget, services, files, firewall, development and deployment |
+| `bmad-agent-windows` | Windows Operations Engineer Agent |
+| `bmad-linux` | Safe operation of Linux terminals: packages, systemd, files and permissions, firewall, SSH, shell scripts |
+| `bmad-agent-linux` | Linux Operations Engineer Agent |
 | `impeccable` | Design vocabulary + UI anti-pattern detector (see Impeccable section) |
 | `waves-master-tui` | Riaworks Waves — launch / resume / watch an unattended build loop (`waves run`) — one story at a time |
 | `waves-master-parallelism` | Riaworks Waves — plan an epic's waves/fronts (collision matrix) and execute them in parallel via subagents |
@@ -125,7 +140,8 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 ### Skill Invocation Rule
 
 Skills that ship a `workflow.md` (`bmad-build`, `bmad-build-auto`, `bmad-angular21`,
-`bmad-java21`, `bmad-objectpascal`, `bmad-delphi`, `bmad-pascal-services`) are rendered via the shared script —
+`bmad-java21`, `bmad-objectpascal`, `bmad-delphi`, `bmad-pascal-services`, `bmad-windows`,
+`bmad-linux`) are rendered via the shared script —
 **do not** invoke their workflow files directly. Every other skill is read from its
 `SKILL.md` (the renderer HALTs on a skill without `workflow.md`).
 
@@ -238,7 +254,7 @@ BMAD's installer removes skill folders outside its manifest. After any
 
 ```bash
 npx impeccable install -y --providers=claude,opencode --scope=project --force
-for t in angular21 java21 objectpascal delphi pascal-services; do
+for t in angular21 java21 objectpascal delphi pascal-services windows linux; do
   git checkout -- {.agents,.claude}/skills/bmad-$t {.agents,.claude}/skills/bmad-agent-$t
 done
 git checkout -- {.agents,.claude}/skills/bmad-project-profile

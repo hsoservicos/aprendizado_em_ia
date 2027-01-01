@@ -3,6 +3,7 @@
 Rodar: python3 -m unittest discover -s _bmad-output/scripts/tests
 """
 
+import platform
 import subprocess
 import sys
 import tempfile
@@ -254,6 +255,24 @@ class Especialistas(Base):
         self.assertIn("/bmad-project-context", self.perfil())
         self.assertNotIn("bmad-agent-delphi", self.perfil())
 
+    def test_terminal_atual_vem_preenchido_e_indica_o_especialista(self):
+        nome = {"Linux": "Linux", "Windows": "Windows", "Darwin": "macOS"}[platform.system()]
+        self.rodar("--modelo")
+        self.assertIn(f"{nome} _(evidência)_", self.linha("T10"))
+        if nome != "macOS":
+            self.assertIn(f"bmad-agent-{nome.lower()}", self.perfil())
+
+    def test_plataforma_alvo_e_terminal_indicam_os_dois_sistemas(self):
+        indicacao = self.indicar(T01="Delphi 13", T03="Windows Server", T10="2")
+        self.assertIn("### Suporte operacional", indicacao)
+        self.assertIn("bmad-agent-windows", indicacao)
+        self.assertIn("bmad-agent-linux", indicacao)
+
+    def test_so_linux_nao_indica_windows(self):
+        indicacao = self.indicar(T01="Python 3", T03="Ubuntu 26.04", T10="2")
+        self.assertIn("bmad-agent-linux", indicacao)
+        self.assertNotIn("bmad-agent-windows", indicacao)
+
     def test_especialistas_recalcula_a_partir_do_perfil_editado(self):
         self.assertEqual(self.rodar("--especialistas").returncode, 1)
         self.rodar("--modelo")
@@ -274,7 +293,7 @@ class Usabilidade(Base):
     def test_essencial_mostra_resumo_e_preenche_os_padroes(self):
         feitas = [p for p in perguntas() if p.get("essencial") and p.get("quando") != "legado"]
         respostas = {"P01": "novo", "T01": "Object Pascal", "T02": "", "T04": "2"}
-        entrada = "\n".join(respostas.get(p["id"], "ok") for p in feitas) + "\ns\n"
+        entrada = "\n".join(respostas.get(p["id"], valor_valido(p)) for p in feitas) + "\ns\n"
         r = self.rodar("--essencial", entrada=entrada)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("3 espaços _(padrão)_", self.linha("Q01"))

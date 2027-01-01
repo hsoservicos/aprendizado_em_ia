@@ -6,7 +6,7 @@
 # Delphi, Lazarus ou FPC), padrao, padrao_delphi (quando só se fala em Delphi),
 # opcoes, multipla (aceita várias opções), evidencia (o que o script detecta).
 #
-# [[especialista]]: quem indicar. tipo: "tecnologia" | "apoio"; entra quando todas
+# [[especialista]]: quem indicar. tipo: "tecnologia" | "apoio" | "operacao"; entra quando todas
 # as condições presentes valem: pascal, quando, e se (basta um dos pares
 # pergunta = expressão regular casar). Sem "se", entra sempre.
 
@@ -148,6 +148,16 @@ secao = "Tecnologia"
 texto = "Em que plataformas vai rodar (Windows, Linux, macOS, móvel, navegador)?"
 porque = "Muda bibliotecas, compilação, testes e implantação."
 essencial = true
+
+[[pergunta]]
+id = "T10"
+secao = "Tecnologia"
+texto = "Em quais sistemas ficam os terminais de desenvolvimento e operação?"
+porque = "Define quem dá suporte ao terminal e que comandos são seguros."
+essencial = true
+multipla = true
+opcoes = ["Windows", "Linux", "macOS"]
+evidencia = "so"
 
 [[pergunta]]
 id = "T04"
@@ -352,6 +362,20 @@ tipo = "tecnologia"
 usar_para = "Angular 21"
 motivo = "o projeto usa Angular"
 se = { T01 = "angular", T05 = "angular" }
+
+[[especialista]]
+nome = "bmad-agent-windows"
+tipo = "operacao"
+usar_para = "operar o terminal Windows com segurança: PowerShell, serviços, programas, rede"
+motivo = "há Windows na plataforma ou no terminal"
+se = { T03 = "windows", T10 = "windows" }
+
+[[especialista]]
+nome = "bmad-agent-linux"
+tipo = "operacao"
+usar_para = "operar o terminal Linux com segurança: pacotes, serviços, permissões, rede"
+motivo = "há Linux na plataforma ou no terminal"
+se = { T03 = "linux|ubuntu|debian|red ?hat|rhel|fedora|alma|rocky", T10 = "linux" }
 
 [[especialista]]
 nome = "bmad-agent-analyst"
