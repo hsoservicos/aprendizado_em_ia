@@ -25,7 +25,7 @@ As perguntas e as regras de indicação estão em `references/perguntas.toml`. L
 2. **Projeto novo ou legado?** Havendo código, examine antes de perguntar: arquivos de projeto, linguagens, IDE, indentação, codificação e fim de linha. Mostre o que achou como sugestão (`evidencia`).
 3. **Uma pergunta por vez**, na ordem do arquivo, as essenciais primeiro se a pessoa tiver pouco tempo. Pule as que têm `quando` ou `pascal` que não se aplicam. Se perguntarem o porquê, use o campo `porque`.
 4. **Object Pascal:** a base padrão é o **Lazarus** (lazarus-ide.org) com Free Pascal. Delphi quando o código já é Delphi, quando a pessoa escolher ou quando um requisito exigir (diga qual). Nunca converta um projeto de um para o outro sem decisão registrada.
-5. **Indique os especialistas** pelas regras `[[especialista]]`, em duas tabelas (tecnologia e apoio) seguidas do roteiro. Diga por que cada um entrou. Acrescente o que as respostas revelarem e as regras não preveem, marcando como sua recomendação.
+5. **Indique os especialistas** pelas regras `[[especialista]]`, em três tabelas (tecnologia, apoio no ciclo e suporte operacional) seguidas do roteiro. Diga por que cada um entrou. Acrescente o que as respostas revelarem e as regras não preveem, marcando como sua recomendação.
 6. **Mostre o resumo, peça confirmação e grave.**
 
 ## Formato do perfil
@@ -49,6 +49,8 @@ As perguntas e as regras de indicação estão em `references/perguntas.toml`. L
 |---|---|---|
 
 ### Apoio no ciclo
+
+### Suporte operacional
 
 ### Roteiro
 ````

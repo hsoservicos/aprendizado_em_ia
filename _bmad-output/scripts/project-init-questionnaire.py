@@ -20,6 +20,7 @@ Uso:
 import argparse
 import datetime
 import os
+import platform
 import re
 import sys
 import tomllib
@@ -132,6 +133,9 @@ def coletar_evidencias(raiz):
             if recuo:
                 recuos[recuo] += 1
     evidencias = {}
+    terminal = {"Linux": "Linux", "Windows": "Windows", "Darwin": "macOS"}.get(platform.system())
+    if terminal:
+        evidencias["so"] = terminal
     if stack:
         nomes = [nome for nome, _ in stack.most_common()]
         if horse:
@@ -277,6 +281,15 @@ def roteiro(respostas):
             f"`/bmad-build` com o especialista de tecnologia; {compilar} e testar a cada história",
             "`/bmad-code-review`: revisar antes de integrar",
         ]
+    terminais = respostas.get("T10", "")
+    diagnosticos = [
+        f"`{comando}`" for nome, comando in (
+            ("Linux", "bash _bmad-output/scripts/diagnostico-linux.sh"),
+            ("Windows", "powershell -NoProfile -ExecutionPolicy Bypass -File _bmad-output\\scripts\\diagnostico-windows.ps1"),
+        ) if nome in terminais
+    ]
+    if diagnosticos:
+        passos.insert(0, "Reconhecer o terminal (somente leitura): " + " ou ".join(diagnosticos))
     return [f"{i}. {passo}" for i, passo in enumerate(passos, 1)]
 
 
@@ -286,14 +299,18 @@ def especialistas(declarados, respostas):
     faltam = [i for i in ("T01", "T04") if not respostas.get(i)]
     if faltam:
         linhas += [f"Indicação provisória: responda {' e '.join(faltam)}.", ""]
-    for tipo, titulo in (("tecnologia", "Especialistas de tecnologia"), ("apoio", "Apoio no ciclo")):
+    for tipo, titulo, vazio in (
+        ("tecnologia", "Especialistas de tecnologia", "Nenhum especialista de tecnologia cobre esta stack."),
+        ("apoio", "Apoio no ciclo", "Nenhum."),
+        ("operacao", "Suporte operacional", "Nenhum: informe a plataforma (T03) ou o terminal (T10)."),
+    ):
         linhas += [f"### {titulo}", ""]
         escolhidos = [e for e in declarados if e["tipo"] == tipo and indicado(e, respostas)]
         if escolhidos:
             linhas += ["| Especialista | Usar para | Indicado porque |", "|---|---|---|"]
             linhas += [f"| `{e['nome']}` | {e['usar_para']} | {e['motivo']} |" for e in escolhidos]
         else:
-            linhas.append("Nenhum especialista de tecnologia cobre esta stack.")
+            linhas.append(vazio)
         linhas.append("")
     return linhas + ["### Roteiro", ""] + roteiro(respostas)
 

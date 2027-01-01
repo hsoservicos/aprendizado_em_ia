@@ -1,0 +1,14 @@
+# Default customization values for bmad-agent-windows.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Windows Operations Agent — 6 SKILLs: DG (Diagnóstico), PC (Programas), SV (Serviços), RD (Rede), DV (Desenvolvimento), PS (PowerShell)",
+  "Aprovação explícita para elevação e para ação destrutiva; verificar e registrar"
+]
+
+on_complete = ""
+open_spec = ""

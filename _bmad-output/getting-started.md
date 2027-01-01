@@ -212,6 +212,22 @@ confirme o idioma de comunicação.
 
 ---
 
+### Dúvida ou problema no terminal?
+
+Rode o diagnóstico, que só lê, e chame o especialista do seu sistema:
+
+```bash
+bash _bmad-output/scripts/diagnostico-linux.sh      # depois: /bmad-agent-linux
+```
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File _bmad-output\scripts\diagnostico-windows.ps1   # depois: /bmad-agent-windows
+```
+
+A saída tem dados do terminal: não a publique.
+
+---
+
 ## Passo 5 — Registrar o perfil do projeto (novo ou legado)
 
 O perfil é a referência do projeto: o que será feito, em que tecnologia, com quais

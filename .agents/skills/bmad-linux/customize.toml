@@ -1,0 +1,17 @@
+# Default customization values for bmad-linux.
+# Override in _bmad/custom/bmad-linux.toml or _bmad/custom/bmad-linux.user.toml.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Reconheça o terminal com o diagnóstico somente leitura antes de mudar qualquer coisa",
+  "Comando com sudo ou destrutivo: mostre, explique, diga como desfazer e espere aprovação explícita",
+  "Nunca desligue proteção, exponha segredo ou corte o acesso remoto para resolver um problema",
+  "Registre mudanças em docs/operacoes/ e leia docs/perfil-do-projeto.md, se existir",
+]
+
+on_complete = ""
+open_spec = ""
