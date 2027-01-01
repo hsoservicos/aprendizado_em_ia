@@ -2,7 +2,7 @@
 
 ![Versão](https://img.shields.io/badge/version-6.12.4-blue)
 ![Skills](https://img.shields.io/badge/skills-77-green)
-![CrewAI](https://img.shields.io/badge/CrewAI-1.15.39-purple)
+![CrewAI](https://img.shields.io/badge/CrewAI-1.15.56-purple)
 ![Coolify](https://img.shields.io/badge/Coolify-4.3.14-orange)
 ![Licença](https://img.shields.io/badge/license-MIT-yellow)
 
@@ -240,71 +240,19 @@ Alterações pequenas podem pular direto para build. Trabalhos complexos seguem 
 
 ---
 
-## Integração CrewAI
+## CrewAI
 
-**O CrewAI está integrado à estrutura do projeto para uso conjunto com o BMAD
-Method.** Não é uma ferramenta opcional à parte — é a **camada de orquestração
-multi-agente** sobre as skills do BMAD:
-
-- Instalado como CLI gerenciada (`uv tool install crewai` → `~/.local/bin/crewai`,
-  v1.15.39) e registrado em `_bmad-output/tools-registry.md`.
-- Acessível a partir dos **dois** agentes de codificação (OpenCode e Claude Code)
-  — `crewai` está na lista de ferramentas pré-aprovadas em `.claude/settings.json`.
-- Conectado ao BMAD pelo **bridge BMAD-CrewAI** (`BMADBridge`), que permite a um
-  crew do CrewAI listar e renderizar skills do BMAD como etapas de um fluxo
-  automatizado.
-- Design, padrões e exemplos completos: **`_bmad-output/crewai-integration-guide.md`**.
-
-**Como os dois se encaixam:** o BMAD fornece o *método* (77 skills, ciclo de vida
-de 5 fases, agentes de tecnologia); o CrewAI fornece a *automação* (agentes por
-papel, fluxos orientados a eventos, human-in-the-loop, checkpointing). Use as
-skills do BMAD de forma interativa no trabalho que exige julgamento, e encapsule
-sequências repetíveis e bem definidas dessas mesmas skills em um fluxo CrewAI.
-
-### O que é CrewAI?
-
-CrewAI é um framework Python open-source para orquestrar agentes de IA autônomos com papéis definidos. Oferece:
-
-- **Crews**: Equipes de agentes com papéis, objetivos, ferramentas e tarefas
-- **Flows**: Workflows orientados por eventos com gerenciamento de estado
-- **Padrões prontos para produção**: Human-in-the-loop, execução assíncrona, checkpointing
-
-### Benefícios da Integração
-
-| Força do BMAD | Força do CrewAI | Benefício combinado |
-|---------------|-----------------|---------------------|
-| Expertise em workflow de desenvolvimento | Orquestração multi-agente | Pipelines de desenvolvimento automatizados |
-| 77 skills especializadas | Colaboração de agentes por papel | Times de agentes especializados |
-| Agentes específicos por tecnologia | Workflows orientados a eventos | Fluxos de automação complexos |
-
-### Início Rápido com CrewAI
+O CrewAI (1.15.56) está instalado como CLI independente, para projetos cujo **produto** usa
+agentes de IA. **Não está integrado ao BMad**: este repositório não traz módulo de ponte, e
+`_bmad-output/crewai-integration-guide.md` é um esboço de desenho. Para orquestrar o
+próprio desenvolvimento, veja `_bmad-output/orchestrators-guide.md`.
 
 ```bash
-# Instalar CrewAI (se ainda não instalado)
-uv tool install crewai
-
-# Criar novo projeto CrewAI
-crewai create crew bmad-project
-
-# Navegar até o projeto e instalar dependências
-cd bmad-project
-crewai install
-
-# Executar o crew
-crewai run
+cd /pasta/fora/desta/base
+crewai create crew meu-produto --skip-provider --classic
+cd meu-produto && crewai install
+crewai run   # exige chave de API no .env
 ```
-
-### Bridge BMAD-CrewAI
-
-```python
-from bmad_crewai_bridge import BMADBridge
-
-bridge = BMADBridge(project_root=".")
-skills = bridge.list_skills()
-output = bridge.render_skill("bmad-angular21")
-```
-
-Veja o guia completo em `_bmad-output/crewai-integration-guide.md`.
 
 ---
 
@@ -420,7 +368,7 @@ autoritativo (versões, caminhos, histórico) é **`_bmad-output/tools-registry.
 
 | Documento | O que é | Leia quando |
 |-----------|---------|-------------|
-| `_bmad-output/crewai-integration-guide.md` | Como o **CrewAI** está integrado ao projeto para uso conjunto com o BMAD — o `BMADBridge`, crews/flows, human-in-the-loop, exemplos. | Automatizando sequências repetíveis de skills do BMAD. |
+| `_bmad-output/crewai-integration-guide.md` | Esboço de desenho para combinar CrewAI e BMad (não implementado). Veja também `orchestrators-guide.md`. | Quando o produto precisar de agentes de IA. |
 | `_bmad-output/rtk-installation-guide.md` | Relatório completo do **RTK** (compressão de tokens): instalação, o plugin do OpenCode **e** o hook `PreToolUse` do Claude Code, diagramas, referência de comandos, troubleshooting. | Verificar/consertar o RTK ou entender o que ele faz. |
 | `_bmad-output/tools-registry.md` | **Inventário canônico** — todo runtime, framework, agente, script e integração com versão, caminho, "usado por", mapa de diretórios e log de instalação datado. | Você precisa da versão/caminho exatos de algo, ou de um histórico. |
 
@@ -492,7 +440,7 @@ autoritativo (versões, caminhos, histórico) é **`_bmad-output/tools-registry.
 | **GitHub CLI (`gh`)** | 2.103.3 | `~/.local/bin/gh` | Ops de repo / PR / release; `gh auth setup-git` para push | `tools-registry.md` §1.7 |
 | **ripgrep (`rg`)** | 15.2.0 | `~/.local/bin/rg` | Busca rápida; dependência do RTK | `rtk-installation-guide.md` |
 | **RTK** | 1.2.0 | `~/.local/bin/rtk` | Proxy de compressão de tokens — ativo nos **dois** agentes (plugin OpenCode + hook `PreToolUse` do Claude). `RTK_DISABLED=1 <cmd>` para saída crua. | `rtk-installation-guide.md` |
-| **CrewAI** | 1.15.39 | `~/.local/bin/crewai` | Orquestração multi-agente integrada ao BMAD via `BMADBridge` | `crewai-integration-guide.md` |
+| **CrewAI** | 1.15.56 | `~/.local/bin/crewai` | Construir produtos com agentes de IA (não integrado ao BMad) | `orchestrators-guide.md` |
 | **OpenCode** | v2.2.6 | `~/.opencode/bin/opencode` | Agente de codificação — lê `AGENTS.md`, `.opencode/commands/`, `.agents/skills/` | `AGENTS.md` |
 | **Claude Code** | 2.1.319 | `~/.local/bin/claude` | Agente de codificação — lê `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `CLAUDE.md` |
 | **BMAD Method** | 6.12.4 | `_bmad/` | O framework — 77 skills, ciclo de 5 fases, agentes de tecnologia | `AGENTS.md`, `tools-registry.md` §2 |
@@ -507,7 +455,7 @@ autoritativo (versões, caminhos, histórico) é **`_bmad-output/tools-registry.
 | Modernizar / atualizar um projeto **legado** | `implementation-playbook.md` → Parte B |
 | Referência rápida de operação das 5 fases | `bmad-project-lifecycle-guide.md` |
 | Preparar uma máquina nova | `project-replication-guide.md` + `scripts/install-*.sh` |
-| Automatizar sequências repetidas de skills | `crewai-integration-guide.md` |
+| Escolher o orquestrador para trabalho repetido ou em paralelo | `orchestrators-guide.md` |
 | Entender / consertar a compressão de tokens | `rtk-installation-guide.md` |
 | Fazer deploy em produção | `coolify-deploy-guide.md` (+ variantes github / local) |
 | Consultar versão, caminho ou histórico exatos | `tools-registry.md` |
@@ -652,9 +600,8 @@ npm update -g opencode @anthropic-ai/claude-code
   (77 skills, ciclo de vida de 5 fases, agentes de tecnologia); instalado em
   `_bmad/`, atualizado com `npx bmad-method@6.12.4 install`
 - **CrewAI**: https://github.com/crewAIInc/crewAI · docs https://docs.crewai.com
-  — a camada de orquestração multi-agente **integrada ao BMAD** neste projeto
-  (v1.15.39 em `~/.local/bin/crewai`, conectada via `BMADBridge`); veja
-  [`_bmad-output/crewai-integration-guide.md`](_bmad-output/crewai-integration-guide.md)
+  — framework independente para produtos com agentes de IA; veja
+  [`_bmad-output/orchestrators-guide.md`](_bmad-output/orchestrators-guide.md)
 
 ---
 

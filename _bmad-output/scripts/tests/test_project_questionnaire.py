@@ -4,6 +4,7 @@ Rodar: python3 -m unittest discover -s _bmad-output/scripts/tests
 """
 
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -51,11 +52,23 @@ class Base(unittest.TestCase):
         """Gera a entrada na ordem do arquivo de perguntas, pulando as não aplicáveis."""
         tipo = respostas.get("P01", "novo")
         pascal = any(n in respostas.get("T01", "").lower() for n in ("delphi", "pascal", "lazarus", "fpc"))
+        opcoes = {p["id"]: p.get("opcoes", []) for p in perguntas()}
+
+        def nomes(ident):
+            """Resposta com os números das opções trocados pelos nomes."""
+            texto = respostas.get(ident, "")
+            return ", ".join(
+                opcoes[ident][int(x) - 1] if x.isdigit() and opcoes[ident] else x for x in texto.split(",")
+            )
+
         linhas = []
         for p in perguntas():
             if p.get("quando") not in (None, tipo):
                 continue
             if p.get("pascal") and not pascal:
+                continue
+            condicoes = p.get("se")
+            if condicoes and not any(re.search(v, nomes(k), re.I) for k, v in condicoes.items()):
                 continue
             linhas.append(respostas.get(p["id"], ""))
         linhas.append(confirmar)
@@ -314,6 +327,89 @@ class Usabilidade(Base):
         self.assertEqual(r.returncode, 2)
         self.assertIn("UTF-8", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
+
+
+class Orquestracao(Base):
+    def perfil_com(self, **respostas):
+        saida = self.rodar(entrada=self.responder(self.essenciais(**respostas)))
+        self.assertEqual(saida.returncode, 0, saida.stderr)
+        return self.perfil()
+
+    def secao(self, texto):
+        self.assertIn("### Orquestração", texto)
+        return texto.split("### Orquestração")[1].split("### Roteiro")[0]
+
+    def roteiro(self, texto):
+        return texto.split("### Roteiro")[1]
+
+    def test_sem_resposta_indica_so_o_build_acompanhado(self):
+        secao = self.secao(self.perfil_com())
+        self.assertIn("`/bmad-build`", secao)
+        self.assertNotIn("waves", secao.lower())
+        self.assertNotIn("CrewAI", secao)
+
+    def test_so_pergunta_sobre_aprovacao_quando_ha_execucao_sem_supervisao(self):
+        self.assertNotIn("`C03`", self.perfil_com(C01="1", C02="1"))
+
+    def test_loop_no_claude_code_indica_waves_e_o_preflight(self):
+        texto = self.perfil_com(C01="1,2", C02="2", C03="1")
+        self.assertIn("`/waves-master-tui`", self.secao(texto))
+        self.assertNotIn("`/waves-master-parallelism`", self.secao(texto))
+        self.assertIn("waves validate", self.roteiro(texto))
+        self.assertIn("waves run --dry-run", self.roteiro(texto))
+        self.assertIn("bmad-sprint-planning", self.roteiro(texto))
+
+    def test_paralelismo_indica_o_master_de_paralelismo(self):
+        secao = self.secao(self.perfil_com(C01="1", C02="3", C03="2"))
+        self.assertIn("`/waves-master-parallelism`", secao)
+
+    def test_loop_so_com_opencode_avisa_e_nao_indica_waves(self):
+        texto = self.perfil_com(C01="2", C02="2", C03="1")
+        secao = self.secao(texto)
+        self.assertNotIn("`/waves-master-tui`", secao)
+        self.assertIn("exige o Claude Code", secao)
+        self.assertNotIn("waves validate", self.roteiro(texto))
+
+    def test_sem_autorizacao_nao_indica_execucao_sem_supervisao(self):
+        secao = self.secao(self.perfil_com(C01="1", C02="2,3", C03="3"))
+        self.assertNotIn("`/waves-", secao)
+        self.assertIn("sem aprovação", secao)
+
+    def test_freebuff_traz_aviso_de_dados(self):
+        self.assertIn("treinamento", self.secao(self.perfil_com(C01="1,3")))
+
+    def test_produto_com_agentes_indica_crewai(self):
+        self.assertIn("CrewAI", self.secao(self.perfil_com(C02="4")))
+
+    def test_roteiro_de_delphi_sem_ide_respondida_nao_manda_usar_lazbuild(self):
+        pasta = self.dir / "docs"
+        pasta.mkdir()
+        (pasta / "perfil-do-projeto.md").write_text(
+            "- `P01` **t** → legado\n- `T01` **t** → Delphi 7\n", encoding="utf-8")
+        saida = self.rodar("--especialistas")
+        self.assertNotIn("lazbuild", saida.stdout)
+        self.assertIn("compilar o projeto", saida.stdout)
+
+    def test_atualizar_perfil_antigo_acrescenta_agentes_e_orquestracao(self):
+        pasta = self.dir / "docs"
+        pasta.mkdir()
+        (pasta / "perfil-do-projeto.md").write_text(
+            "# Perfil do projeto\n\n- **Situação:** pendente\n- **Atualizado em:** 2026-12-01\n\n"
+            "## Identificação\n\n- `P01` **O projeto é novo ou legado?** → novo _(usuário)_\n\n"
+            "anotação escrita à mão\n", encoding="utf-8")
+        saida = self.rodar("--atualizar", entrada="")
+        self.assertEqual(saida.returncode, 0, saida.stderr)
+        self.assertIn("anotação escrita à mão", self.perfil())
+        self.assertIn("`C01`", self.perfil())
+        self.assertIn("`C02`", self.perfil())
+
+    def test_skills_citadas_por_orquestradores_existem(self):
+        dados = tomllib.loads(PERGUNTAS.read_text(encoding="utf-8"))
+        citadas = {n for o in dados["orquestrador"] for n in re.findall(r"/((?:bmad|waves)-[a-z-]+)", o["nome"] + o["usar_para"])}
+        self.assertTrue(citadas)
+        for nome in citadas:
+            for arvore in (".claude", ".agents"):
+                self.assertTrue((ROOT / arvore / "skills" / nome / "SKILL.md").is_file(), f"{arvore}: {nome}")
 
 
 if __name__ == "__main__":

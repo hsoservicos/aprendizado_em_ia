@@ -441,7 +441,7 @@ gh --version 2>/dev/null | head -1 || echo "⚠️ NOT FOUND"
 
 # Check BMAD
 echo -n "BMAD Method: "
-npx bmad-method --version 2>/dev/null || echo "❌ NOT FOUND"
+npx bmad-method@6.12.4 --version 2>/dev/null || echo "❌ NOT FOUND"
 
 # Check coding agents
 echo -n "OpenCode: "

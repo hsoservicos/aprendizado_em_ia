@@ -221,7 +221,7 @@ for converter:
       e os updates de máquina listados em §10.
 
 ### Ambos
-- [ ] Após `git pull`, rodar `npx bmad-method install` se as skills BMAD mudaram
+- [ ] Após `git pull`, rodar `npx bmad-method@6.12.4 install` se as skills BMAD mudaram
       de versão no manifest (`_bmad/_config/manifest.yaml`).
 - [ ] Manter `.agents/skills/` e `.claude/skills/` byte-idênticas:
       `diff <(ls .agents/skills) <(ls .claude/skills) && echo PARITY_OK`.

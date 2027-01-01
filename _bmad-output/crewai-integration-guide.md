@@ -3,7 +3,11 @@
 **Version**: 1.0.0  
 **Last Updated**: 2026-09-03  
 **Author**: Hsantos  
-**Status**: Production Ready
+**Status**: Esboço de desenho — **não implementado**
+
+> ⚠️ O módulo `bmad_crewai_bridge` (`BMADBridge`) e os demais arquivos citados abaixo não
+> existem neste repositório. Os blocos de código são exemplos não testados. O que foi
+> verificado sobre o CrewAI está em [`orchestrators-guide.md`](orchestrators-guide.md).
 
 ---
 

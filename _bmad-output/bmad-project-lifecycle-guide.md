@@ -62,7 +62,7 @@ Este guia apresenta o **passo a passo completo** para criação de novos projeto
 
 ```bash
 # Instalar BMAD Method
-npx bmad-method install
+npx bmad-method@6.12.4 install
 
 # Instalar CrewAI (opcional)
 uv tool install crewai
@@ -316,39 +316,11 @@ Para projetos com stack específica:
 - Eles conhecem as melhores práticas das versões mais recentes
 - Combine com `bmad-build` para implementação
 
-### Passo 3.4: Usar CrewAI para Automação
+### Passo 3.4: Escolher o orquestrador
 
-Para projetos quebeneficiam de múltiplos agentes trabalhando em paralelo:
-
-```bash
-# Criar projeto CrewAI
-crewai create crew meu-projeto
-
-# Configurar agentes e tasks
-cd meu-projeto
-crewai install
-
-# Executar crew
-crewai run
-```
-
-**Integração BMAD-CrewAI:**
-
-```python
-from bmad_crewai_bridge import BMADBridge
-
-bridge = BMADBridge(project_root="/caminho/do/projeto")
-
-# Usar skills BMAD via CrewAI
-skills = bridge.list_skills()
-output = bridge.render_skill("bmad-build")
-```
-
-**Casos de uso para CrewAI:**
-- Múltiplos agentes revisando código simultaneamente
-- Pipelines de CI/CD automatizados
-- Geração de documentação em paralelo
-- Análise de código por múltiplas perspectivas
+Para muitas histórias ou trabalho em paralelo, use o Riaworks Waves; o CrewAI serve para
+produtos que têm agentes de IA e não está integrado ao BMad. Comparação, limites e
+comandos: [`orchestrators-guide.md`](orchestrators-guide.md).
 
 ### Checklist da Fase 3
 

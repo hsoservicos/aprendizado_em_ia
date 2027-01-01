@@ -116,10 +116,10 @@ git clone <url-do-projeto> && cd <projeto>
 ### Passo 2 — BMAD Method (metodologia + agentes)
 
 ```bash
-npx bmad-method install
+npx bmad-method@6.12.4 install
 # interativo: escolha os módulos (bmm) e os tools (claude-code, opencode)
 # não-interativo / script:
-npx bmad-method install --directory . --modules bmm \
+npx bmad-method@6.12.4 install --directory . --modules bmm \
   --tools claude-code,opencode --action install -y
 ```
 
@@ -488,7 +488,7 @@ npx impeccable detect --json src/ > impeccable-report-after.json   # "depois"
 
 ```bash
 # BMAD
-npx bmad-method install --action quick-update --tools claude-code,opencode -y
+npx bmad-method@6.12.4 install --action quick-update --tools claude-code,opencode -y
 
 # Impeccable
 npx impeccable install -y --providers=claude,opencode --scope=project --force
@@ -505,7 +505,7 @@ customizadas `bmad-angular21`, `bmad-java21`, `bmad-agent-angular21`,
 `bmad-agent-java21`. Por isso o Superpowers **não** pode ficar em
 `.agents/skills/` — ele fica no plugin cache.
 
-Sequência de recuperação obrigatória após **todo** `npx bmad-method install`:
+Sequência de recuperação obrigatória após **todo** `npx bmad-method@6.12.4 install`:
 
 ```bash
 # 1. restaurar skills customizadas

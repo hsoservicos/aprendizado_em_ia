@@ -228,6 +228,9 @@ A saída tem dados do terminal: não a publique.
 
 ---
 
+> Qual orquestrador usar e o que funciona em cada agente:
+> [`orchestrators-guide.md`](orchestrators-guide.md).
+
 ## Passo 5 — Registrar o perfil do projeto (novo ou legado)
 
 O perfil é a referência do projeto: o que será feito, em que tecnologia, com quais
