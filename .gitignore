@@ -65,3 +65,6 @@ _waves/custom/*.user.toml
 
 # Riaworks Waves — bundle de instalação (vendorizado)
 riaworks-waves-*.zip
+
+# Documentação da rede local (fica só nesta máquina)
+_bmad-output/samba-rede-local/
