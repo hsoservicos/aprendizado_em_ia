@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/version-6.12.4-blue)
 ![Skills](https://img.shields.io/badge/skills-77-green)
-![CrewAI](https://img.shields.io/badge/CrewAI-1.15.39-purple)
+![CrewAI](https://img.shields.io/badge/CrewAI-1.15.56-purple)
 ![Coolify](https://img.shields.io/badge/Coolify-4.3.14-orange)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 
@@ -21,7 +21,7 @@ BMAD Method (Breakthrough Method for Agile Development) is an AI-powered develop
 - Integration with OpenCode and Claude Code IDEs
 - Automated validation and rendering scripts
 - Token compression via RTK
-- **CrewAI integration** for multi-agent orchestration
+- **CrewAI** CLI for products with AI agents (not integrated with BMad)
 - **Coolify deployment** guides and automation scripts
 
 ---
@@ -130,7 +130,7 @@ command and tool works the same in each.
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` `PreToolUse` hook (`rtk hook claude`) |
 | RTK reference | — | `.claude/RTK.md` |
 
-`.agents/skills/` and `.claude/skills/` are kept byte-identical; `npx bmad-method
+`.agents/skills/` and `.claude/skills/` are kept byte-identical; `npx bmad-method@6.12.4
 install` regenerates both. One command wires RTK into both agents on a new
 machine: `rtk init -g --auto-patch --opencode`.
 
@@ -243,77 +243,19 @@ Small changes can skip straight to build. Complex work follows the full path.
 
 ---
 
-## CrewAI Integration
+## CrewAI
 
-**CrewAI is integrated into this project's structure for combined use with the
-BMAD Method.** It is not an optional side tool — it is wired in as the
-multi-agent **orchestration layer** on top of BMAD's skills:
-
-- Installed as a managed CLI (`uv tool install crewai` → `~/.local/bin/crewai`,
-  v1.15.39) and registered in `_bmad-output/tools-registry.md`.
-- Reachable from **both** coding agents (OpenCode and Claude Code) — `crewai` is
-  on the pre-approved tool list in `.claude/settings.json`.
-- Connected to BMAD through the **BMAD-CrewAI bridge** (`BMADBridge`), which lets
-  a CrewAI crew list and render BMAD skills as steps in an automated flow.
-- Full design, patterns and examples: **`_bmad-output/crewai-integration-guide.md`**.
-
-**How the two fit together:** BMAD provides the *method* (77 skills, the 5-phase
-lifecycle, technology agents); CrewAI provides the *automation* (role-based
-agents, event-driven flows, human-in-the-loop, checkpointing). Use BMAD skills
-interactively for judgement-heavy work, and wrap well-defined, repeatable
-sequences of those same skills in a CrewAI flow.
-
-### What is CrewAI?
-
-CrewAI is an open-source Python framework for orchestrating role-playing, autonomous AI agents. It provides:
-
-- **Crews**: Teams of AI agents with roles, goals, tools, and tasks
-- **Flows**: Event-driven workflows with state management
-- **Production-ready patterns**: Human-in-the-loop, async execution, checkpointing
-
-### Integration Benefits
-
-| BMAD Strength | CrewAI Strength | Combined Benefit |
-|---------------|-----------------|------------------|
-| Development workflow expertise | Multi-agent orchestration | Automated development pipelines |
-| 77 specialized skills | Role-based agent collaboration | Specialized agent teams |
-| Technology-specific agents | Event-driven workflows | Complex automation flows |
-
-### Quick Start with CrewAI
+CrewAI (1.15.56) is installed as a standalone CLI for projects whose **product** uses AI
+agents. **It is not integrated with BMad**: this repository ships no bridge module, and
+`_bmad-output/crewai-integration-guide.md` is a design sketch. To orchestrate the
+development work itself, see `_bmad-output/orchestrators-guide.md`.
 
 ```bash
-# Install CrewAI (if not already installed)
-uv tool install crewai
-
-# Create a new CrewAI project
-crewai create crew bmad-project
-
-# Navigate to project and install dependencies
-cd bmad-project
-crewai install
-
-# Run the crew
-crewai run
+cd /path/outside/this/repo
+crewai create crew my-product --skip-provider --classic
+cd my-product && crewai install
+crewai run   # needs an LLM provider API key in .env
 ```
-
-### BMAD-CrewAI Bridge
-
-Use the bridge module to connect BMAD skills with CrewAI agents:
-
-```python
-from bmad_crewai_bridge import BMADBridge
-
-# Initialize bridge
-bridge = BMADBridge(project_root=".")
-
-# List all BMAD skills
-skills = bridge.list_skills()
-
-# Render a skill
-output = bridge.render_skill("bmad-angular21")
-```
-
-For detailed integration guide, see `_bmad-output/crewai-integration-guide.md`.
 
 ---
 
@@ -433,7 +375,7 @@ install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
 
 | Document | What it is | Read it when |
 |----------|-----------|--------------|
-| `_bmad-output/crewai-integration-guide.md` | How **CrewAI** is wired into the project for combined use with BMAD — the `BMADBridge`, crews/flows, human-in-the-loop, worked examples. | Automating repeatable sequences of BMAD skills. |
+| `_bmad-output/crewai-integration-guide.md` | Design sketch for combining CrewAI and BMad (not implemented). See also `orchestrators-guide.md`. | When your product needs AI agents. |
 | `_bmad-output/rtk-installation-guide.md` | **RTK** (token compression) full report: install, the OpenCode plugin **and** the Claude Code `PreToolUse` hook, architecture diagrams, command reference, troubleshooting. | Verifying / fixing RTK, or understanding what it does. |
 | `_bmad-output/tools-registry.md` | **Canonical inventory** — every runtime, framework, agent, script and integration with version, path, "used by", directory map and dated install log. | You need the exact version/path of something, or a change history. |
 
@@ -505,7 +447,7 @@ install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
 | **GitHub CLI (`gh`)** | 2.103.3 | `~/.local/bin/gh` | Repo / PR / release ops; `gh auth setup-git` for push | `tools-registry.md` §1.7 |
 | **ripgrep (`rg`)** | 15.2.0 | `~/.local/bin/rg` | Fast search; RTK dependency | `rtk-installation-guide.md` |
 | **RTK** | 1.2.0 | `~/.local/bin/rtk` | Token compression proxy — active in **both** agents (OpenCode plugin + Claude `PreToolUse` hook). `RTK_DISABLED=1 <cmd>` for raw output. | `rtk-installation-guide.md` |
-| **CrewAI** | 1.15.39 | `~/.local/bin/crewai` | Multi-agent orchestration integrated with BMAD via `BMADBridge` | `crewai-integration-guide.md` |
+| **CrewAI** | 1.15.56 | `~/.local/bin/crewai` | Building products with AI agents (not integrated with BMad) | `orchestrators-guide.md` |
 | **OpenCode** | v2.2.6 | `~/.opencode/bin/opencode` | Coding agent — reads `AGENTS.md`, `.opencode/commands/`, `.agents/skills/` | `AGENTS.md` |
 | **Claude Code** | 2.1.319 | `~/.local/bin/claude` | Coding agent — reads `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `CLAUDE.md` |
 | **BMAD Method** | 6.12.4 | `_bmad/` | The framework — 77 skills, 5-phase lifecycle, technology agents | `AGENTS.md`, `tools-registry.md` §2 |
@@ -520,7 +462,7 @@ install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
 | Modernize / update a **legacy** project | `implementation-playbook.md` → Part B |
 | Quick operational reference for the 5 phases | `bmad-project-lifecycle-guide.md` |
 | Set up a new machine | `project-replication-guide.md` + `scripts/install-*.sh` |
-| Automate repeated skill sequences | `crewai-integration-guide.md` |
+| Choose an orchestrator for repeated or parallel work | `orchestrators-guide.md` |
 | Understand / fix token compression | `rtk-installation-guide.md` |
 | Deploy to production | `coolify-deploy-guide.md` (+ github / local variants) |
 | Look up an exact version, path or change | `tools-registry.md` |
@@ -660,9 +602,8 @@ npm update -g opencode @anthropic-ai/claude-code
   (77 skills, 5-phase lifecycle, technology agents); installed at `_bmad/`,
   updated with `npx bmad-method@6.12.4 install`
 - **CrewAI**: https://github.com/crewAIInc/crewAI · docs https://docs.crewai.com
-  — the multi-agent orchestration layer **integrated with BMAD** in this project
-  (v1.15.39 at `~/.local/bin/crewai`, connected via the `BMADBridge`); see
-  [`_bmad-output/crewai-integration-guide.md`](_bmad-output/crewai-integration-guide.md)
+  — standalone framework for products with AI agents; see
+  [`_bmad-output/orchestrators-guide.md`](_bmad-output/orchestrators-guide.md)
 
 ---
 

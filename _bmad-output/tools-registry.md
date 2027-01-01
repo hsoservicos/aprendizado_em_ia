@@ -75,7 +75,7 @@ Este artefato rastrea todas as ferramentas, dependências e recursos instalados 
 | Property | Value |
 |----------|-------|
 | **Name** | CrewAI |
-| **Version** | 1.15.39 |
+| **Version** | 1.15.56 |
 | **Path** | `~/.local/bin/crewai` |
 | **Purpose** | Multi-agent orchestration framework |
 | **Installed** | 2026-09-03 via `uv tool install crewai` |
@@ -209,7 +209,7 @@ Every capability in this registry is reachable from **both** OpenCode and Claude
 | Instructions file | `AGENTS.md` | `CLAUDE.md` (imports `AGENTS.md`) |
 | Skill tree | `.agents/skills/` (66) | `.claude/skills/` (66) — byte-identical mirror |
 | Skill invocation | `.opencode/commands/*.md` (`/bmad-*`, `/waves-*`) | native skill discovery (`/bmad-*`, `/waves-*`) |
-| Waves orchestrator transport | profile `opencode-http` — headless `opencode serve` per session, no hooks, no tmux | profile `claude` — tmux session + hook relay (`waves relay <Event>`) in `.claude/settings.json` |
+| Waves orchestrator transport | profile `opencode-http` — **does not work with OpenCode 2.x** (`orchestrators-guide.md`) | profile `claude` — tmux session + hook relay (`waves relay <Event>`) in `.claude/settings.json` |
 | Tool allow-list | shell `PATH` | `.claude/settings.json` → `permissions.allow` |
 | RTK compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook |
 | RTK reference | — | `.claude/RTK.md` |
@@ -437,7 +437,7 @@ re-executar o setup e reiniciar os agentes.
 | Bundle (vendored for collaborators — **not on PyPI**) | `_bmad-output/vendor/riaworks-waves-3.6.12.4-linux/` (`install.sh`, `INSTALL.md`, `SHA256SUMS`, `wheels/*.whl`, `manuais/` PT-BR, module `README/CHANGELOG/docs/*.md`); full bundle incl. macOS/Windows zips + images at `~/riaworks-waves-3.6.12.4-linux/` on this machine only |
 | Skills (11) | `.claude/skills/waves-{config,core-orchestrator,core-parallelism,core-sweep,deferred,master-parallelism,master-tui,provisioning,resolve,setup,tests}` → mirrored to `.agents/skills/` → wrappers `.opencode/commands/waves-*.md` |
 | Hooks (Claude Code) | `.claude/settings.json` → 5 events run `/home/hsantos/.local/bin/waves relay <Event>` (absolute path; re-run `waves init` if the binary moves) |
-| OpenCode transport | profile `opencode-http` (needs OpenCode ≥ 1.18; have v2.2.6) — hookless, no tmux; `opencode auth login` once per machine |
+| OpenCode transport | profile `opencode-http` targets OpenCode 1.x (pinned on 1.18.2); installed 2.7.0 is **incompatible** and `waves validate` does not detect it |
 | Generated agent | `.claude/agents/waves-agent.md` (from `[adapter.<role>] effort`; regenerate via `waves init`, never hand-edit) |
 | Policy (per machine, gitignored) | `.waves/loop/policy.toml` — gates, limits, `[verify] commands`, `[adapter.*]` (name/model/effort), `[scm] isolation`, `[notify]` |
 | Runs / cache (gitignored) | `.waves/loop/runs/`, `.waves/loop/cache/` |
@@ -764,6 +764,7 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | 2027-01-01 | Especialistas em operação Windows e Linux | `bmad-windows`, `bmad-linux` + agentes; `diagnostico-windows.ps1` e `diagnostico-linux.sh` (somente leitura); pergunta T10 no perfil. Lazarus 4.4 e FPC 3.2.2 instalados neste terminal. `install-windows.ps1` passou a ter BOM | Hsantos |
 | 2027-01-01 | MCP do GitHub | Ligado ao Claude Code em somente leitura, com credencial do `gh` (sem token em arquivo); desativado no OpenCode. Ver §3.7 | Hsantos |
 | 2027-01-01 | FreeBuff (agente secundário) e lançador do OpenCode | Registro do que o FreeBuff 0.2.40 lê e dos limites de dados; `opencode-github.sh`. Ver §3.7 e §3.8 | Hsantos |
+| 2027-01-01 | Auditoria dos orquestradores | Waves incompatível com OpenCode 2.x; CrewAI sem integração real; `orchestrators-guide.md` | Hsantos |
 | 2027-01-01 | Impeccable 4.8.2 → 4.13.22 | `npx impeccable@4.13.22 install -y --providers=claude,opencode --scope=project --force`; re-espelhado para `.agents/skills/` | Claude Code |
 | 2027-01-01 | Superpowers (OpenCode) 7.0.2 → 7.1.0 | tag `#v7.1.0` em `.opencode/opencode.json`; Claude Code segue em 7.0.2 (marketplace oficial) | Claude Code |
 | 2027-01-01 | Scripts de instalação | BMAD 6.11.0 → 6.12.4; pacote npm do OpenCode corrigido para `@opencode/cli` | Claude Code |
@@ -900,7 +901,7 @@ crewai run
 | GitHub CLI (`gh`) | Any | ✅ 2.103.3 | both agents |
 | RTK | Any | ✅ 1.2.0 | both agents (OpenCode plugin + Claude hook) |
 | ripgrep | Any | ✅ 15.2.0 | both agents |
-| CrewAI | >= 1.15 | ✅ 1.15.39 | both agents |
+| CrewAI | >= 1.15 | ✅ 1.15.56 | both agents |
 | OpenCode | Any | ✅ v2.2.6 | — |
 | Claude Code | Any | ✅ 2.1.319 | — |
 | Impeccable CLI | >= 4.1 | ✅ 4.8.1 (engine v0.1.19) | both agents + CI |

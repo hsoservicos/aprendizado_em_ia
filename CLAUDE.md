@@ -16,7 +16,7 @@ Waves), and the same tooling.
 | Instructions | `AGENTS.md` | `CLAUDE.md` → imports `AGENTS.md` |
 | BMAD skills | `.agents/skills/` (77) via `.opencode/commands/*.md` | `.claude/skills/` (77), auto-discovered |
 | Slash commands | `/bmad-*`, `/impeccable`, `/waves-*` (command files) | `/bmad-*`, `/impeccable`, `/waves-*` (native skill discovery) |
-| Waves orchestrator | profile `opencode-http` (hookless HTTP/SSE) | hooks in `.claude/settings.json` (`waves relay <Event>`) + `.claude/agents/waves-agent.md` |
+| Waves orchestrator | not working with OpenCode 2.x (see `_bmad-output/orchestrators-guide.md`) | hooks in `.claude/settings.json` (`waves relay <Event>`) + `.claude/agents/waves-agent.md` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`) |
 | RTK reference | — | `.claude/RTK.md` |

@@ -100,7 +100,7 @@ uv run _bmad/scripts/render_skill.py --project-root {{PROJECT_ROOT}} --skill .ag
 ## Updating BMAD
 
 ```bash
-npx bmad-method install
+npx bmad-method@6.12.4 install
 ```
 
 ## Project State

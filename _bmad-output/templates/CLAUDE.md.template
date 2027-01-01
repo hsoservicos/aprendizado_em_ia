@@ -21,7 +21,7 @@ and share one source of truth, the same 57 BMAD skills, and the same tooling.
 
 The `.agents/skills/` and `.claude/skills/` trees are kept byte-identical — a
 change to one must be mirrored to the other (BMAD's installer does this on
-`npx bmad-method install`).
+`npx bmad-method@6.12.4 install`).
 
 ## Claude Code specifics
 
