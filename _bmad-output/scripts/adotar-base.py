@@ -18,12 +18,14 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[2]
 ORIGENS = (
     ".agents", ".claude", ".opencode", "_bmad", ".editorconfig", "skills-lock.json",
-    "AGENTS.md", "CLAUDE.md", "_bmad-output/orchestrators-guide.md",
+    "AGENTS.md", "CLAUDE.md", "licencas", "_bmad-output/orchestrators-guide.md",
     "_bmad-output/scripts/project-init-questionnaire.py",
     "_bmad-output/scripts/diagnostico-linux.sh",
     "_bmad-output/scripts/diagnostico-windows.ps1",
     "_bmad-output/scripts/opencode-github.sh",
 )
+# na base a pasta é licencas/; no projeto ela não pode parecer a licença dele
+RENOMEAR = {"licencas/": "licencas-da-base/"}
 CONFIGURACOES = (
     "_bmad/config.toml", "_bmad/config.user.toml",
     "_bmad/core/config.yaml", "_bmad/bmm/config.yaml",
@@ -42,6 +44,13 @@ def rastreados():
         capture_output=True, check=True,
     )
     return [nome for nome in resultado.stdout.decode("utf-8").split("\0") if nome]
+
+
+def no_destino(nome):
+    for origem, novo in RENOMEAR.items():
+        if nome.startswith(origem):
+            return novo + nome[len(origem):]
+    return nome
 
 
 def adaptado(nome, texto, args):
@@ -96,7 +105,7 @@ def main():
 
     copiados, mantidos = 0, []
     for nome in nomes:
-        origem, alvo = BASE / nome, destino / nome
+        origem, alvo = BASE / nome, destino / no_destino(nome)
         if alvo.exists() or alvo.is_symlink():
             mantidos.append(nome)
             continue

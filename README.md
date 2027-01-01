@@ -124,9 +124,11 @@ BMad 6 installer inside this repository: it undoes the version 7 setup used by C
 
 ## License and credits
 
-The maintainer states the project is MIT; the `LICENSE` file has not been added yet.
-Third-party components keep their own licenses: [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD),
-[Impeccable](https://github.com/pbakaus/impeccable), [Superpowers](https://github.com/obra/superpowers)
-and the Riaworks Waves bundle in `_bmad-output/vendor/`.
+The project's own content is under the [MIT license](LICENSE). The project rule is to use **only
+free or open source components**, with one declared exception: Claude Code, the primary agent, is
+proprietary (OpenCode is the MIT alternative), and AI models are third-party services.
+
+The [**license compilation**](licencas/README.md) (in Portuguese) lists what is redistributed,
+dependencies, tools and exceptions. This project is not official or endorsed by BMad Code, LLC.
 
 Maintained by **Hsantos**.

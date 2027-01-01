@@ -10,6 +10,8 @@
 
 Este artefato rastrea todas as ferramentas, dependências e recursos instalados no projeto `/home/hsantos/app`. Deve ser atualizado sempre que uma nova ferramenta for instalada, implementada ou interagida.
 
+Toda ferramenta nova entra também na [compilação de licenças](../licencas/README.md), que exige componentes livres ou open source e lista as exceções.
+
 ---
 
 ## 1. Runtime Environment

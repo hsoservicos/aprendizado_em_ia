@@ -88,6 +88,19 @@ tipo (novo ou legado), linguagens, IDE, entregas, restrições e especialistas i
    **[Lazarus](https://www.lazarus-ide.org/)** com Free Pascal. Delphi quando o código
    já é Delphi ou o perfil pedir. Indentação de 3 espaços.
 
+## Licenciamento — só livre ou open source
+
+Vale para os agentes, os especialistas e as aplicações, salvo se o perfil do projeto (`S05`)
+permitir componentes comerciais:
+
+- Antes de acrescentar dependência, ferramenta, biblioteca embutida, fonte, imagem ou trecho
+  de código de terceiros, **confira a licença na própria fonte**. Só entra o que for livre ou
+  open source. Sem licença declarada, não entra.
+- Registre no inventário de licenças do projeto (nesta base, `licencas/README.md`) e, se o
+  componente for copiado para o repositório, guarde o texto da licença junto.
+- Licença copyleft (GPL, AGPL, LGPL, MPL) muda as obrigações de quem distribui: avise antes.
+- Não afirme que algo é livre sem ter conferido.
+
 ## Operação dos terminais (Windows e Linux)
 
 Antes de operar um terminal (pacotes, serviços, arquivos, rede, implantação), use
