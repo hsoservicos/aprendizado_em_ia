@@ -1,6 +1,7 @@
 # Angular 21 — Templates de Código
 
 ## Template 1: Zoneless State com Signals
+{% raw %}
 ```typescript
 import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 
@@ -22,6 +23,7 @@ export class CounterComponent {
   }
 }
 ```
+{% endraw %}
 
 ## Template 2: Signal Forms
 ```typescript
@@ -73,6 +75,7 @@ export class AccountSettingsComponent {
 ```
 
 ## Template 3: Control Flow & @let
+{% raw %}
 ```html
 <!-- @if / @else -->
 @if (user()) {
@@ -105,6 +108,7 @@ export class AccountSettingsComponent {
 @let userName = user()?.name ?? 'Guest';
 <p>Hello, {{ userName }}</p>
 ```
+{% endraw %}
 
 ## Template 4: Angular ARIA — Menu
 ```typescript
@@ -163,6 +167,7 @@ describe('CounterComponent', () => {
 ```
 
 ## Template 6: Resource API (Async Data)
+{% raw %}
 ```typescript
 import { Component, resource, signal } from '@angular/core';
 
@@ -190,8 +195,10 @@ export class UserProfileComponent {
   });
 }
 ```
+{% endraw %}
 
 ## Template 7: LinkedSignal
+{% raw %}
 ```typescript
 import { Component, signal, linkedSignal } from '@angular/core';
 
@@ -216,6 +223,7 @@ export class TabsComponent {
   }
 }
 ```
+{% endraw %}
 
 ## Template 8: Bootstrap Configuration
 ```typescript

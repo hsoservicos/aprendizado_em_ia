@@ -342,38 +342,68 @@ class Orquestracao(Base):
     def roteiro(self, texto):
         return texto.split("### Roteiro")[1]
 
-    def test_sem_resposta_indica_so_o_build_acompanhado(self):
-        secao = self.secao(self.perfil_com())
-        self.assertIn("`/bmad-build`", secao)
-        self.assertNotIn("waves", secao.lower())
-        self.assertNotIn("CrewAI", secao)
+    def tabela(self, texto):
+        return "\n".join(l for l in self.secao(texto).splitlines() if l.startswith("|"))
+
+    def test_sem_resposta_indica_so_o_trabalho_acompanhado(self):
+        tabela = self.tabela(self.perfil_com())
+        self.assertIn("`/bmad-agent-dev`", tabela)
+        self.assertNotIn("bmad-loop", tabela)
+        self.assertNotIn("CrewAI", tabela)
 
     def test_so_pergunta_sobre_aprovacao_quando_ha_execucao_sem_supervisao(self):
         self.assertNotIn("`C03`", self.perfil_com(C01="1", C02="1"))
 
-    def test_loop_no_claude_code_indica_waves_e_o_preflight(self):
+    def test_loop_no_claude_code_indica_bmad_loop_e_o_preflight(self):
         texto = self.perfil_com(C01="1,2", C02="2", C03="1")
-        self.assertIn("`/waves-master-tui`", self.secao(texto))
-        self.assertNotIn("`/waves-master-parallelism`", self.secao(texto))
-        self.assertIn("waves validate", self.roteiro(texto))
-        self.assertIn("waves run --dry-run", self.roteiro(texto))
-        self.assertIn("bmad-sprint-planning", self.roteiro(texto))
+        self.assertIn("`bmad-loop run`", self.tabela(texto))
+        self.assertNotIn("max_parallel", self.tabela(texto))
+        self.assertIn("bmad-loop validate", self.roteiro(texto))
+        self.assertIn("bmad-loop run --dry-run", self.roteiro(texto))
+        self.assertIn("bmad-agent-po", self.roteiro(texto))
 
-    def test_paralelismo_indica_o_master_de_paralelismo(self):
-        secao = self.secao(self.perfil_com(C01="1", C02="3", C03="2"))
-        self.assertIn("`/waves-master-parallelism`", secao)
+    def test_paralelismo_indica_max_parallel(self):
+        self.assertIn("max_parallel", self.tabela(self.perfil_com(C01="1", C02="3", C03="2")))
 
-    def test_loop_so_com_opencode_avisa_e_nao_indica_waves(self):
+    def test_loop_so_com_opencode_avisa_e_nao_indica_o_loop(self):
         texto = self.perfil_com(C01="2", C02="2", C03="1")
-        secao = self.secao(texto)
-        self.assertNotIn("`/waves-master-tui`", secao)
-        self.assertIn("exige o Claude Code", secao)
-        self.assertNotIn("waves validate", self.roteiro(texto))
+        self.assertNotIn("bmad-loop run", self.tabela(texto))
+        self.assertIn("só para o Claude Code", self.secao(texto))
+        self.assertNotIn("bmad-loop", self.roteiro(texto))
 
     def test_sem_autorizacao_nao_indica_execucao_sem_supervisao(self):
-        secao = self.secao(self.perfil_com(C01="1", C02="2,3", C03="3"))
-        self.assertNotIn("`/waves-", secao)
-        self.assertIn("sem aprovação", secao)
+        texto = self.perfil_com(C01="1", C02="2,3", C03="3")
+        self.assertNotIn("bmad-loop run", self.tabela(texto))
+        self.assertIn("sem aprovação", self.secao(texto))
+
+    def test_outro_agente_avisa_sobre_a_versao_do_bmad(self):
+        self.assertIn("6.12.4", self.secao(self.perfil_com(C01="1,2")))
+        self.assertNotIn("6.12.4", self.secao(self.perfil_com_novo(C01="1")))
+
+    def perfil_com_novo(self, **respostas):
+        (self.dir / "docs" / "perfil-do-projeto.md").unlink()
+        return self.perfil_com(**respostas)
+
+    def comandos_existem(self, roteiro, arvore):
+        citados = set(re.findall(r"`/((?:bmad)[a-z0-9-]*)", roteiro))
+        self.assertTrue(citados)
+        for nome in citados:
+            self.assertTrue((ROOT / arvore / "skills" / nome / "SKILL.md").is_file(), f"{arvore}: {nome}")
+
+    def test_roteiro_do_claude_usa_skills_da_versao_7(self):
+        for tipo in ("1", "2"):
+            with self.subTest(tipo=tipo):
+                (self.dir / "docs" / "perfil-do-projeto.md").unlink(missing_ok=True)
+                roteiro = self.roteiro(self.perfil_com(P01=tipo, C01="1", C02="2", C03="1", T04="1"))
+                self.assertNotIn("bmad-create-prd", roteiro)
+                self.assertIn("bmad-agent-dev", roteiro)
+                self.comandos_existem(roteiro, ".claude")
+
+    def test_roteiro_dos_demais_usa_skills_da_versao_6(self):
+        roteiro = self.roteiro(self.perfil_com(C01="2", T04="1"))
+        self.assertIn("bmad-create-prd", roteiro)
+        self.assertNotIn("bmad-agent-po", roteiro)
+        self.comandos_existem(roteiro, ".agents")
 
     def test_freebuff_traz_aviso_de_dados(self):
         self.assertIn("treinamento", self.secao(self.perfil_com(C01="1,3")))
@@ -405,11 +435,11 @@ class Orquestracao(Base):
 
     def test_skills_citadas_por_orquestradores_existem(self):
         dados = tomllib.loads(PERGUNTAS.read_text(encoding="utf-8"))
-        citadas = {n for o in dados["orquestrador"] for n in re.findall(r"/((?:bmad|waves)-[a-z-]+)", o["nome"] + o["usar_para"])}
+        citadas = {n for o in dados["orquestrador"] for n in re.findall(r"/(bmad[a-z0-9-]*)", o["nome"] + o["usar_para"])}
         self.assertTrue(citadas)
         for nome in citadas:
-            for arvore in (".claude", ".agents"):
-                self.assertTrue((ROOT / arvore / "skills" / nome / "SKILL.md").is_file(), f"{arvore}: {nome}")
+            self.assertTrue(
+                any((ROOT / a / "skills" / nome / "SKILL.md").is_file() for a in (".claude", ".agents")), nome)
 
 
 if __name__ == "__main__":

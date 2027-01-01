@@ -68,7 +68,7 @@ Antes de tudo: se existir `docs/perfil-do-projeto.md`, leia-o. Ele tem as defini
 Renderize a skill e siga o arquivo retornado:
 
 ```bash
-uv run _bmad/scripts/render_skill.py --project-root <raiz-do-projeto> --skill <diretório-desta-skill>
+uv run _bmad/v6/scripts/render_skill.py --project-root <raiz-do-projeto> --skill <diretório-desta-skill>
 ```
 
 Se o comando falhar, mostre a saída e pare.

@@ -315,7 +315,7 @@ padrao = "acompanhado (uma história por vez)"
 id = "C03"
 secao = "Agentes e automação"
 texto = "Sessões sem supervisão podem executar comandos sem pedir aprovação?"
-porque = "O Waves abre as sessões com todas as permissões liberadas."
+porque = "O loop abre as sessões com todas as permissões liberadas."
 opcoes = ["sim (em ambiente isolado)", "sim (nesta máquina)", "não"]
 padrao = "não"
 se = { C02 = "sem supervisão|paralelo" }
@@ -450,20 +450,20 @@ usar_para = "implementar as histórias"
 motivo = "todo projeto"
 
 [[orquestrador]]
-nome = "`/bmad-build`"
-usar_para = "uma história por vez, com acompanhamento (Claude Code ou OpenCode)"
+nome = "`/bmad-agent-dev` (Claude Code) ou `/bmad-build` (demais)"
+usar_para = "uma tarefa por vez, com acompanhamento"
 motivo = "base de todo projeto"
 
 [[orquestrador]]
-nome = "Riaworks Waves: `/waves-master-tui`"
-usar_para = "loop sem supervisão, uma história por vez: desenvolver, revisar, verificar e fazer commit"
+nome = "`bmad-loop run`"
+usar_para = "loop sem supervisão, um ticket por vez: desenvolver, verificar e fazer commit (BMad 7; experimental)"
 motivo = "execução sem supervisão autorizada, com Claude Code"
 se = { C02 = "sem supervisão" }
 e = { C01 = "claude", C03 = "^sim" }
 
 [[orquestrador]]
-nome = "Riaworks Waves: `/waves-master-parallelism`"
-usar_para = "várias histórias de um épico em paralelo"
+nome = "`bmad-loop run` com `[scm] max_parallel`"
+usar_para = "vários tickets em paralelo, cada um na sua cópia de trabalho (`isolation = \"worktree\"`; experimental)"
 motivo = "paralelismo autorizado, com Claude Code"
 se = { C02 = "paralelo" }
 e = { C01 = "claude", C03 = "^sim" }
@@ -475,19 +475,23 @@ motivo = "o produto usa agentes de IA"
 se = { C02 = "produto" }
 
 [[aviso]]
-texto = "Execução sem supervisão exige o Claude Code: o Waves 3.6.12.4 não funciona com o OpenCode 2.x nem com o FreeBuff."
+texto = "Loop sem supervisão está configurado só para o Claude Code nesta base (`bmad-loop`); OpenCode e FreeBuff ficam no trabalho acompanhado."
 se = { C02 = "sem supervisão|paralelo" }
 e = { C01 = "^(?!.*claude)" }
 
 [[aviso]]
-texto = "O Waves abre as sessões com `bypassPermissions`: comandos rodam sem aprovação. Deixe segredos e `sudo` fora do alcance e prefira um ambiente isolado."
+texto = "O `bmad-loop` abre as sessões com `bypassPermissions` por padrão: comandos rodam sem aprovação. Deixe segredos e `sudo` fora do alcance, prefira um ambiente isolado e avalie `permission_mode = \"sandboxed\"`."
 se = { C02 = "sem supervisão|paralelo" }
 e = { C03 = "^sim" }
 
 [[aviso]]
-texto = "Execução sem aprovação não foi autorizada: não rode o Waves nem o `/bmad-build-auto` sem acompanhamento; use o `/bmad-build`."
+texto = "Execução sem aprovação não foi autorizada: não rode o `bmad-loop` nem o modo automático sem acompanhamento."
 se = { C02 = "sem supervisão|paralelo" }
 e = { C03 = "^não" }
+
+[[aviso]]
+texto = "Versões do BMad: Claude Code usa a 7.3.0; OpenCode e FreeBuff usam a 6.12.4. Os formatos de planejamento são diferentes: escolha um por projeto."
+se = { C01 = "opencode|freebuff" }
 
 [[aviso]]
 texto = "FreeBuff: o serviço pode usar o conteúdo para anúncios e, em alguns modelos, para treinamento. Não use com código privado, dados pessoais ou segredos (confira `S04`)."

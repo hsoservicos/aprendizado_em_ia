@@ -57,7 +57,7 @@ from `_bmad/custom/`, and its exit code is the instruction:
 Execute each entry of `{workflow.activation_steps_prepend}` in order. Each entry of
 `{workflow.persistent_facts}` (`file:` prefix = a path/glob under `{project-root}`) is a fact
 for the whole session. Run
-`uv run {project-root}/_bmad/scripts/resolve_config.py --project-root {project-root}` for
+`uv run {project-root}/_bmad/v6/scripts/resolve_config.py --project-root {project-root}` for
 `communication_language` (speak it; resolver absent or failing → the invocation's language).
 Execute each entry of `{workflow.activation_steps_append}` in order.
 

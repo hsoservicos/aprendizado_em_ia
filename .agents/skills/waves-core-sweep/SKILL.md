@@ -35,7 +35,7 @@ The printed path is the ledger — the orchestrator resolved it from the project
 BMAD config (the central `_bmad/config.toml` layers over the legacy
 `_bmad/bmm/config.yaml`), so read that file and never re-derive it; its directory
 is `{implementation_artifacts}`. Only if the output is empty, run
-`uv run {project-root}/_bmad/scripts/resolve_config.py --project-root {project-root}`
+`uv run {project-root}/_bmad/v6/scripts/resolve_config.py --project-root {project-root}`
 to resolve `implementation_artifacts` and use
 `{implementation_artifacts}/deferred-work.md`. Read the ledger in full. Open entries
 are `### DW-<n>:` blocks whose `status:` line is `open`. If the ledger is

@@ -54,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/hsantos/.local/bin/waves relay SessionStart"
+            "command": "/home/hsantos/.local/bin/bmad-loop relay SessionStart"
           }
         ]
       }
@@ -64,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/hsantos/.local/bin/waves relay Stop"
+            "command": "/home/hsantos/.local/bin/bmad-loop relay Stop"
           }
         ]
       }
@@ -74,7 +74,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/hsantos/.local/bin/waves relay SessionEnd"
+            "command": "/home/hsantos/.local/bin/bmad-loop relay SessionEnd"
           }
         ]
       }
@@ -84,7 +84,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/hsantos/.local/bin/waves relay PreCompact"
+            "command": "/home/hsantos/.local/bin/bmad-loop relay PreCompact"
           }
         ]
       }
@@ -94,7 +94,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/hsantos/.local/bin/waves relay Notification"
+            "command": "/home/hsantos/.local/bin/bmad-loop relay Notification"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/hsantos/.local/bin/bmad-loop relay StopFailure"
           }
         ]
       }

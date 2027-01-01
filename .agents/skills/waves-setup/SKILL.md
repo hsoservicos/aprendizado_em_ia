@@ -209,7 +209,7 @@ Then display the `module_greeting` from `./assets/module.yaml` to the user.
 Use the user's configured name and language for the remainder of the session. Read them from BMAD's central config via its own resolver (four-layer TOML merge; needs BMAD-METHOD 6.12.4+ — the floor `waves validate` enforces — and Python 3.11+):
 
 ```bash
-uv run "{project-root}/_bmad/scripts/resolve_config.py" --project-root "{project-root}" --key core
+uv run "{project-root}/_bmad/v6/scripts/resolve_config.py" --project-root "{project-root}" --key core
 ```
 
 Take `user_name` and `communication_language` from the `core` table. If the script is absent or exits non-zero, fall back to addressing the user neutrally in English — do not write or repair any config file.

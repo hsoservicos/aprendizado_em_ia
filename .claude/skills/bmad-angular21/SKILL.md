@@ -140,6 +140,7 @@ Antes de responder com qualquer código gerado, certifique-se de que:
 ## 6. EXEMPLOS DE CÓDIGO IDIOMÁTICO
 
 ### Exemplo 1: Zoneless State com Signals
+{% raw %}
 ```typescript
 import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 
@@ -161,6 +162,7 @@ export class CounterComponent {
   }
 }
 ```
+{% endraw %}
 
 ### Exemplo 2: Signal Forms
 ```typescript
@@ -198,6 +200,7 @@ export class LoginComponent {
 ```
 
 ### Exemplo 3: Control Flow
+{% raw %}
 ```html
 <!-- @if / @else -->
 @if (user()) {
@@ -230,6 +233,7 @@ export class LoginComponent {
 @let userName = user()?.name ?? 'Guest';
 <p>Hello, {{ userName }}</p>
 ```
+{% endraw %}
 
 ### Exemplo 4: Vitest Test
 ```typescript
