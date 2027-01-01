@@ -19,6 +19,7 @@ Uso:
 
 import argparse
 import datetime
+import json
 import os
 import platform
 import re
@@ -59,6 +60,19 @@ def carregar():
                 dados = tomllib.load(arquivo)
             return dados["pergunta"], dados
     sys.exit(f"não encontrei {PERGUNTAS_REL} em {BASE}")
+
+
+def ajustar_ao_perfil_instalado(perguntas, raiz):
+    """Quem instalou só o OpenCode não deve receber o Claude Code como sugestão."""
+    try:
+        registro = raiz / "licencas-da-base" / "instalacao.json"
+        agente = json.loads(registro.read_text(encoding="utf-8")).get("agente")
+    except (OSError, ValueError, AttributeError):
+        return
+    if agente == "opencode":
+        for pergunta in perguntas:
+            if pergunta["id"] == "C01":
+                pergunta["padrao"] = "OpenCode"
 
 
 # ── evidências ──────────────────────────────────────────────────────────────
@@ -545,6 +559,7 @@ def main():
         print(f"diretório não existe: {raiz}", file=sys.stderr)
         return 2
     perguntas, dados = carregar()
+    ajustar_ao_perfil_instalado(perguntas, raiz)
     caminho = raiz / PERFIL_REL
 
     if args.validar:
