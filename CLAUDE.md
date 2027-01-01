@@ -25,6 +25,9 @@ The `.agents/skills/` and `.claude/skills/` trees are kept byte-identical — a
 change to one must be mirrored to the other (BMAD's installer does this on
 `npx bmad-method@6.12.4 install`).
 
+FreeBuff is a **secondary** agent (reads `AGENTS.md` and both skill trees; no hooks,
+RTK or Waves; mind its data policy) — see `_bmad-output/tools-registry.md` §3.8.
+
 ## Claude Code specifics
 
 - **Skills**: invoke with `/bmad-help`, `/bmad-build`, `/bmad-code-review`, the

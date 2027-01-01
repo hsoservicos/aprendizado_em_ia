@@ -506,8 +506,42 @@ Regras:
 
 Ligar na sessão aberta: `/mcp`. Remover: `claude mcp remove github -s user`.
 
-No OpenCode o servidor `github` está desativado (`"disabled": true`). Reativar exige um token próprio e
-limitado, fora do arquivo de configuração; não testado.
+#### No OpenCode
+
+No dia a dia o servidor fica desativado. Para uma sessão com ele, também em somente leitura:
+
+```bash
+sh _bmad-output/scripts/opencode-github.sh
+```
+
+O script obtém o token do `gh`, guarda-o só no ambiente daquele processo e abre o
+OpenCode com `--standalone` (o serviço em segundo plano não recebe o ambiente). Se a
+sessão durar mais que a validade do token, feche e abra de novo. Testado no Linux com o
+OpenCode 2.7.0; no Windows não há script equivalente.
+
+### 3.8 FreeBuff — agente secundário
+
+Papéis: **Claude Code** é o agente em uso para definir e executar; o **OpenCode** mantém
+as mesmas definições; o **FreeBuff** é secundário. Instalado: `freebuff` 0.2.40
+(`npm install -g freebuff`; pago por anúncios, sem chave de API).
+
+| Item | Situação no FreeBuff |
+|------|----------------------|
+| Instruções | Lê `AGENTS.md` (prioridade) ou `CLAUDE.md`; conferido no binário 0.2.40 |
+| Skills | Lê `.agents/skills/` e `.claude/skills/`, do projeto e do usuário: nada a copiar |
+| MCP | Arquivo próprio `.agents/mcp.json`. Não expande variável em cabeçalho HTTP: **não** configurar o MCP do GitHub nele (exigiria token em arquivo); usar `gh` |
+| Regras do usuário | Não lê `~/.claude/CLAUDE.md`; regras globais precisam de `~/.AGENTS.md` |
+| Waves, RTK, Superpowers, hooks do Impeccable | Sem integração (o `waves adapters` não lista FreeBuff) |
+
+Quando usar: dúvidas, leitura e mudanças pequenas em código **público ou sem segredos**.
+Loops autônomos e entregas de story ficam no Claude Code ou no OpenCode.
+
+⚠️ **Dados:** a política de privacidade prevê o uso de mensagens, rastros do agente e
+arquivos para operar o serviço e para personalizar anúncios; alguns modelos e recursos
+usam esses dados para treinamento e podem vendê-los. Não use em projeto privado ou de
+cliente, nem em pasta com `.env`, chaves ou senhas, sem autorização de quem responde
+pelos dados. Confira o aviso no seletor de modelo e
+<https://freebuff.com/privacy-policy> (consulta em 2027-01-01).
 
 ## 4. RTK (Rust Token Killer)
 
@@ -729,6 +763,7 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | 2027-01-01 | Perfil do projeto, Lazarus e padrões Pascal | `bmad-project-profile` + `project-init-questionnaire.py` reescrito (grava só `docs/perfil-do-projeto.md`; o anterior sobrescrevia `AGENTS.md`, `CLAUDE.md` e a configuração); Lazarus como base padrão de Object Pascal; concorrência, exceções, vazamentos, 3 espaços e documentação nos especialistas. Testes: `python3 -m unittest discover -s _bmad-output/scripts/tests` | Hsantos |
 | 2027-01-01 | Especialistas em operação Windows e Linux | `bmad-windows`, `bmad-linux` + agentes; `diagnostico-windows.ps1` e `diagnostico-linux.sh` (somente leitura); pergunta T10 no perfil. Lazarus 4.4 e FPC 3.2.2 instalados neste terminal. `install-windows.ps1` passou a ter BOM | Hsantos |
 | 2027-01-01 | MCP do GitHub | Ligado ao Claude Code em somente leitura, com credencial do `gh` (sem token em arquivo); desativado no OpenCode. Ver §3.7 | Hsantos |
+| 2027-01-01 | FreeBuff (agente secundário) e lançador do OpenCode | Registro do que o FreeBuff 0.2.40 lê e dos limites de dados; `opencode-github.sh`. Ver §3.7 e §3.8 | Hsantos |
 | 2027-01-01 | Impeccable 4.8.2 → 4.13.22 | `npx impeccable@4.13.22 install -y --providers=claude,opencode --scope=project --force`; re-espelhado para `.agents/skills/` | Claude Code |
 | 2027-01-01 | Superpowers (OpenCode) 7.0.2 → 7.1.0 | tag `#v7.1.0` em `.opencode/opencode.json`; Claude Code segue em 7.0.2 (marketplace oficial) | Claude Code |
 | 2027-01-01 | Scripts de instalação | BMAD 6.11.0 → 6.12.4; pacote npm do OpenCode corrigido para `@opencode/cli` | Claude Code |
