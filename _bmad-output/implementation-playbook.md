@@ -863,7 +863,7 @@ reporte a saída e **pare**.
 | Integração CrewAI | `_bmad-output/crewai-integration-guide.md` | Orquestração multi-agente |
 | Deploy Coolify | `_bmad-output/coolify-deploy-guide.md` (+ github / local) | Entrega em produção |
 | Guia de Instalação da Toolchain | `_bmad-output/toolchain-installation-guide.md` | Instalar/ativar/usar BMAD + Impeccable + Superpowers |
-| Estudo do Superpowers | `_bmad-output/superpowers-study-2026-10-07.md` | Estudo/auditoria do obra/superpowers |
+| Estudo do Superpowers | `docs/historico/superpowers-study-2026-10-07.md` | Estudo/auditoria do obra/superpowers |
 | Riaworks Waves | `_bmad-output/vendor/riaworks-waves-3.6.12.4-linux/manuais/` | Manuais PT-BR: instalação (01) e uso (02) |
 | Instruções dos agentes | `AGENTS.md` (OpenCode) / `CLAUDE.md` (Claude Code) | Contrato de trabalho dos agentes |
 

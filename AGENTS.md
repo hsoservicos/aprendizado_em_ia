@@ -189,7 +189,7 @@ table below uses the v6 names; in Claude Code apply *Versões do BMad por agente
 > **Note:** the technology skills `bmad-docker`, `bmad-python314`, `bmad-php84`,
 > `bmad-postgres18` (and their `bmad-agent-*` counterparts) were **removed** in
 > commit `d6e8139` (2026-09) and are no longer installed. Their docs survive in
-> `_bmad-output/*-skill-implementation.md` and the Docker validators in
+> `docs/historico/*-skill-implementation.md` and the Docker validators in
 > `_bmad/scripts/` (`validate_dockerfile.py`, `validate_compose.py`,
 > `docsync_docker.py`). Re-install via `_bmad/custom/` if needed.
 
@@ -548,7 +548,6 @@ Both scripts install the full toolchain, both agents, and wire RTK into OpenCode
 ## Project State
 
 This repository is a **base template** for developing new (greenfield) and legacy
-(brownfield) projects. It also carries two applications of its own: `app/`
-(onboarding, not deployed, with open defects listed in
-`_bmad-output/audit-report-2027-01-01.md` §9) and `coolify-tg-relay/`. New here? Run
+(brownfield) projects. It also carries one application of its own, `coolify-tg-relay/`.
+Records of how the base was built are in `docs/historico/`. New here? Run
 the pre-flight in `_bmad-output/getting-started.md`, then `/bmad-help` to begin.

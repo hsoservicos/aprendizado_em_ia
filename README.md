@@ -158,7 +158,8 @@ for ads and training. Command mapping between versions: [`AGENTS.md`](AGENTS.md)
 | `AGENTS.md`, `CLAUDE.md` | rules the agents read |
 | `_bmad/` | BMad engine and configuration |
 | `_bmad-output/` | guides, reports and scripts |
-| `app/`, `coolify-tg-relay/` | the base's own applications (not copied on adoption; `app/` is not deployed and has open defects) |
+| `coolify-tg-relay/` | the base's own application (not copied on adoption) |
+| `docs/historico/` | records of how the base was built (not copied on adoption) |
 
 ## Documentation
 
@@ -181,6 +182,9 @@ python3 -m unittest discover -s _bmad-output/scripts/tests
 
 Custom skills change in both trees (`.claude/skills/` and `.agents/skills/`). Do not run the
 BMad 6 installer inside this repository: it undoes the version 7 setup used by Claude Code.
+
+Full rules in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese, with an English note), security
+reports in [SECURITY.md](SECURITY.md) and changes in [CHANGELOG.md](CHANGELOG.md).
 
 ## License and credits
 

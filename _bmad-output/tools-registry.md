@@ -115,8 +115,8 @@ Both agents run the **same 77 skills** and the **same toolchain**. See §3.
 > OpenCode **2.7.0** · Claude Code **2.1.358** · Superpowers **7.0.2** (Claude) / **7.1.0**
 > (OpenCode, fixado) · Impeccable **4.13.22** (motor 0.1.57) · BMAD **6.12.4** (fixado; o 7.3.0
 > é incompatível com o Waves) · Waves **3.6.12.4** · **77 skills** · REA **7.2.0** (global) · Ubuntu **26.04.1** · Docker **29.8.2**. Os hooks do Impeccable ficam em `.claude/settings.local.json`, por máquina (rodar o instalador).
-> Detalhes: [`audit-report-2027-01-01.md`](audit-report-2027-01-01.md) e
-> [`update-plan-2027-01-01.md`](update-plan-2027-01-01.md).
+> Detalhes: [`audit-report-2027-01-01.md`](../docs/historico/audit-report-2027-01-01.md) e
+> [`update-plan-2027-01-01.md`](../docs/historico/update-plan-2027-01-01.md).
 
 > **Atualizado em 2026-11-10** (instalação do Riaworks Waves): BMAD **6.12.4**
 > confirmado como a última versão publicada no npm (= piso do Waves) · Impeccable
@@ -626,10 +626,6 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | `implementation-playbook.md` | ~30K | Detailed, jargon-free step-by-step for a new OR legacy project (Parts A & B) — concepts, commands, Definition of Done, FAQ; for any skill level |
 | `bmad-project-lifecycle-guide.md` | ~20K | 5-phase lifecycle, step by step |
 | `project-replication-guide.md` | ~16K | Environment replication for a new machine (v1.1.0) |
-| `docker-skill-implementation.md` | 7.1K | Docker Agent & Skill docs |
-| `python314-skill-implementation.md` | 5.5K | Python 3.14 Agent & Skill docs |
-| `php84-skill-implementation.md` | 3.8K | PHP 8.4 Agent & Skill docs |
-| `postgres18-skill-implementation.md` | 3.8K | PostgreSQL 18 Agent & Skill docs |
 | `rtk-installation-guide.md` | 7.1K | RTK installation & config docs |
 | `coolify-deploy-guide.md` | 26.0K | Coolify deploy guide (12 sections) |
 | `coolify-github-deploy-guide.md` | 18.5K | GitHub repo types: public, deploy-key, github-app |
@@ -683,22 +679,16 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 │   ├── coolify-github-deploy-guide.md  # GitHub repo deploy guide
 │   ├── coolify-local-deploy-guide.md   # Local deploy guide (no Git)
 │   ├── crewai-integration-guide.md
-│   ├── docker-skill-implementation.md
-│   ├── php84-skill-implementation.md
-│   ├── postgres18-skill-implementation.md
 │   ├── project-replication-guide.md
-│   ├── python314-skill-implementation.md
 │   ├── rtk-installation-guide.md
 │   ├── tools-registry.md
 │   └── scripts/
 │       ├── coolify-deploy.sh     # Deploy automation script
 │       ├── install-linux.sh
 │       ├── install-windows.ps1
-│       ├── installation-validation-report.md
 │       ├── README.md
-│       ├── test-local.sh
-│       └── windows-script-validation-report.md
-└── docs/                    # Project knowledge (empty)
+│       └── test-local.sh
+└── docs/                    # Conhecimento do projeto; historico/ guarda os registros
 ```
 
 ---

@@ -601,8 +601,8 @@ qualquer código.
 | Passo a passo de projeto (fases, stories) | `_bmad-output/implementation-playbook.md` |
 | Replicação de máquina | `_bmad-output/project-replication-guide.md` |
 | Inventário de ferramentas | `_bmad-output/tools-registry.md` |
-| Auditoria 2026-10-07 | `_bmad-output/audit-report-2026-10-07.md` |
-| Achados do estudo Superpowers | `_bmad-output/superpowers-study-2026-10-07.md` |
+| Auditoria 2026-10-07 | `docs/historico/audit-report-2026-10-07.md` |
+| Achados do estudo Superpowers | `docs/historico/superpowers-study-2026-10-07.md` |
 | Precedência e uso por agente | `AGENTS.md` (seções *Superpowers*, *Impeccable*) |
 | Superpowers — OpenCode | <https://github.com/obra/superpowers/blob/main/docs/README.opencode.md> |
 | Superpowers — repositório | <https://github.com/obra/superpowers> |
