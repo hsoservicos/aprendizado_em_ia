@@ -19,7 +19,7 @@ PYTHON_MIN_VERSION="3.10"
 UV_VERSION="0.12.9"
 RTK_VERSION="0.47.0"
 RIPGREP_VERSION="14.1.1"
-BMAD_VERSION="6.11.0"
+BMAD_VERSION="6.12.4"  # fixado: o 7.x é incompatível com o Riaworks Waves
 
 # ─── Colors ────────────────────────────────────────────────────────
 RED='\033[0;31m'
@@ -230,7 +230,7 @@ if check_command opencode; then
     log_info "OpenCode already installed"
 else
     log_info "Installing OpenCode..."
-    npm install -g opencode 2>/dev/null || log_warn "OpenCode install failed (optional)"
+    npm install -g @opencode/cli 2>/dev/null || log_warn "OpenCode install failed (optional)"
 fi
 
 # Claude Code
@@ -429,7 +429,7 @@ echo ".opencode/commands/:          ${COMMANDS_COUNT}"
 if diff -rq .agents/skills .claude/skills >/dev/null 2>&1; then
     log_success "Skill trees identical across both agents"
 else
-    log_warn "Skill trees diverged — run: npx bmad-method install"
+    log_warn "Skill trees diverged — run: npx bmad-method@6.12.4 install"
 fi
 
 echo ""

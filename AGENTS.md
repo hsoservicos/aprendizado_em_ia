@@ -10,7 +10,7 @@ coding agents are first-class and share one configuration, skill set, and toolch
 - **Communication language**: Português do Brasil (PT-BR)
 - **Artifacts output**: `_bmad-output/`
 - **Project knowledge**: `docs/` (not yet populated)
-- **Config files**: `_bmad/config.toml`, `_bmad/config.user.toml` (do not edit; re-run `npx bmad-method install` to change)
+- **Config files**: `_bmad/config.toml`, `_bmad/config.user.toml` (do not edit; re-run `npx bmad-method@6.12.4 install` to change)
 - **Agent instructions**: `AGENTS.md` (OpenCode) + `CLAUDE.md` (Claude Code — imports `AGENTS.md`)
 - **Claude Code settings**: `.claude/settings.json` (tool allow-list + RTK `PreToolUse` hook)
 - **Tools Registry**: `_bmad-output/tools-registry.md` (update when installing new tools)
@@ -20,18 +20,18 @@ coding agents are first-class and share one configuration, skill set, and toolch
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` → `@AGENTS.md` |
-| Skill source | `.agents/skills/` (66) | `.claude/skills/` (66) |
-| Skill invocation | `.opencode/commands/*.md` wrappers (66, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
+| Skill source | `.agents/skills/` (70) | `.claude/skills/` (70) |
+| Skill invocation | `.opencode/commands/*.md` wrappers (70, 1:1) | native discovery (`/bmad-*`, `/impeccable`, `/waves-*`, or model-selected) |
 | Waves orchestrator hooks | none — profile `opencode-http` (HTTP/SSE, hookless) | `.claude/settings.json` → `SessionStart`/`Stop`/`SessionEnd`/`PreCompact`/`Notification` run `waves relay <Event>` |
 | Tool allow-list | inherits shell | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` → `PreToolUse` hook (`rtk hook claude`), ref `.claude/RTK.md` |
 
-`.agents/skills/` and `.claude/skills/` are kept byte-identical — `npx bmad-method install`
+`.agents/skills/` and `.claude/skills/` are kept byte-identical — `npx bmad-method@6.12.4 install`
 regenerates both; a manual change to one must be mirrored to the other.
 
-⚠️ `npx bmad-method install` / `--action quick-update` **deletes skill folders it does not
-know about**. Custom skills (`bmad-angular21`, `bmad-java21`, `bmad-agent-angular21`,
-`bmad-agent-java21`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
+⚠️ `npx bmad-method@6.12.4 install` / `--action quick-update` **deletes skill folders it does not
+know about**. Custom skills (`bmad-<tech>` and `bmad-agent-<tech>` for `angular21`, `java21`,
+`objectpascal` and `delphi`), `impeccable` and the 11 `waves-*` skills are not in the BMAD
 manifest: the first two groups were wiped by the 2026-10-07 update and restored from git.
 After every BMAD update, re-run
 `npx impeccable install -y --providers=claude,opencode --scope=project`,
@@ -50,7 +50,9 @@ codebase being modernized** must run the pre-flight in
   (`_bmad-output/bmad-project-lifecycle-guide.md`).
 - **Track B — brownfield / legacy**: `/bmad-project-context` (capture the repo's
   stack + conventions into `AGENTS.md`/`CLAUDE.md`) → `/bmad-code-review`
-  (quality baseline) → `/bmad-build` for scoped changes.
+  (quality baseline) → `/bmad-build` for scoped changes. Delphi / Object Pascal
+  legacy: start with `/bmad-agent-delphi` (`ID` — diagnosis: version, framework,
+  dependencies, source encoding) before any edit.
 
 Detailed, jargon-free walkthrough of both tracks (concepts, exact commands,
 Definition of Done, FAQ — for any skill level):
@@ -58,7 +60,7 @@ Definition of Done, FAQ — for any skill level):
 
 ## BMAD Skills
 
-66 skills (54 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
+70 skills (58 `bmad-*` + 1 `impeccable` + 11 `waves-*`), installed once and exposed to
 **both** agents via the two skill trees above. Entry points are identical from either
 agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 
@@ -82,6 +84,10 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 | `bmad-agent-angular21` | Angular Architect Agent — modern Angular specialist |
 | `bmad-java21` | Java 21: virtual threads, pattern matching, sequenced collections, records |
 | `bmad-agent-java21` | Java Architect Agent — modern Java specialist |
+| `bmad-objectpascal` | Object Pascal language (Delphi and Free Pascal): memory, exceptions, generics, strings, source encoding |
+| `bmad-agent-objectpascal` | Object Pascal Senior Developer Agent |
+| `bmad-delphi` | Delphi 7 → 13 development and integration: VCL, FMX, data access, REST, DLL/COM, migration |
+| `bmad-agent-delphi` | Delphi Development & Integration Engineer Agent |
 | `impeccable` | Design vocabulary + UI anti-pattern detector (see Impeccable section) |
 | `waves-master-tui` | Riaworks Waves — launch / resume / watch an unattended build loop (`waves run`) — one story at a time |
 | `waves-master-parallelism` | Riaworks Waves — plan an epic's waves/fronts (collision matrix) and execute them in parallel via subagents |
@@ -100,13 +106,16 @@ agent (`/bmad-help`, `/bmad-build`, `/waves-master-tui`, …).
 
 ### Skill Invocation Rule
 
-Skills must be rendered via the shared script — **do not** invoke workflow files directly:
+Skills that ship a `workflow.md` (`bmad-build`, `bmad-build-auto`, `bmad-angular21`,
+`bmad-java21`, `bmad-objectpascal`, `bmad-delphi`) are rendered via the shared script —
+**do not** invoke their workflow files directly. Every other skill is read from its
+`SKILL.md` (the renderer HALTs on a skill without `workflow.md`).
 
 ```bash
 # Claude Code
-uv run _bmad/scripts/render_skill.py --project-root /home/hsantos/app --skill .claude/skills/<skill-name>
+uv run _bmad/scripts/render_skill.py --project-root "$PWD" --skill .claude/skills/<skill-name>
 # OpenCode
-uv run _bmad/scripts/render_skill.py --project-root /home/hsantos/app --skill .agents/skills/<skill-name>
+uv run _bmad/scripts/render_skill.py --project-root "$PWD" --skill .agents/skills/<skill-name>
 ```
 
 On failure (including missing `uv`), report output and HALT. Do not run any workflow source directly.
@@ -135,8 +144,9 @@ text on colored backgrounds, bounce easing, …).
   `.opencode/skills/impeccable/` (kept in sync) + wrapper `.opencode/commands/impeccable.md`
 - **Subagents** (Claude Code): `.claude/agents/impeccable-*.md` (asset-producer,
   documenter, finish-reviewer, manual-edit-applier)
-- **Detector CLI**: `npx impeccable detect <dir|file|url>` — 61 deterministic rules,
-  no LLM, no API key. Exit `0` = clean, `2` = findings, `1` = unscannable target.
+- **Detector CLI**: `npx impeccable detect <dir|file|url>` — deterministic rules,
+  no LLM, no API key. Installed version: 4.13.22 (the engine binary is not
+  tracked; it is downloaded and checksum-verified on first use, per machine). Exit `0` = clean, `2` = findings, `1` = unscannable target.
   Findings go to **stderr**; use `--json` for stdout.
 - **Hooks** (Claude Code): `.claude/settings.local.json` → `SessionStart`,
   `PostToolUse` (Edit|Write) and `Stop` run
@@ -206,14 +216,13 @@ npx impeccable detect --json src/ > impeccable-report.json
 ### Keeping it installed across BMAD updates
 
 BMAD's installer removes skill folders outside its manifest. After any
-`npx bmad-method install`/`--action quick-update`:
+`npx bmad-method@6.12.4 install`/`--action quick-update`:
 
 ```bash
 npx impeccable install -y --providers=claude,opencode --scope=project --force
-git checkout -- .agents/skills/bmad-angular21 .agents/skills/bmad-java21 \
-  .agents/skills/bmad-agent-angular21 .agents/skills/bmad-agent-java21 \
-  .claude/skills/bmad-angular21 .claude/skills/bmad-java21 \
-  .claude/skills/bmad-agent-angular21 .claude/skills/bmad-agent-java21
+for t in angular21 java21 objectpascal delphi; do
+  git checkout -- {.agents,.claude}/skills/bmad-$t {.agents,.claude}/skills/bmad-agent-$t
+done
 # re-mirror the skill tree (OpenCode lives in .opencode/skills/, parity tree in .agents/skills/)
 cp -r .opencode/skills/impeccable .agents/skills/impeccable
 # Riaworks Waves: refresh its 11 skills + hooks, re-mirror, re-register in /bmad-help
@@ -233,13 +242,16 @@ subagent-driven development, branch finishing).
 
 - **Site / repo**: <https://github.com/obra/superpowers> · docs
   `docs/README.opencode.md`
-- **Version**: plugin 7.0.0 (Claude Code marketplace) · 7.0.2 (OpenCode git HEAD) · MIT
+- **Version**: 7.0.2 (Claude Code, latest in the official marketplace) · 7.1.0 (OpenCode,
+  pinned in `.opencode/opencode.json`) · MIT. 7.0.2 can delete uncommitted files on
+  "merge and clean up" and run plan executors on `main`: until Claude Code gets 7.1.0,
+  check `git status` before finishing a branch.
 - **Installs** (both must exist for the two agents to share behaviour):
   - **OpenCode** — project plugin: `.opencode/opencode.json` →
-    `superpowers@git+https://github.com/obra/superpowers.git`
+    `superpowers@git+https://github.com/obra/superpowers.git#v7.1.0`
   - **Claude Code** — user plugin: `superpowers@claude-plugins-official`
     (registry `~/.claude/plugins/installed_plugins.json`, cache
-    `~/.claude/plugins/cache/claude-plugins-official/superpowers/7.0.0/`)
+    `~/.claude/plugins/cache/claude-plugins-official/superpowers/7.0.2/`)
 - **Bootstrap**: `hooks/session-start` injects
   `skills/using-superpowers/SKILL.md` wrapped in `<EXTREMELY_IMPORTANT>` on
   `SessionStart` (matcher `startup|clear|compact` — re-injects after compaction).
@@ -250,8 +262,8 @@ subagent-driven development, branch finishing).
   `.claude/settings.json` → `env` (also sets `DISABLE_TELEMETRY` and
   `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`). The only outbound call is the
   optional Brainstorming visual-companion logo (version string in the URL).
-- **Update**: `claude plugin update superpowers` · `opencode plugin
-  superpowers@git+https://github.com/obra/superpowers.git -f`
+- **Update**: `claude plugin update superpowers@claude-plugins-official` · OpenCode:
+  change the `#vX.Y.Z` tag in `.opencode/opencode.json` and restart OpenCode
 
 ### The 15 skills and what each delivers
 
@@ -327,7 +339,7 @@ use the harness-native plugin mechanism and load the bootstrap via
 ### What NOT to do
 
 - **Do not copy Superpowers skills into `.agents/skills/` or `.claude/skills/`.**
-  Those trees are BMAD-owned and `npx bmad-method install` deletes unknown
+  Those trees are BMAD-owned and `npx bmad-method@6.12.4 install` deletes unknown
   folders (proven 2026-10-07 with `bmad-angular21`/`impeccable`). Superpowers
   lives in the plugin cache / OpenCode plugin manager only.
 - **Do not edit Superpowers skill content.** Upstream: *"skills are not prose —
@@ -339,13 +351,13 @@ use the harness-native plugin mechanism and load the bootstrap via
 
 ## REA — MCP de engenharia reversa
 
-Instalado em 2026-10-12, atualizado em 2026-11-09 para v6.8.0 (`npx rea-agents@latest
+Instalado em 2026-10-12, atualizado em 2026-11-09 para v6.8.0 e em 2027-01-01 para v7.2.0 (`npx rea-agents@latest
 setup --client opencode --client claude_code`). MCP server + skill `reverse-engineer-anything`
 (229 tools) para inspecionar binários nativos, apps JS/Electron, .NET,
 APK/Android, websites, capturas de rede, SQLite, WASM/EVM e mais — análise
 local, resultados com evidências. Registro em `_bmad-output/tools-registry.md`
 (§3.5). As skills ficam em `~/.agents/skills/` e `~/.claude/skills/` (home) —
-**fora** das árvores BMAD do projeto, imunes ao `npx bmad-method install`.
+**fora** das árvores BMAD do projeto, imunes ao `npx bmad-method@6.12.4 install`.
 
 ⚠️ **Requisito para operações nativas (binários):** antes de qualquer análise
 nativa pelo MCP REA, é obrigatório configurar e ativar **ao menos um** provider
@@ -422,13 +434,13 @@ Exige **BMAD-METHOD ≥ 6.12.4** (piso verificado por `waves init`/`validate`) e
 `waves config --json` · `waves mux` · `waves adapters` · `waves diagnose`.
 
 **Upgrade:** novo bundle → `sh ~/riaworks-waves-<ver>-linux/install.sh --project
-/home/hsantos/app --cli claude --cli opencode` (ou `uv tool install --force` do wheel +
+"$PWD" --cli claude --cli opencode` (ou `uv tool install --force` do wheel +
 `waves init --force-skills`). Nunca com um run em andamento. Depois, re-espelhar as
 skills para `.agents/skills/` e regenerar os wrappers do OpenCode.
 
 ## Prerequisites
 
-- **Node.js** >= 22 (LTS) — currently v24.22.2
+- **Node.js** >= 22 (LTS) — currently v24.24.0
 - **Python** >= 3.12 — currently 3.14.4
 - **uv** — required for rendering skills; install at `~/.local/bin/uv`
 - **Git** — required for updates and external modules
@@ -445,7 +457,7 @@ skills para `.agents/skills/` e regenerar os wrappers do OpenCode.
 - **Superpowers** — SDLC methodology + 15 composable skills (obra/Prime Radiant,
   MIT); Claude Code plugin `superpowers@claude-plugins-official` + OpenCode
   plugin in `.opencode/opencode.json`. See the dedicated section below.
-- **REA** — MCP de engenharia reversa (`rea-agents` 6.8.0) + skill
+- **REA** — MCP de engenharia reversa (`rea-agents` 7.2.0) + skill
   `reverse-engineer-anything`; registrado em ambos os agentes via
   `npx rea-agents@latest setup`. **Análise nativa exige um provider
   (Hopper, Ghidra ou IDA) configurado** — ver seção dedicada acima.
@@ -461,8 +473,16 @@ own permission list); OpenCode inherits them from the shell `PATH`.
 ## Updating BMAD
 
 ```bash
-npx bmad-method install
+npx bmad-method@6.12.4 install
 ```
+
+**Always pin the version.** The unpinned command installs BMAD 7, a breaking major
+release (2026-12): `bmad-help` becomes `bmad`, `sprint-status.yaml`/`epics.md` give
+way to a ticket tree, `bmad-build`/`bmad-build-auto` are deprecated and the v6 shims
+are removed. Riaworks Waves 3.6.12.4 does not support it. Migrating is its own
+project (guide: <https://docs.bmad-method.org/start/upgrade-from-v6/>); the upstream
+`bmad-code-org/bmad-loop` (0.13.2) offers experimental v7 support and would replace
+Waves.
 
 Detects existing installation and offers update/modification. Remove any stale `bmad-*` entries from legacy command directories if the installer warns about duplicates.
 
@@ -485,5 +505,8 @@ Both scripts install the full toolchain, both agents, and wire RTK into OpenCode
 
 ## Project State
 
-This is a **greenfield** project — no application code exists yet. New here? Run
+This repository is a **base template** for developing new (greenfield) and legacy
+(brownfield) projects. It also carries two applications of its own: `app/`
+(onboarding, not deployed, with open defects listed in
+`_bmad-output/audit-report-2027-01-01.md` §9) and `coolify-tg-relay/`. New here? Run
 the pre-flight in `_bmad-output/getting-started.md`, then `/bmad-help` to begin.

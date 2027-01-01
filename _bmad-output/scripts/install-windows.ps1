@@ -23,7 +23,7 @@ $ProgressPreference = "SilentlyContinue"
 
 $NodeVersion = "24"
 $UVVersion = "0.12.9"
-$BMADVersion = "6.11.0"
+$BMADVersion = "6.12.4"  # fixado: o 7.x é incompatível com o Riaworks Waves
 
 # ─── Colors ────────────────────────────────────────────────────────
 function Write-Step    { param([string]$Msg) Write-Host "`n═══ $Msg ═══" -ForegroundColor Cyan }
@@ -159,7 +159,7 @@ if (Test-Command opencode) {
     Write-Info "OpenCode already installed"
 } else {
     Write-Info "Installing OpenCode..."
-    npm install -g opencode 2>$null
+    npm install -g @opencode/cli 2>$null
     if (-not (Test-Command opencode)) {
         Write-Warn "OpenCode install failed (optional)"
     }
@@ -357,7 +357,7 @@ Write-Host ".opencode\commands\:           $CommandsCount"
 if ($AgentsSkills -eq $ClaudeSkills -and $AgentsSkills -gt 0) {
     Write-OK "Skill trees match across both agents"
 } else {
-    Write-Warn "Skill trees differ — run: npx bmad-method install"
+    Write-Warn "Skill trees differ — run: npx bmad-method@6.12.4 install"
 }
 
 Write-Host ""

@@ -107,7 +107,7 @@ cd meu-projeto
 git checkout -b feat/setup
 
 # 2. Instalar/atualizar o BMAD
-npx bmad-method install
+npx bmad-method@6.12.4 install
 
 # 3. Verificar
 diff -rq .agents/skills .claude/skills && echo "skills OK"   # árvores idênticas
@@ -514,7 +514,7 @@ reversível), sem sujar a árvore principal.
 
 Integre o material BMAD ao repositório legado (copie `_bmad/`, `.agents/`,
 `.claude/`, `.opencode/`, `AGENTS.md`, `CLAUDE.md` e `_bmad-output/scripts/`,
-depois rode `npx bmad-method install`). Faça o **pré-flight** da [§3](#3-antes-de-tudo-o-pré-flight).
+depois rode `npx bmad-method@6.12.4 install`). Faça o **pré-flight** da [§3](#3-antes-de-tudo-o-pré-flight).
 
 **Entenda o mínimo do que roda hoje** — anote:
 - Como se sobe o sistema localmente? (comando de build / start)
@@ -541,6 +541,22 @@ frameworks, estrutura de pastas, comandos, convenções e armadilhas.
 - **O seu papel:** ler e corrigir imprecisões. Este documento guia todo o resto.
 - **Checklist de qualidade:** o comando para subir o sistema e o comando para
   rodar os testes estão documentados e você os executou com sucesso.
+
+---
+
+#### Legado Delphi ou Object Pascal
+
+Antes de qualquer edição, rode `> /bmad-agent-delphi` e escolha `ID` (diagnóstico):
+
+- versão do Delphi (7 a 13), VCL ou FMX, plataformas;
+- componentes de terceiros, acesso a dados (BDE, dbExpress, ADO, FireDAC) e DLLs;
+- **codificação dos fontes**: Windows-1252 regravado como UTF-8 sem BOM corrompe os
+  acentos sem erro de compilação.
+
+Não há compilador Delphi para Linux neste ambiente: o agente declara o que não foi
+compilado e entrega os comandos para rodar no Windows. Para dúvidas só de
+linguagem, use `> /bmad-agent-objectpascal`. Migração de versão, Unicode, BDE e
+Win64 seguem as etapas de `bmad-delphi`, `references/modernizacao.md`.
 
 ---
 
@@ -776,9 +792,9 @@ reporte a saída e **pare**.
 |---------|----------------|-------------|
 | `uv: command not found` | PATH não carregou | `source ~/.bashrc` ou reabra o terminal; confirme `~/.local/bin` no PATH |
 | `rtk: command not found` | idem | idem; ou reinstale via `project-replication-guide.md` |
-| Skill não encontrada / `/bmad-...` não existe | BMAD desatualizado ou árvores divergentes | `npx bmad-method install`; depois `diff -rq .agents/skills .claude/skills` |
-| Render de skill: `HALT: ...` | `uv` ausente ou entrada de render faltando | Reporte a saída e pare; verifique `uv --version`; rode `npx bmad-method install` |
-| Árvores de skills diferentes (`diff` acusou) | edição manual em uma só | `npx bmad-method install` regenera as duas |
+| Skill não encontrada / `/bmad-...` não existe | BMAD desatualizado ou árvores divergentes | `npx bmad-method@6.12.4 install`; depois `diff -rq .agents/skills .claude/skills` |
+| Render de skill: `HALT: ...` | `uv` ausente ou entrada de render faltando | Reporte a saída e pare; verifique `uv --version`; rode `npx bmad-method@6.12.4 install` |
+| Árvores de skills diferentes (`diff` acusou) | edição manual em uma só | `npx bmad-method@6.12.4 install` regenera as duas |
 | Agente não comprime a saída (RTK) | hook não carregado | `rtk init --show`; se faltar, `rtk init -g --auto-patch` (Claude) e `--opencode` (plugin); reinicie o agente |
 | Preciso da saída crua de um comando | RTK está resumindo | prefixe: `RTK_DISABLED=1 <comando>` |
 | Documentos saem no idioma errado | config de idioma | ajuste `document_output_language` em `_bmad/custom/config.toml` e `communication_language` em `_bmad/config.user.toml` |

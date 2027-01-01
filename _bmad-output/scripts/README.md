@@ -141,7 +141,7 @@ After running the installation script:
 | Version conflict | Use nvm to manage Node.js versions | Reinstall via Chocolatey |
 | RTK not compressing in Claude Code | `.claude/settings.json` must contain the `PreToolUse`/`Bash` hook; restart the agent; `rtk init --show` | same |
 | RTK not compressing in OpenCode | Verify `~/.config/opencode/plugins/rtk.ts` exists | `%USERPROFILE%\.config\opencode\plugins\rtk.ts` |
-| Skill trees diverged | `npx bmad-method install` regenerates `.agents/skills` + `.claude/skills` | same |
+| Skill trees diverged | `npx bmad-method@6.12.4 install` regenerates `.agents/skills` + `.claude/skills` | same |
 
 ### Manual PATH Setup
 

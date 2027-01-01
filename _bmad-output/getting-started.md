@@ -62,7 +62,7 @@ chmod +x _bmad-output/scripts/install-linux.sh
 powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1 -ProjectDir "C:\projetos\app"
 ```
 
-O script instala toolchain + os dois agentes, roda `npx bmad-method install` e
+O script instala toolchain + os dois agentes, roda `npx bmad-method@6.12.4 install` e
 conecta o RTK aos dois agentes. Setup manual detalhado:
 **`_bmad-output/project-replication-guide.md`**.
 
@@ -112,7 +112,7 @@ cd meu-projeto
 
 # OU, projeto legado: adicione este material ao repo existente
 # (copie _bmad/, .agents/, .claude/, .opencode/, AGENTS.md, CLAUDE.md
-#  e _bmad-output/scripts/, depois rode `npx bmad-method install`)
+#  e _bmad-output/scripts/, depois rode `npx bmad-method@6.12.4 install`)
 ```
 
 Crie uma branch de trabalho antes de qualquer alteração:
@@ -126,7 +126,7 @@ git checkout -b feat/onboarding-setup
 ## Passo 2 — Instalar / atualizar o BMAD
 
 ```bash
-npx bmad-method install
+npx bmad-method@6.12.4 install
 ```
 
 Detecta instalação existente e oferece update. Regenera as duas árvores de skills
@@ -367,7 +367,7 @@ estratégia por incremento, testes de caracterização, ciclos curtos):
 Pré-flight (uma vez)
 [ ] Passo 0  Pré-requisitos instalados (node, python, uv, git, gh, rg, rtk)
 [ ] Passo 1  Repositório clonado/integrado + branch de trabalho criada
-[ ] Passo 2  npx bmad-method install executado
+[ ] Passo 2  npx bmad-method@6.12.4 install executado
 [ ] Passo 2.5 Impeccable instalado (skill + hooks) e espelhado em .agents/skills
 [ ] Passo 2.5 Superpowers instalado (plugin OpenCode .opencode/opencode.json + plugin Claude)
 [ ] Passo 2.5 Superpowers telemetry OFF (SUPERPOWERS_DISABLE_TELEMETRY=1)

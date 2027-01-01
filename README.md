@@ -1,7 +1,7 @@
 # BMAD Method — Agile AI-Driven Development
 
 ![Version](https://img.shields.io/badge/version-6.12.4-blue)
-![Skills](https://img.shields.io/badge/skills-66-green)
+![Skills](https://img.shields.io/badge/skills-70-green)
 ![CrewAI](https://img.shields.io/badge/CrewAI-1.15.39-purple)
 ![Coolify](https://img.shields.io/badge/Coolify-4.3.14-orange)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
@@ -15,7 +15,7 @@
 BMAD Method (Breakthrough Method for Agile Development) is an AI-powered development framework that integrates specialized agents and skills into your development workflow. This project provides a complete environment for agile software development using AI assistants, with **Coolify deployment** support for self-hosted PaaS infrastructure.
 
 **Key Features:**
-- 66 specialized skills for different development tasks
+- 70 specialized skills for different development tasks
 - 2 technology-specific agents (Angular 21, Java 21)
 - **Riaworks Waves** — unattended build loop (`waves run`) + epic-level parallelism (`/waves-master-parallelism`), driving `bmad-build-auto` in fresh sessions
 - Integration with OpenCode and Claude Code IDEs
@@ -39,7 +39,7 @@ The pre-flight (do once, in order):
 |---|------|---------|
 | 0 | Install the toolchain + both agents | `./_bmad-output/scripts/install-linux.sh --project-dir "$PWD"` |
 | 1 | Get the repo + working branch | `git clone … && cd … && git checkout -b feat/setup` |
-| 2 | Install/update BMAD | `npx bmad-method install` |
+| 2 | Install/update BMAD | `npx bmad-method@6.12.4 install` |
 | 3 | Verify toolchain, both agents, RTK | `diff -rq .agents/skills .claude/skills && rtk init --show` |
 | 4 | Configure the project | edit `_bmad/custom/config.toml` + `_bmad/config.user.toml` |
 | 5 | Open an agent, then orient | `opencode` or `claude` → `/bmad-help` |
@@ -102,7 +102,7 @@ powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps
 
 ```bash
 # Install BMAD Method (regenerates both skill trees + OpenCode commands)
-npx bmad-method install
+npx bmad-method@6.12.4 install
 
 # Wire RTK into both coding agents (per machine)
 rtk init -g --auto-patch --opencode
@@ -124,7 +124,7 @@ command and tool works the same in each.
 | Concern | OpenCode | Claude Code |
 |---------|----------|-------------|
 | Instructions | `AGENTS.md` | `CLAUDE.md` (imports `AGENTS.md`) |
-| Skills (66) | `.agents/skills/` + `.opencode/commands/*.md` | `.claude/skills/` (native discovery) |
+| Skills (70) | `.agents/skills/` + `.opencode/commands/*.md` | `.claude/skills/` (native discovery) |
 | Invocation | `/bmad-help`, `/bmad-build`, … | `/bmad-help`, `/bmad-build`, … |
 | Tool allow-list | shell `PATH` | `.claude/settings.json` → `permissions.allow` |
 | RTK token compression | `~/.config/opencode/plugins/rtk.ts` | `.claude/settings.json` `PreToolUse` hook (`rtk hook claude`) |
@@ -139,13 +139,13 @@ machine: `rtk init -g --auto-patch --opencode`.
 ## Project Structure
 
 ```
-/home/hsantos/app/
-├── .agents/skills/          # 66 BMAD skills (OpenCode)
+<project-root>/
+├── .agents/skills/          # 70 BMAD skills (OpenCode)
 ├── .claude/                 # Claude Code integration
-│   ├── skills/              # 66 BMAD skills (byte-identical mirror)
+│   ├── skills/              # 70 BMAD skills (byte-identical mirror)
 │   ├── settings.json        # tool allow-list + RTK PreToolUse hook
 │   └── RTK.md               # RTK command reference for the agent
-├── .opencode/commands/      # 55 OpenCode command wrappers
+├── .opencode/commands/      # 70 OpenCode command wrappers
 ├── .git/                    # Git repository
 ├── AGENTS.md                # OpenCode instructions
 ├── CLAUDE.md                # Claude Code instructions (imports AGENTS.md)
@@ -186,9 +186,9 @@ machine: `rtk init -g --auto-patch --opencode`.
 
 ---
 
-## BMAD Skills (66 Total)
+## BMAD Skills (70 Total)
 
-> 54 `bmad-*` + 1 `impeccable` + 11 `waves-*` (Riaworks Waves — see `AGENTS.md`). Both agents expose the same 66.
+> 58 `bmad-*` + 1 `impeccable` + 11 `waves-*` (Riaworks Waves — see `AGENTS.md`). Both agents expose the same 70.
 
 ### Core Skills (24)
 
@@ -208,14 +208,18 @@ machine: `rtk init -g --auto-patch --opencode`.
 | `bmad-retrospective` | Epic retrospective |
 | `bmad-angular21` | Angular 21: standalone APIs, signals, new control flow |
 | `bmad-java21` | Java 21: virtual threads, pattern matching, records |
+| `bmad-objectpascal` | Object Pascal (Delphi and Free Pascal): memory, exceptions, generics, Unicode |
+| `bmad-delphi` | Delphi 7 to 13: VCL, FMX, integration, migration |
 | ... | and more |
 
-### Technology Agents (2)
+### Technology Agents (4)
 
 | Agent | Skills | Focus |
 |-------|--------|-------|
 | `bmad-agent-angular21` | 1 | Standalone APIs, signals, new control flow, SSR/hydration |
 | `bmad-agent-java21` | 1 | Virtual threads, pattern matching, sequenced collections, records |
+| `bmad-agent-objectpascal` | 5 | Language, memory, encoding, portability, code quality |
+| `bmad-agent-delphi` | 6 | Diagnosis, VCL, FMX, integration, migration, quality gate |
 
 ---
 
@@ -245,7 +249,7 @@ multi-agent **orchestration layer** on top of BMAD's skills:
   a CrewAI crew list and render BMAD skills as steps in an automated flow.
 - Full design, patterns and examples: **`_bmad-output/crewai-integration-guide.md`**.
 
-**How the two fit together:** BMAD provides the *method* (66 skills, the 5-phase
+**How the two fit together:** BMAD provides the *method* (70 skills, the 5-phase
 lifecycle, technology agents); CrewAI provides the *automation* (role-based
 agents, event-driven flows, human-in-the-loop, checkpointing). Use BMAD skills
 interactively for judgement-heavy work, and wrap well-defined, repeatable
@@ -264,7 +268,7 @@ CrewAI is an open-source Python framework for orchestrating role-playing, autono
 | BMAD Strength | CrewAI Strength | Combined Benefit |
 |---------------|-----------------|------------------|
 | Development workflow expertise | Multi-agent orchestration | Automated development pipelines |
-| 66 specialized skills | Role-based agent collaboration | Specialized agent teams |
+| 70 specialized skills | Role-based agent collaboration | Specialized agent teams |
 | Technology-specific agents | Event-driven workflows | Complex automation flows |
 
 ### Quick Start with CrewAI
@@ -292,7 +296,7 @@ Use the bridge module to connect BMAD skills with CrewAI agents:
 from bmad_crewai_bridge import BMADBridge
 
 # Initialize bridge
-bridge = BMADBridge(project_root="/home/hsantos/app")
+bridge = BMADBridge(project_root=".")
 
 # List all BMAD skills
 skills = bridge.list_skills()
@@ -449,7 +453,7 @@ install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
 
 | File | What it is |
 |------|-----------|
-| `_bmad-output/scripts/install-linux.sh` (v1.1.0) | One-shot Linux/Ubuntu setup: toolchain + both agents + `npx bmad-method install` + RTK wired into both agents + parity checks. |
+| `_bmad-output/scripts/install-linux.sh` (v1.1.0) | One-shot Linux/Ubuntu setup: toolchain + both agents + `npx bmad-method@6.12.4 install` + RTK wired into both agents + parity checks. |
 | `_bmad-output/scripts/install-windows.ps1` (v1.1.0) | The same for Windows 10/11 (PowerShell as Administrator). |
 | `_bmad-output/scripts/README.md` | How to run the install scripts, post-install steps, troubleshooting, uninstall. |
 | `_bmad-output/scripts/test-local.sh` | Local dry-run/validation of the installation flow. |
@@ -464,7 +468,7 @@ install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
 | `CLAUDE.md` | Entry point read by **Claude Code** — imports `AGENTS.md` + Claude-specific notes. |
 | `.claude/settings.json` | Claude Code tool allow-list (`uv`, `rtk`, `rg`, `gh`, `crewai`, `npx bmad-method`) + RTK `PreToolUse` hook. |
 | `.claude/RTK.md` | RTK command reference surfaced to Claude Code. |
-| `.opencode/commands/*.md` | 66 OpenCode command wrappers (`/bmad-*`) pointing at `.agents/skills/`. |
+| `.opencode/commands/*.md` | 70 OpenCode command wrappers (`/bmad-*`) pointing at `.agents/skills/`. |
 | `_bmad/config.toml` | Installer-managed base config (project name, output folder, agent descriptors). **Do not edit.** |
 | `_bmad/config.user.toml` | Your personal install answers (name, language, skill level). Gitignored. |
 | `_bmad/custom/config.toml` | Team overrides, committed — the place to pin project settings. |
@@ -496,7 +500,7 @@ install log) is **`_bmad-output/tools-registry.md`** (v1.3.3).
 | **CrewAI** | 1.15.39 | `~/.local/bin/crewai` | Multi-agent orchestration integrated with BMAD via `BMADBridge` | `crewai-integration-guide.md` |
 | **OpenCode** | v2.2.6 | `~/.opencode/bin/opencode` | Coding agent — reads `AGENTS.md`, `.opencode/commands/`, `.agents/skills/` | `AGENTS.md` |
 | **Claude Code** | 2.1.319 | `~/.local/bin/claude` | Coding agent — reads `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/` | `CLAUDE.md` |
-| **BMAD Method** | 6.12.4 | `_bmad/` | The framework — 66 skills, 5-phase lifecycle, technology agents | `AGENTS.md`, `tools-registry.md` §2 |
+| **BMAD Method** | 6.12.4 | `_bmad/` | The framework — 70 skills, 5-phase lifecycle, technology agents | `AGENTS.md`, `tools-registry.md` §2 |
 | **Riaworks Waves** | 3.6.12.4 | `~/.local/bin/waves` (uv tool) + 11 `waves-*` skills | Unattended build loop + epic parallelism on top of BMAD (needs `tmux`; bundle vendored in `_bmad-output/vendor/`) | `AGENTS.md` → *Riaworks Waves*, `tools-registry.md` §3.6 |
 
 ### 9. "I want to… → read this"
@@ -585,12 +589,12 @@ For new projects, follow the **5-phase lifecycle** documented in the project lif
 ```bash
 # Claude Code
 uv run _bmad/scripts/render_skill.py \
-  --project-root /home/hsantos/app \
+  --project-root "$PWD" \
   --skill .claude/skills/bmad-angular21
 
 # OpenCode
 uv run _bmad/scripts/render_skill.py \
-  --project-root /home/hsantos/app \
+  --project-root "$PWD" \
   --skill .agents/skills/bmad-angular21
 ```
 
@@ -626,7 +630,7 @@ uv run _bmad/scripts/render_skill.py \
 
 ```bash
 # Update BMAD Method
-npx bmad-method install
+npx bmad-method@6.12.4 install
 
 # Update tools
 npm update -g opencode @anthropic-ai/claude-code
@@ -640,8 +644,8 @@ npm update -g opencode @anthropic-ai/claude-code
   [Project Materials & Tools index](#project-materials--tools-index)
 - **Issues**: Open an issue on the project repository
 - **BMAD Method**: https://github.com/bmadmethod/bmad-method — the framework
-  (66 skills, 5-phase lifecycle, technology agents); installed at `_bmad/`,
-  updated with `npx bmad-method install`
+  (70 skills, 5-phase lifecycle, technology agents); installed at `_bmad/`,
+  updated with `npx bmad-method@6.12.4 install`
 - **CrewAI**: https://github.com/crewAIInc/crewAI · docs https://docs.crewai.com
   — the multi-agent orchestration layer **integrated with BMAD** in this project
   (v1.15.39 at `~/.local/bin/crewai`, connected via the `BMADBridge`); see
