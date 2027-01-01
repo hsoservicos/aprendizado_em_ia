@@ -75,7 +75,8 @@ O script:
 - **não** leva a lista de comandos pré-aprovados do Claude Code (`--com-permissoes` leva;
   leia antes a lista em `.claude/settings.json` da base);
 - leva as licenças do que copiou para `licencas-da-base/`, sem criar `LICENSE` no seu projeto;
-- não copia as aplicações nem a documentação da própria base.
+- não copia as aplicações nem a documentação da própria base;
+- recusa um projeto que **já usa o BMad** (`_bmad/`), para não misturar as instalações.
 
 Se o seu projeto já tem `CLAUDE.md`, acrescente nele uma linha com `@AGENTS.md`.
 
@@ -91,6 +92,8 @@ python3 _bmad-output/scripts/project-init-questionnaire.py --atualizar   # compl
 python3 _bmad-output/scripts/project-init-questionnaire.py --especialistas
 python3 _bmad-output/scripts/project-init-questionnaire.py --validar     # pronto para começar?
 ```
+
+No fim, responda `s` em *As respostas estão corretas?*: só `Enter` deixa o perfil pendente.
 
 Ou, dentro do agente, `/bmad-project-profile`: ele examina o código e pergunta uma coisa de
 cada vez. Nas perguntas, `?` explica e o que você não souber fica `pendente`. Não registre

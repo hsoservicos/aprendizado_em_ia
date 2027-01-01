@@ -23,39 +23,98 @@ the decisions stay yours.
 - **The BMad method**, from shaping the idea to reviewing the code.
 - **Guides** for new and legacy projects, and safety rules for operating the terminal.
 
-## Get started
+## How to use it in your project
 
-You need Git, Python 3.12+, [uv](https://docs.astral.sh/uv/) and one agent: Claude Code or
-OpenCode (both require an account or an API key from a model provider).
+The base **is not your project**: you download it once and copy its tools into each project, new
+or legacy. On Windows, use `python` instead of `python3`.
+
+### Step 0 — prepare (once per machine)
+
+Install Git, Python 3.12+, [uv](https://docs.astral.sh/uv/) and one agent (Claude Code or
+OpenCode, with an account or API key from a model provider). Then download the base:
 
 ```bash
-# 1. download the base once
 git clone https://github.com/hsoservicos/aprendizado_em_ia.git
-
-# 2. bring it into your project, new or existing (nothing of yours is overwritten)
-python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project --simular   # dry run
-python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project --usuario "Your Name"
-
-# 3. inside your project, describe what you need
-python3 _bmad-output/scripts/project-init-questionnaire.py --essencial
-
-# 4. open the agent
-claude      # first command: /bmad
-opencode    # first command: /bmad-help
 ```
 
-On Windows, use `python` instead of `python3`. Full walkthrough, requirements and optional
-tools: [**Getting started**](_bmad-output/getting-started.md).
+### Step 1 — bring the base into the project
 
-## Which is your case?
+**New project:**
 
-| | New project | Legacy project |
-|---|---|---|
-| Start by | shaping the idea and writing requirements | checking it builds and capturing its context |
-| Commands | `/bmad-brainstorming`, `/bmad-agent-pm` (OpenCode: `/bmad-create-prd`) | `/bmad-project-context`, `/bmad-code-review` |
-| Then | architecture, tasks, build, review | tests for current behaviour, small changes, review |
+```bash
+mkdir my-project
+git -C my-project init
+python3 aprendizado_em_ia/_bmad-output/scripts/adotar-base.py my-project --usuario "Your Name"
+```
 
-Jargon-free details: [Implementation playbook](_bmad-output/implementation-playbook.md).
+**Legacy project** (first check that it builds or runs, and that nothing is uncommitted):
+
+```bash
+cd /path/to/project
+git checkout -b adopt-base
+python3 /path/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py . --simular   # dry run
+python3 /path/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py . --usuario "Your Name"
+```
+
+None of your files is overwritten. The script lists what it kept; check these cases:
+
+| If the project already has | Do this |
+|---|---|
+| `CLAUDE.md` | add a line with `@AGENTS.md` |
+| `AGENTS.md` | copy from the base's `AGENTS.md` the sections *Versões do BMad por agente*, *Perfil do projeto*, *Operação dos terminais*, *Licenciamento* and *Explicações claras* |
+| `.claude/settings.json` | compare with the base's and merge what you want |
+| `_bmad/` (already uses BMad) | the script **refuses**: update through BMad itself |
+
+Review with `git status` and commit. Undoing the adoption is then reverting one commit.
+
+### Step 2 — describe what the project needs
+
+Inside **your** project folder (the questions are in Portuguese):
+
+```bash
+python3 _bmad-output/scripts/project-init-questionnaire.py --essencial
+```
+
+| At a question | What to do |
+|---|---|
+| I do not understand | type `?` for the explanation |
+| There is a suggestion | `Enter` accepts it |
+| I do not know yet | `Enter` skips; it stays `pendente` |
+| At the end: *As respostas estão corretas? (s/N)* | answer **`s`** (yes); `Enter` alone leaves the profile pending |
+
+Do not enter passwords, tokens or personal data. The result is `docs/perfil-do-projeto.md`, with
+the **recommended specialists** and a roadmap. Later use `--atualizar` (complete),
+`--validar` (anything missing?) and `--especialistas` (review the recommendation).
+
+### Step 3 — work with the agent
+
+Open `claude` or `opencode` in the project folder. The first time, Claude Code asks you to trust
+the folder: look at what came in before accepting.
+
+| Stage | New project (Claude Code) | Legacy project (Claude Code) | In OpenCode |
+|---|---|---|---|
+| Start | `/bmad` | `/bmad-project-context` | `/bmad-help` |
+| Understand | `/bmad-brainstorming` | `/bmad-code-review` (as it is today) | same |
+| Plan | `/bmad-agent-pm`, `/bmad-agent-architect`, `/bmad-agent-po` | tests for current behaviour | `/bmad-create-prd`, `/bmad-architecture`, `/bmad-create-epics-and-stories` |
+| Build | `/bmad-agent-dev` | `/bmad-agent-dev`, one change at a time | `/bmad-build` |
+| Review | `/bmad-code-review` | `/bmad-code-review` | `/bmad-code-review` |
+
+Example of what to say: *"Read the project profile, explain the next step and wait for my
+approval before changing files."* Legacy Delphi or Object Pascal: start with
+`/bmad-agent-delphi`.
+
+### Updating later
+
+```bash
+git -C /path/aprendizado_em_ia pull
+python3 /path/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project
+```
+
+This adds what is **new**. An existing file is not replaced: to get the newer version, delete it
+in your project, run again and compare with `git diff`.
+
+Optional requirements and troubleshooting: [**Getting started**](_bmad-output/getting-started.md).
+Jargon-free walkthrough: [Implementation playbook](_bmad-output/implementation-playbook.md).
 
 ## Agents
 
