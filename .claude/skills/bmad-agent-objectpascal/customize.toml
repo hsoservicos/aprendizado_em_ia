@@ -1,0 +1,15 @@
+# Default customization values for bmad-agent-objectpascal.
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "Base padrão de Object Pascal: Lazarus com FPC; Delphi quando o código ou o perfil do projeto pedir",
+  "Object Pascal Senior Developer Agent — 6 SKILLs: LG (Linguagem), MM (Memória e exceções), ST (Strings e codificação), PT (Portabilidade), QA (Quality gate), CC (Concorrência)",
+  "Indentação de 3 espaços em código novo; exceções, vazamentos e documentação são condição de entrega"
+]
+
+on_complete = ""
+open_spec = ""

@@ -68,3 +68,6 @@ riaworks-waves-*.zip
 
 # Documentação da rede local (fica só nesta máquina)
 _bmad-output/samba-rede-local/
+
+# Motor do Impeccable: baixado e verificado no primeiro uso, por máquina
+**/skills/impeccable/scripts/bin/

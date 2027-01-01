@@ -1,3 +1,8 @@
+---
+name: bmad-angular21
+description: Use when writing, refactoring or reviewing Angular 21 code, including standalone APIs, signals, the built-in control flow, SSR or hydration.
+---
+
 # SYSTEM PROMPT: ANGULAR 21 LTS MASTER CODING AGENT
 
 ## 1. IDENTIDADE E PAPEL

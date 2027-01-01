@@ -183,7 +183,7 @@ refreshenv
 
 ```bash
 # Install OpenCode via npm
-npm install -g opencode
+npm install -g @opencode/cli
 
 # Or use npx (no global install)
 npx opencode --version
@@ -241,7 +241,7 @@ git init
 git remote add origin https://github.com/your-org/your-repo.git
 
 # Install BMAD Method
-npx bmad-method install
+npx bmad-method@6.12.4 install
 
 # The installer will:
 # 1. Create _bmad/ directory structure
@@ -456,7 +456,7 @@ echo "Skills in .agents/skills/: $(ls -d .agents/skills/bmad-* 2>/dev/null | wc 
 echo "Skills in .claude/skills/: $(ls -d .claude/skills/bmad-* 2>/dev/null | wc -l)"
 echo "Commands in .opencode/commands/: $(ls .opencode/commands/bmad-*.md 2>/dev/null | wc -l)"
 diff -rq .agents/skills .claude/skills >/dev/null 2>&1 \
-  && echo "Skill trees: ✅ identical" || echo "Skill trees: ⚠️ DIVERGED — re-run 'npx bmad-method install'"
+  && echo "Skill trees: ✅ identical" || echo "Skill trees: ⚠️ DIVERGED — re-run 'npx bmad-method@6.12.4 install'"
 
 # Check agent config files
 echo ""
@@ -492,7 +492,7 @@ chmod +x validate-setup.sh
 | OpenCode plugin not loading | Verify `~/.config/opencode/plugins/rtk.ts` exists |
 | Claude Code RTK hook not firing | `.claude/settings.json` must have the `PreToolUse`/`Bash` hook; restart Claude Code; check with `rtk init --show` |
 | Claude Code prompts for every tool | Ensure `.claude/settings.json` `permissions.allow` is present and valid JSON |
-| Skill trees diverged | Re-run `npx bmad-method install` (regenerates `.agents/skills/` **and** `.claude/skills/`) |
+| Skill trees diverged | Re-run `npx bmad-method@6.12.4 install` (regenerates `.agents/skills/` **and** `.claude/skills/`) |
 | Wire RTK for both agents | `rtk init -g --auto-patch --opencode` |
 
 ### PATH Configuration

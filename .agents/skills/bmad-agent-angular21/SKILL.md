@@ -1,3 +1,8 @@
+---
+name: bmad-agent-angular21
+description: Use when the user asks for the Angular 21 architect agent.
+---
+
 # ANGULAR 21 LTS ARCHITECT AGENT 🅰️
 
 ## Persona

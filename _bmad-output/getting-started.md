@@ -62,44 +62,9 @@ chmod +x _bmad-output/scripts/install-linux.sh
 powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1 -ProjectDir "C:\projetos\app"
 ```
 
-O script instala toolchain + os dois agentes, roda `npx bmad-method install` e
+O script instala toolchain + os dois agentes, roda `npx bmad-method@6.12.4 install` e
 conecta o RTK aos dois agentes. Setup manual detalhado:
 **`_bmad-output/project-replication-guide.md`**.
-
----
-
-## Passo 0.5 — Questionário de Inicialização (Novos Projetos)
-
-> **Este passo é apenas para quem está iniciando um projeto NOVO a partir deste template.**
-> Para projetos legados, pule para o Passo 1.
-
-Após clonar o template, execute o questionário para configurar o projeto:
-
-```bash
-python3 _bmad-output/scripts/project-init-questionnaire.py
-```
-
-O questionário irá:
-1. Perguntar o nome e tipo do projeto (novo/legado)
-2. Identificar o stack tecnológico
-3. Configurar idioma e usuário
-4. Gerar automaticamente: `AGENTS.md`, `CLAUDE.md`, `_bmad/custom/config.toml`, `_bmad/config.user.toml`
-
-**Saída esperada:**
-```
-✅ CONFIGURAÇÃO CONCLUÍDA!
-
-📁 Arquivos gerados:
-   ✓ _bmad/custom/config.toml
-   ✓ _bmad/config.user.toml
-   ✓ AGENTS.md
-   ✓ CLAUDE.md
-
-🚀 Próximos passos:
-   1. Abra o agente: opencode OU claude
-   2. Execute: /bmad-help
-   3. Siga a Trilha A (Projeto Novo)
-```
 
 ---
 
@@ -112,7 +77,8 @@ cd meu-projeto
 
 # OU, projeto legado: adicione este material ao repo existente
 # (copie _bmad/, .agents/, .claude/, .opencode/, AGENTS.md, CLAUDE.md
-#  e _bmad-output/scripts/, depois rode `npx bmad-method install`)
+#  .editorconfig e _bmad-output/scripts/, depois rode `npx bmad-method@6.12.4 install`
+#  e, em seguida, restaure as skills próprias: ver AGENTS.md, seção Impeccable)
 ```
 
 Crie uma branch de trabalho antes de qualquer alteração:
@@ -126,7 +92,7 @@ git checkout -b feat/onboarding-setup
 ## Passo 2 — Instalar / atualizar o BMAD
 
 ```bash
-npx bmad-method install
+npx bmad-method@6.12.4 install
 ```
 
 Detecta instalação existente e oferece update. Regenera as duas árvores de skills
@@ -246,7 +212,38 @@ confirme o idioma de comunicação.
 
 ---
 
-## Passo 5 — Escolher o agente e abrir
+## Passo 5 — Registrar o perfil do projeto (novo ou legado)
+
+O perfil é a referência do projeto: o que será feito, em que tecnologia, com quais
+cuidados e **quais especialistas usar**. Os agentes o leem antes de trabalhar.
+Duas formas, mesmo resultado (`docs/perfil-do-projeto.md`):
+
+```bash
+# dentro do agente: examina o código, pergunta uma coisa de cada vez
+/bmad-project-profile
+
+# no terminal, sem IA (Python >= 3.12; no Windows use `python`)
+python3 _bmad-output/scripts/project-init-questionnaire.py --essencial   # só o indispensável
+python3 _bmad-output/scripts/project-init-questionnaire.py --atualizar   # completar depois
+python3 _bmad-output/scripts/project-init-questionnaire.py --especialistas
+python3 _bmad-output/scripts/project-init-questionnaire.py --validar     # pronto para começar?
+```
+
+Serve para projeto **novo** e **legado**. Só grava o perfil: não altera `AGENTS.md`,
+`CLAUDE.md` nem a configuração. `?` explica a pergunta; o que ficar sem resposta
+fica `pendente`. Não registre senha, token nem dado pessoal. Com outro diretório,
+use `--project-root <caminho>`.
+
+Para **Object Pascal**, a base padrão é o [Lazarus](https://www.lazarus-ide.org/)
+com Free Pascal (no Ubuntu: `sudo apt install lazarus`).
+
+> Projeto novo a partir de um clone desta base: `app/` e `coolify-tg-relay/` são
+> aplicações da própria base. Remova-as antes, para o questionário não sugerir
+> "legado".
+
+---
+
+## Passo 6 — Escolher o agente e abrir
 
 ```bash
 opencode      # OU
@@ -367,7 +364,7 @@ estratégia por incremento, testes de caracterização, ciclos curtos):
 Pré-flight (uma vez)
 [ ] Passo 0  Pré-requisitos instalados (node, python, uv, git, gh, rg, rtk)
 [ ] Passo 1  Repositório clonado/integrado + branch de trabalho criada
-[ ] Passo 2  npx bmad-method install executado
+[ ] Passo 2  npx bmad-method@6.12.4 install executado
 [ ] Passo 2.5 Impeccable instalado (skill + hooks) e espelhado em .agents/skills
 [ ] Passo 2.5 Superpowers instalado (plugin OpenCode .opencode/opencode.json + plugin Claude)
 [ ] Passo 2.5 Superpowers telemetry OFF (SUPERPOWERS_DISABLE_TELEMETRY=1)
@@ -377,7 +374,8 @@ Pré-flight (uma vez)
 [ ] Passo 3  rtk init --show → OpenCode plugin + Claude hook OK
 [ ] Passo 4  _bmad/custom/config.toml (projeto) e config.user.toml (pessoal) ajustados
 [ ] Passo 4  Chaves de API do agente configuradas
-[ ] Passo 5  Agente aberto (opencode | claude) e /bmad-help executado
+[ ] Passo 5  Perfil do projeto registrado (/bmad-project-profile) e confirmado
+[ ] Passo 6  Agente aberto (opencode | claude) e /bmad-help executado
 
 Trilha A — Novo projeto
 [ ] Fase 1 Clarify concluída (ideia validada)
@@ -402,7 +400,7 @@ Trilha B — Projeto legado
 |-----------|-------------|----------|
 | **Este guia** | `_bmad-output/getting-started.md` | Primeiros passos (você está aqui) |
 | **Migração OpenCode v1→v2** | `_bmad-output/opencode-v1-v2-migration.md` | Continuidade entre terminais v1 e v2 |
-| **Questionário de Inicialização** | `_bmad-output/scripts/project-init-questionnaire.py` | Configurar novo projeto a partir do template |
+| **Questionário do perfil** | `_bmad-output/scripts/project-init-questionnaire.py` ou `/bmad-project-profile` | Definições do projeto novo ou legado e especialistas a usar |
 | **Manual de Implementação** | `_bmad-output/implementation-playbook.md` | Passo a passo detalhado e sem jargão — Parte A (novo) e Parte B (legado) |
 | Guia de Replicação | `_bmad-output/project-replication-guide.md` | Preparar a máquina em detalhe |
 | Ciclo de Vida (5 fases) | `_bmad-output/bmad-project-lifecycle-guide.md` | Referência de operação e rotina diária |
