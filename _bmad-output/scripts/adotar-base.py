@@ -53,6 +53,18 @@ def no_destino(nome):
     return nome
 
 
+def sem_loops(ajustes):
+    """Tira os hooks de loop (`bmad-loop`/`waves relay`): trazem o caminho de uma máquina."""
+    hooks = ajustes.get("hooks", {})
+    for evento, grupos in list(hooks.items()):
+        restantes = [g for g in grupos
+                     if not any(" relay " in h.get("command", "") for h in g.get("hooks", []))]
+        if restantes:
+            hooks[evento] = restantes
+        else:
+            del hooks[evento]
+
+
 def adaptado(nome, texto, args):
     """Troca o que é só da base; devolve None quando o arquivo vai como está."""
     if nome in CONFIGURACOES:
@@ -64,9 +76,11 @@ def adaptado(nome, texto, args):
     if nome == "AGENTS.md":
         texto = re.sub(r"(?m)^(- \*\*User\*\*: ).*$", lambda m: m.group(1) + args.usuario, texto)
         return re.sub(r"(?ms)^## Project State\n.*?(?=^## |\Z)", "", texto).rstrip() + "\n"
-    if nome == ".claude/settings.json" and not args.com_permissoes:
+    if nome == ".claude/settings.json":
         ajustes = json.loads(texto)
-        ajustes.pop("permissions", None)
+        if not args.com_permissoes:
+            ajustes.pop("permissions", None)
+        sem_loops(ajustes)
         return json.dumps(ajustes, indent=2, ensure_ascii=False) + "\n"
     return None
 

@@ -1,5 +1,7 @@
 """Levar a base para um projeto existente não pode estragar o que já está lá."""
 
+import argparse
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -100,6 +102,28 @@ class AdotarBase(unittest.TestCase):
         for destino in (self.projeto / "nao-existe", ROOT, ROOT / "app"):
             resultado = adotar(destino, "--simular")
             self.assertNotEqual(resultado.returncode, 0, destino)
+
+
+class HooksLocaisDaBase(unittest.TestCase):
+    """`bmad-loop init` grava na base um caminho que só vale na máquina dela."""
+
+    def test_hooks_de_loop_nao_vao_para_o_projeto(self):
+        spec = importlib.util.spec_from_file_location("adotar_base", ADOTAR)
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+
+        def hook(comando):
+            return {"hooks": [{"type": "command", "command": comando}]}
+
+        texto = json.dumps({"permissions": {"allow": []}, "hooks": {
+            "PreToolUse": [hook("rtk hook claude")],
+            "Stop": [hook("/home/alguem/.local/bin/bmad-loop relay Stop")],
+        }})
+        for com_permissoes in (False, True):
+            args = argparse.Namespace(com_permissoes=com_permissoes)
+            ajustes = json.loads(modulo.adaptado(".claude/settings.json", texto, args))
+            self.assertEqual(list(ajustes["hooks"]), ["PreToolUse"])
+            self.assertEqual("permissions" in ajustes, com_permissoes)
 
 
 if __name__ == "__main__":

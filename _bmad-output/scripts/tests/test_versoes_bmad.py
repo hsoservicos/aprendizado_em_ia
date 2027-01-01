@@ -32,6 +32,17 @@ class ScriptDoWaves(unittest.TestCase):
             self.assertFalse(marca.exists())
 
 
+def versionado(nome):
+    """O que vai para o repositório (índice do Git); hooks locais do `bmad-loop init` não contam."""
+    try:
+        return subprocess.run(
+            ["git", "-C", str(ROOT), "show", f":{nome}"],
+            capture_output=True, encoding="utf-8", check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return (ROOT / nome).read_text(encoding="utf-8")
+
+
 class SeparacaoDasVersoes(unittest.TestCase):
     def test_skills_dos_demais_agentes_usam_os_scripts_v6(self):
         erradas = [
@@ -54,7 +65,7 @@ class BaseClonavel(unittest.TestCase):
     """O que vai para o repositório precisa funcionar em outra máquina."""
 
     def test_ajustes_do_claude_nao_trazem_caminho_de_usuario_nem_registro_de_loop(self):
-        ajustes = (ROOT / ".claude" / "settings.json").read_text(encoding="utf-8")
+        ajustes = versionado(".claude/settings.json")
         self.assertNotRegex(ajustes, r"/home/|/Users/|[A-Za-z]:\\\\Users")
         self.assertNotIn(" relay ", ajustes)
 
