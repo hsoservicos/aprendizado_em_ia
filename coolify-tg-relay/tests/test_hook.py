@@ -18,7 +18,7 @@ def _payload(event: str = "deployment_success") -> dict:
     return {
         "event": event,
         "deployment_uuid": "dep-1",
-        "application_name": "sound-music-app",
+        "application_name": "projeto-b",
         "commit": "bb24bb9185a7470f18900e9a0835fc9b14966db1",
         "created_at": "2026-11-08T03:22:09Z",
         "finished_at": "2026-11-08T03:24:53Z",

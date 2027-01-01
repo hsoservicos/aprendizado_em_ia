@@ -2,7 +2,7 @@
   "success": false,
   "event": "server_patch_check_error",
   "message": "Failed to check patches",
-  "server_name": "servitec-local",
+  "server_name": "coolify-local",
   "server_uuid": "srv-1",
   "os_id": "ubuntu",
   "package_manager": "apt",

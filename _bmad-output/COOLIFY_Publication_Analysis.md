@@ -14,50 +14,8 @@
 ---
 ## 🟦 1. Diagnóstico do Ambiente Coolify
 
-### 1.1 Contexto Ativo
-| Item | Valor |
-|------|-------|
-| **Contexto atual** | `servitec-local` |
-| **Servidor** | `localhost` (127.0.0.1) |
-| **CLI Versão** | 1.8.0 (nova v1.11.0 disponível) |
-| **Instância Self-hosted** | v4.3.14 ✅ |
-
-### 1.2 Servidores Disponíveis
-| UUID | Name | IP | Status |
-|------|------|-----|--------|
-| `v2n8e99uslpweswazb6vhbp8` | localhost | ******** | ******** |
-
-### 1.3 Projetos Existentes (9 projetos)
-| # | UUID | Nome | Descrição |
-|---|------|------|-----------|
-| 1 | `piuuriffuzo0qerohirmach4` | Cloudflared | Túnel interno |
-| 2 | `mul4qhd21txqet6bao4vg6fm` | MarkdownStudio | Editor de Markdown |
-| 3 | `miejzim2gkvcj3iwrpaixr2z` | SoundMusicApp | Player web YouTube |
-| 4 | `wrws3ezve5z6gctoasyukgiw` | servicetec | (vazio) |
-| 5 | `1dfrh1xfr8nvlqauovxt45je` | **hsoservicos** | HSO Serviços ✅ |
-| 6 | `h9gzl96fyqlotqdclympwxls` | n8n HSO Serviços | Automação |
-| 7 | `oli4i00l4zlzs6aifboqbhna` | Wordpress HSO Serviços | Blog |
-| 8 | `isirjf6jubev7uhsqsrjbjeh` | InfoService | API + Web |
-| 9 | `78mhfjuxasmxtzqlsbuxelpw` | MegaSena | Gerador mobile |
-
-### 1.4 Aplicações Deployadas (7 apps)
-| # | UUID | Nome | Status | Stack |
-|---|------|------|--------|-------|
-| 1 | `tmaprczvwfscdbgoypc0qqzg` | **hsoservicos** | `running:healthy` | Django |
-| 2 | `raesqxnt0zq2cjbwbkfs15du` | infoservice-api | `running:healthy` | NestJS |
-| 3 | `5ju9ysquxvtejrf7ooxb2gfv` | infoservice-landing | `running:healthy` | nginx static |
-| 4 | `fcvi93cp8n4nbydbjyvbnk92` | markdown-studio-live | `running:healthy` | Node.js |
-| 5 | `khvim4c3d8hsqtgdf2jdeiwl` | megasena-mobile | `running:healthy` | Mobile |
-| 6 | `7yxriv1cuydbw6qoiwtulb8k` | servicetec-apresentacao | `running:healthy` | Static |
-| 6 | `dlbaasghbvraisbncvkikxvc` | sound-music-app | `running:healthy` | Node.js |
-
-### 1.4.1 Referência Importante: App `hsoservicos`
-- **Tipo**: Django (Python)
-- **Stack**: Dockerfile
-- **Porta**: 8000
-- **FQDN**: `http://hsoservicos.com.br, http://www.hsoservicos.com.br`
-- **Git**: `hsoservicos/hsoservicos` (branch master)
-- **Status**: Healthy - serve como referência válida
+> O inventário da instância Coolify (contexto, servidores, projetos, aplicações e
+> identificadores) foi removido: era informação privada de infraestrutura.
 
 ---
 ## 🟨 2. Estrutura Atual do Projeto `aprendizado_em_ia`
@@ -106,7 +64,7 @@
 | Item | Status | Observação |
 |------|--------|------------|
 | **Repositório Git configurado** | ✅ | `.git/` existe no projeto |
-| **Coolify CLI autenticado** | ✅ | Contexto `servitec-local` ativo |
+| **Coolify CLI autenticado** | ✅ | Contexto `coolify-local` ativo |
 | **Build Pack definido** | ⚠️ | Definir: nixpacks | dockerfile |
 | **Porta da aplicação** | ⚠️ | Definir porta (3000 padrão ou 8000) |
 | **Variáveis de ambiente** | ⚠️ | Criar `.env.example` |
@@ -127,7 +85,7 @@
 | Variável | Valor Padrão | Fonte |
 |----------|--------------|-------|
 | `PYTHON_VERSION` | `3.14` | Architecture Spine |
-| `PORT` | `8000` | Architecture Spine / hsoservicos reference |
+| `PORT` | `8000` | Architecture Spine / aplicação de referência |
 | `DATABASE_URL` | `postgres://postgres:postgres@db:5432/app` | Arquitetura |
 | `SECRET_KEY` | `gerar-por-segredo` | Segurança |
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1,[fqdn]` | Django/FastAPI |
@@ -224,7 +182,7 @@ Não recomendado pois o projeto é single-container (aplicação Python standalo
 
 | Comando | Status | Utilidade |
 |---------|--------|-----------|
-| `coolify context use servitec-local` | ✅ | Mudar contexto |
+| `coolify context use coolify-local` | ✅ | Mudar contexto |
 | `coolify server list` | ✅ | Listar servidores |
 | `coolify project list` | ✅ | Listar projetos |
 | `coolify app list` | ✅ | Listar aplicações |
@@ -263,12 +221,12 @@ Não recomendado pois o projeto é single-container (aplicação Python standalo
 
 | Comando | Observação |
 |---------|------------|
-| `coolify context use servitec-local` | Já configurado |
+| `coolify context use coolify-local` | Já configurado |
 | `coolify app create public \` | Com flags adequadas |
 | `--git-repository https://github.com/hsoservicos/aprendizado_em_ia.git` | Repo público |
 | `--git-branch main` | Branch padrão |
 | `--build-pack nixpacks` | Recomendado |
-| `--ports-exposes 8000` | Baseado no hsoservicos |
+| `--ports-exposes 8000` | Baseado na aplicação de referência |
 
 ### Fase 3: Configuração Pós-Deploy (10-15 minutos)
 
@@ -302,7 +260,7 @@ Não recomendado pois o projeto é single-container (aplicação Python standalo
 
 ```bash
 # 1. Selecionar contexto
-coolify context use servitec-local
+coolify context use coolify-local
 
 # 2. Criar aplicação (Nixpacks - recomendado)
 coolify app create public \

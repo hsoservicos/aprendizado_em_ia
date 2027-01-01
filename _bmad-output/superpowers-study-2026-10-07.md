@@ -240,7 +240,7 @@ skills"*, o `AGENTS.md` tem precedência formal sobre ele.
 | 4 | Não foi possível executar o teste funcional ("Let's make a react todo list") dentro desta sessão | Baixo | Rodar manualmente numa sessão limpa ao concluir |
 | 5 | `writing-skills` do Superpowers pode conflitar com `bmad-customize` na autoria de skills | Baixo | Usar o método do Superpowers como template; gravar no `_bmad/custom/` |
 | 6 | Custo de sessão sobe ~700 tok + invocações | Baixo | Aceitável; monitorar com `opencode stats` |
-| 7 | Projetos irmãos (`hsoservicos`, `markdown-studio-live`, `servicetec`, `sound-music-app`) ainda sem Superpowers | Médio | Replicar usando §3 do `toolchain-installation-guide.md` |
+| 7 | Projetos irmãos (`projeto-f`, `projeto-c`, `projeto-a`, `projeto-b`) ainda sem Superpowers | Médio | Replicar usando §3 do `toolchain-installation-guide.md` |
 | 8 | `diagnosing-superpowers` grava em `~/.superpowers/` (fora do repo) | Baixo | Documentar; não versionar |
 
 ---

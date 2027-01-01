@@ -2,7 +2,7 @@
   "success": false,
   "event": "deployment_failed",
   "message": "Deployment failed",
-  "application_name": "markdown-studio",
+  "application_name": "projeto-c",
   "application_uuid": "app-2",
   "deployment_uuid": "dep-0002",
   "deployment_url": "https://coolify.example.com/project/p1/environment/e1/application/app-1/deployment/dep-0002",

@@ -2,7 +2,7 @@
   "success": false,
   "event": "high_disk_usage",
   "message": "High disk usage detected",
-  "server_name": "servitec-local",
+  "server_name": "coolify-local",
   "server_uuid": "srv-1",
   "disk_usage": 87,
   "threshold": 80,

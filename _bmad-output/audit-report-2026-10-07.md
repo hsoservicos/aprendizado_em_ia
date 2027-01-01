@@ -18,8 +18,8 @@ que consomem a mesma ferramenta em `/home/hsantos`.
 | 4 | Docs desatualizadas: `AGENTS.md` dizia Python 3.12 e "57 skills"; real é 3.14.4 e 55 | Média | ✅ Corrigidas (`AGENTS.md`, `CLAUDE.md`, `tools-registry.md`) |
 | 5 | Docs listavam `bmad-docker`/`python314`/`php84`/`postgres18` como instalados — **foram removidos em `d6e8139` (2026-09)** | Média | ✅ Corrigidas + nota de remoção |
 | 6 | `tools-registry.md` com 12 versões de ferramentas defasadas | Baixa | ✅ Atualizado (v1.3.3 → v1.4.0) |
-| 7 | `markdown-studio-live` com BMAD **6.11.0** (2 versões atrás dos irmãos) | Média | ⚠️ Relatado (fora do escopo de atualização) |
-| 8 | `markdown-studio-live`: `package.json` posterior ao `package-lock.json` | Média | ⚠️ Relatado |
+| 7 | `projeto-c` com BMAD **6.11.0** (2 versões atrás dos irmãos) | Média | ⚠️ Relatado (fora do escopo de atualização) |
+| 8 | `projeto-c`: `package.json` posterior ao `package-lock.json` | Média | ⚠️ Relatado |
 | 9 | Impeccable ausente em 3 de 4 projetos | Alta | ✅ Instalado e documentado em todos |
 
 ---
@@ -110,10 +110,10 @@ em `AGENTS.md` (seção *Keeping it installed across BMAD updates*) e em
 | Projeto | BMAD | Skills `.agents`/`.claude` | Paridade | Stack | Impeccable (pré) |
 |---------|------|---------------------------|----------|-------|------------------|
 | **app** (hub) | ~~6.12.0~~ → **6.12.1** | 55 / 55 | ✅ | greenfield (sem app) | ❌ → ✅ |
-| **servicetec** | **6.12.1** | 51 / 51 | ✅ | HTML/CSS/JS + nginx | ✅ completo |
-| **hsoservicos** | 6.12.0 | 29 / 29 | ✅ | Django 6.1.1 + htmx | ❌ → ✅ |
-| **markdown-studio-live** | **6.11.0** ⚠️ | 57 / 57 | ✅ | Node/Vite, Mermaid, Monaco | ⚠️ parcial → ✅ |
-| **sound-music-app** | — (não usa) | — | — | vanilla JS + Python | ❌ → ✅ |
+| **projeto-a** | **6.12.1** | 51 / 51 | ✅ | HTML/CSS/JS + nginx | ✅ completo |
+| **projeto-f** | 6.12.0 | 29 / 29 | ✅ | Django 6.1.1 + htmx | ❌ → ✅ |
+| **projeto-c** | **6.11.0** ⚠️ | 57 / 57 | ✅ | Node/Vite, Mermaid, Monaco | ⚠️ parcial → ✅ |
+| **projeto-b** | — (não usa) | — | — | vanilla JS + Python | ❌ → ✅ |
 
 ### 3.2 Oportunidades de aprimoramento do hub (`app`)
 
@@ -122,15 +122,15 @@ Extraídas do que os projetos irmãos já aprenderam:
 | # | Oportunidade | Origem | Prioridade |
 |---|--------------|--------|------------|
 | 1 | **Detector como gate de CI** — `npx impeccable detect --json` com exit code 2 falhando o build | terminalskills / doc oficial | Alta |
-| 2 | **`PRODUCT.md` + `DESIGN.md` como artefatos de primeira classe** do fluxo BMAD (Track A e Track B) | servicetec, markdown-studio-live | Alta |
-| 3 | **Receita de "projeto legado"** formalizada: `detect` (baseline) → `document` → `critique` → `audit` → `harden` → `polish` | servicetec (§ UX/UI proposta) | Alta |
+| 2 | **`PRODUCT.md` + `DESIGN.md` como artefatos de primeira classe** do fluxo BMAD (Track A e Track B) | projeto-a, projeto-c | Alta |
+| 3 | **Receita de "projeto legado"** formalizada: `detect` (baseline) → `document` → `critique` → `audit` → `harden` → `polish` | projeto-a (§ UX/UI proposta) | Alta |
 | 4 | **Registro de exceções de design** (`npx impeccable ignores add-value`) versionado, para não "consertar" marcas intencionais | doc oficial | Média |
 | 5 | **Checklist de pós-update do BMAD** automatizado como script (`_bmad/scripts/post-update-restore.sh`) | regressão de hoje | Alta |
-| 6 | **`markdown-studio-live` desatualizado** (BMAD 6.11.0 + lockfile defasado) — candidato a `quick-update` | auditoria | Média |
-| 7 | **Padronizar `.claude/settings.local.json` gitignored** em todos os projetos (hoje só `app` e `markdown-studio-live`) | auditoria | Média |
+| 6 | **`projeto-c` desatualizado** (BMAD 6.11.0 + lockfile defasado) — candidato a `quick-update` | auditoria | Média |
+| 7 | **Padronizar `.claude/settings.local.json` gitignored** em todos os projetos (hoje só `app` e `projeto-c`) | auditoria | Média |
 | 8 | **Skill de Angular 21 / Java 21** poderiam virar módulo `_bmad/custom/` para sobreviverem a updates | regressão de hoje | Média |
-| 9 | **hsoservicos** tem 210 achados `low-contrast` — candidato a `/impeccable harden` | baseline Impeccable | Alta |
-| 10 | **sound-music-app** não usava harness de agente — o Impeccable criou `.claude/`, `.opencode/`, `.agents/`; considerar adotar AGENTS.md/CLAUDE.md | instalação de hoje | Baixa |
+| 9 | **projeto-f** tem 210 achados `low-contrast` — candidato a `/impeccable harden` | baseline Impeccable | Alta |
+| 10 | **projeto-b** não usava harness de agente — o Impeccable criou `.claude/`, `.opencode/`, `.agents/`; considerar adotar AGENTS.md/CLAUDE.md | instalação de hoje | Baixa |
 
 ---
 
@@ -152,7 +152,7 @@ elástico.
 
 ### 4.2 O que foi instalado (por projeto)
 
-| Componente | app | hsoservicos | markdown-studio-live | sound-music-app |
+| Componente | app | projeto-f | projeto-c | projeto-b |
 |------------|-----|-------------|----------------------|-----------------|
 | Skill em `.claude/skills/impeccable/` | ✅ | ✅ | ✅ | ✅ |
 | Skill em `.opencode/skills/impeccable/` | ✅ | ✅ | ✅ | ✅ |
@@ -178,18 +178,18 @@ edição + deep pass no Stop.
 
 | Projeto | Achados | Warnings | Advisory | Regras dominantes |
 |---------|---------|----------|----------|-------------------|
-| **hsoservicos** | 264 | 264 | 0 | `low-contrast` (210), `side-tab` (54) |
-| **markdown-studio-live** | 1553 | 421 | 1132 | `design-system-color` (1017), `undersized-ui-text` (320), `design-system-font` (93) |
-| **servicetec** | 246 | 122 | 124 | `gpt-thin-border-wide-shadow` (110), `low-contrast` (75), `cramped-padding` (41) |
-| **sound-music-app** | 25 | 14 | 11 | `side-tab` (9), `gpt-thin-border-wide-shadow` (6), `codex-grid-background` (5), `low-contrast` (3), `layout-transition` (2) |
+| **projeto-f** | 264 | 264 | 0 | `low-contrast` (210), `side-tab` (54) |
+| **projeto-c** | 1553 | 421 | 1132 | `design-system-color` (1017), `undersized-ui-text` (320), `design-system-font` (93) |
+| **projeto-a** | 246 | 122 | 124 | `gpt-thin-border-wide-shadow` (110), `low-contrast` (75), `cramped-padding` (41) |
+| **projeto-b** | 25 | 14 | 11 | `side-tab` (9), `gpt-thin-border-wide-shadow` (6), `codex-grid-background` (5), `low-contrast` (3), `layout-transition` (2) |
 | **app** | 0 | 0 | 0 | (sem superfícies de UI — greenfield) |
 | **TOTAL** | **2088** | 821 | 1267 | — |
 
-> `markdown-studio-live` tem volume alto porque possui `DESIGN.md` ativo: as
+> `projeto-c` tem volume alto porque possui `DESIGN.md` ativo: as
 > regras `design-system-*` detectam **deriva em relação ao design system
 > declarado** (1017 `design-system-color`). É sinal de drift, não de "slop".
 
-> **Nota sobre `markdown-studio-live` (103 arquivos deletados):** o `git status`
+> **Nota sobre `projeto-c` (103 arquivos deletados):** o `git status`
 > mostra 103 deleções em `.opencode/skills/impeccable/scripts/`. Não é dano — é
 > a mudança de arquitetura upstream do Impeccable: a versão anterior entregava o
 > engine como **108 arquivos `.mjs`**; a v4.5.0/CLI 4.1.0 entrega um **binário
@@ -201,10 +201,10 @@ edição + deep pass no Stop.
 
 | Projeto | Próximo passo |
 |---------|---------------|
-| hsoservicos | `/impeccable harden` no frontend (210 `low-contrast` são WCAG AA) |
-| markdown-studio-live | `/impeccable extract` para reconciliar tokens com `DESIGN.md`; `/impeccable typeset` (320 `undersized-ui-text`) |
-| servicetec | `/impeccable polish` (110 `gpt-thin-border-wide-shadow` + 75 `low-contrast`) |
-| sound-music-app | `/impeccable polish` nas 4 telas HTML; `/impeccable harden` p/ `low-contrast` |
+| projeto-f | `/impeccable harden` no frontend (210 `low-contrast` são WCAG AA) |
+| projeto-c | `/impeccable extract` para reconciliar tokens com `DESIGN.md`; `/impeccable typeset` (320 `undersized-ui-text`) |
+| projeto-a | `/impeccable polish` (110 `gpt-thin-border-wide-shadow` + 75 `low-contrast`) |
+| projeto-b | `/impeccable polish` nas 4 telas HTML; `/impeccable harden` p/ `low-contrast` |
 
 ### 4.4 Fluxos documentados
 
@@ -257,15 +257,15 @@ npx impeccable detect --json src/ > impeccable-report.json
 
 | # | Recomendação | Esforço | Impacto |
 |---|--------------|---------|---------|
-| 1 | Atualizar BMAD em `markdown-studio-live` 6.11.0 → 6.12.1 (`--action quick-update`) | Baixo | Alto |
-| 2 | `npm install` em `markdown-studio-live` para realinhar `package-lock.json` | Baixo | Médio |
-| 3 | Atualizar BMAD em `hsoservicos` 6.12.0 → 6.12.1 | Baixo | Médio |
+| 1 | Atualizar BMAD em `projeto-c` 6.11.0 → 6.12.1 (`--action quick-update`) | Baixo | Alto |
+| 2 | `npm install` em `projeto-c` para realinhar `package-lock.json` | Baixo | Médio |
+| 3 | Atualizar BMAD em `projeto-f` 6.12.0 → 6.12.1 | Baixo | Médio |
 | 4 | Script `_bmad/scripts/post-update-restore.sh` automatizando o §2.4 | Médio | Alto |
 | 5 | Mover `bmad-angular21`/`bmad-java21` para `_bmad/custom/` (módulo custom) | Médio | Alto |
 | 6 | Adicionar gate `impeccable detect` ao CI de cada projeto com UI | Baixo | Alto |
 | 7 | Popular `docs/` do hub com as lições dos 4 projetos (hoje vazio) | Alto | Alto |
 | 8 | Preencher `PRODUCT.md`/`DESIGN.md` do hub via `/impeccable init` quando houver UI | Baixo | Médio |
-| 9 | Considerar adotar AGENTS.md/CLAUDE.md em `sound-music-app` (hoje só `AGENT.md`) | Baixo | Médio |
+| 9 | Considerar adotar AGENTS.md/CLAUDE.md em `projeto-b` (hoje só `AGENT.md`) | Baixo | Médio |
 | 10 | Commit do estado atual (108 arquivos modificados + novos) | Baixo | — |
 
 ---

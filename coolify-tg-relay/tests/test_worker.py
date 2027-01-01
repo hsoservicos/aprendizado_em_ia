@@ -11,7 +11,7 @@ TEMPLATES = load_templates()
 PAYLOAD = {
     "event": "deployment_success",
     "deployment_uuid": "dep-1",
-    "application_name": "sound-music-app",
+    "application_name": "projeto-b",
     "project": "Serviços",
     "environment": "production",
     "commit": "bb24bb9185a7470f18900e9a0835fc9b14966db1",

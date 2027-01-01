@@ -5,7 +5,7 @@
 **Usuário**: Hsantos
 **Agente**: OpenCode (mimo-v2.6-pro)
 **Objetivo**: Transferir para este repositório o conhecimento desenvolvido em
-publicação real no Coolify (projeto `servicetec`), mantendo o template atualizado
+publicação real no Coolify (projeto `projeto-a`), mantendo o template atualizado
 para futuras elaborações.
 
 ---
@@ -13,7 +13,7 @@ para futuras elaborações.
 ## Resumo
 
 Sessão de **transferência de conhecimento**. Um projeto real (web SaaS
-`servicetec`) foi publicado em instância Coolify self-hosted com túnel
+`projeto-a`) foi publicado em instância Coolify self-hosted com túnel
 Cloudflare. Durante a execução surgiram **lacunas práticas** não cobertas pelos
 guias existentes deste repositório. O objetivo desta sessão é **registrar o
 aprendizado** de forma reutilizável, sem contaminar o template com conteúdo
@@ -80,7 +80,7 @@ específico do projeto.
 
 ## O que NÃO foi registrado (e por quê)
 
-Conteúdo **específico do projeto `servicetec`** ficou no repositório do projeto,
+Conteúdo **específico do projeto `projeto-a`** ficou no repositório do projeto,
 para não contaminar este template:
 
 - Escopo, domínios e regras de negócio do produto

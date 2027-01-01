@@ -23,7 +23,7 @@ Data: 2026-11-09 · Coolify 4.6.0 · relay `coolify-tg-relay:local`
 
 ```
 POST /api/v1/deploy → 200
-deployment_uuid: mfzjmi9cfyeycvlz0byvt93n
+deployment_uuid: <uuid-do-deploy>
 status: in_progress → finished
 commit: bb24bb91
 duração: 36 s (14:24:00 → 14:24:36 UTC)

@@ -2,7 +2,7 @@
   "success": false,
   "event": "server_patch_check",
   "message": "Server patches available",
-  "server_name": "servitec-local",
+  "server_name": "coolify-local",
   "server_uuid": "srv-1",
   "total_updates": 12,
   "os_id": "ubuntu",

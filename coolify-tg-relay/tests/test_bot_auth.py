@@ -33,17 +33,17 @@ class FakeCoolify:
         return [
             {
                 "uuid": "app-1",
-                "name": "sound-music-app",
+                "name": "projeto-b",
                 "status": "running:healthy",
                 "fqdn": "https://sound.test",
             },
-            {"uuid": "app-2", "name": "markdown-studio", "status": "exited"},
+            {"uuid": "app-2", "name": "projeto-c", "status": "exited"},
         ]
 
     async def list_servers(self):
         self.calls.append("list_servers")
         return [
-            {"uuid": "srv-1", "name": "servitec-local", "is_reachable": True},
+            {"uuid": "srv-1", "name": "coolify-local", "is_reachable": True},
             {"uuid": "srv-2", "name": "backup", "is_reachable": False},
         ]
 
@@ -92,7 +92,7 @@ async def test_allows_listed_user_and_chat(tmp_path):
 
     assert "list_applications" in coolify.calls
     assert len(telegram.sent) == 1
-    assert "sound-music-app" in telegram.sent[0]["text"]
+    assert "projeto-b" in telegram.sent[0]["text"]
     assert telegram.sent[0]["chat_id"] == CHAT_ID
 
 

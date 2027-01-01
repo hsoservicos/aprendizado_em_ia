@@ -29,7 +29,7 @@ def _client(responses, expected: list[tuple[str, str]]):
 async def test_get_deployment_maps_commit_and_duration():
     body = {
         "deployment_uuid": DEPLOY_UUID,
-        "application_name": "sound-music-app",
+        "application_name": "projeto-b",
         "commit": "bb24bb9185a7470f18900e9a0835fc9b14966db1",
         "commit_message": "fix: corrige reprodução de faixas",
         "status": "finished",
