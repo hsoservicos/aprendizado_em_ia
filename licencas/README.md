@@ -39,7 +39,7 @@ a licença do produto (por exemplo, o Delphi) continua sendo a do fabricante.
 | asd-ste100 (skill de Nuel Young, com acréscimos em português) | 0.6.0 | MIT | `*/skills/asd-ste100/` | [`asd-ste100-skill.txt`](asd-ste100-skill.txt) |
 | Riaworks Waves | 3.6.12.4 | MIT | `_bmad-output/vendor/`, `.agents/skills/waves-*`, `riaworks_waves-3.6.12.4-py3-none-any.whl` | [`riaworks-waves.txt`](riaworks-waves.txt) |
 
-## Dependências das aplicações (`app/` e `coolify-tg-relay/`)
+## Dependências da aplicação (`coolify-tg-relay/`)
 
 Diretas e indiretas, resolvidas com `uv pip compile` e conferidas no PyPI. São baixadas na
 instalação; não vão dentro do repositório.
@@ -70,7 +70,6 @@ instalação; não vão dentro do repositório.
 | python-dotenv | BSD-3-Clause |
 | pyyaml | MIT |
 | ruff | MIT |
-| setuptools | MIT |
 | starlette | BSD-3-Clause |
 | typing-extensions | PSF-2.0 |
 | typing-inspection | MIT |
@@ -81,8 +80,17 @@ instalação; não vão dentro do repositório.
 
 `certifi` usa a MPL-2.0 (copyleft por arquivo): alterar os arquivos dele exige publicar essas
 alterações. As imagens de contêiner `python:3.x-slim` reúnem Debian e CPython, cada pacote com
-a sua licença livre. A página `app/onboarding.html` carrega o Tailwind CSS (MIT) e a fonte
-Inter (OFL-1.1) de servidores externos.
+a sua licença livre.
+
+## Usado na verificação automática
+
+Executado pelo GitHub Actions; não é redistribuído aqui. Fixado por commit no workflow.
+
+| Action | Versão | Licença |
+|--------|--------|---------|
+| actions/checkout | 7.0.1 | MIT |
+| actions/setup-python | 7.1.0 | MIT |
+| astral-sh/setup-uv | 10.4.2 | MIT |
 
 ## Ferramentas externas livres ou open source
 

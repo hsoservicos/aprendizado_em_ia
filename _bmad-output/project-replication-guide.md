@@ -396,7 +396,7 @@ mkdir -p .claude/skills/bmad-agent-java21
 > **Note:** the previous technology skills (`bmad-docker`, `bmad-python314`,
 > `bmad-php84`, `bmad-postgres18` and their `bmad-agent-*` counterparts) were
 > removed in commit `d6e8139` (2026-09). Their implementation docs survive in
-> `_bmad-output/*-skill-implementation.md`.
+> `docs/historico/*-skill-implementation.md`.
 
 ---
 
@@ -547,10 +547,10 @@ claude
 | Implementation Playbook (detailed, new & legacy) | `_bmad-output/implementation-playbook.md` |
 | Project Lifecycle (5 phases) | `_bmad-output/bmad-project-lifecycle-guide.md` |
 | Tools Registry | `_bmad-output/tools-registry.md` |
-| Docker Implementation | `_bmad-output/docker-skill-implementation.md` |
-| Python 3.14 Implementation | `_bmad-output/python314-skill-implementation.md` |
-| PHP 8.4 Implementation | `_bmad-output/php84-skill-implementation.md` |
-| PostgreSQL 18 Implementation | `_bmad-output/postgres18-skill-implementation.md` |
+| Docker Implementation | `docs/historico/docker-skill-implementation.md` |
+| Python 3.14 Implementation | `docs/historico/python314-skill-implementation.md` |
+| PHP 8.4 Implementation | `docs/historico/php84-skill-implementation.md` |
+| PostgreSQL 18 Implementation | `docs/historico/postgres18-skill-implementation.md` |
 | RTK Installation | `_bmad-output/rtk-installation-guide.md` |
 
 ---

@@ -52,7 +52,7 @@ class Licencas(unittest.TestCase):
 
     def test_toda_dependencia_python_esta_registrada(self):
         compilacao = ler(LICENCAS / "README.md").lower()
-        for projeto in ("pyproject.toml", "coolify-tg-relay/pyproject.toml"):
+        for projeto in ("coolify-tg-relay/pyproject.toml",):
             dados = tomllib.loads(ler(ROOT / projeto))
             grupos = [dados["project"]["dependencies"],
                       *dados["project"].get("optional-dependencies", {}).values(),

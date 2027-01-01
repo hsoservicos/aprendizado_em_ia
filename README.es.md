@@ -159,7 +159,8 @@ contenido para anuncios y entrenamiento. Equivalencia de comandos entre versione
 | `AGENTS.md`, `CLAUDE.md` | reglas que leen los agentes |
 | `_bmad/` | motor de BMad y configuración |
 | `_bmad-output/` | guías, informes y scripts |
-| `app/`, `coolify-tg-relay/` | aplicaciones de la propia base (la adopción no las copia; `app/` no está publicada y tiene defectos abiertos) |
+| `coolify-tg-relay/` | aplicación de la propia base (la adopción no la copia) |
+| `docs/historico/` | registros de cómo se construyó la base (la adopción no los copia) |
 
 ## Documentación
 
@@ -182,6 +183,9 @@ python3 -m unittest discover -s _bmad-output/scripts/tests
 
 Las skills propias se cambian en los dos árboles (`.claude/skills/` y `.agents/skills/`). No
 ejecutes el instalador de BMad 6 dentro de este repositorio: deshace la versión 7 de Claude Code.
+
+Reglas completas en [CONTRIBUTING.md](CONTRIBUTING.md) (en portugués), fallos de seguridad en
+[SECURITY.md](SECURITY.md) y cambios en [CHANGELOG.md](CHANGELOG.md).
 
 ## Licencia y créditos
 

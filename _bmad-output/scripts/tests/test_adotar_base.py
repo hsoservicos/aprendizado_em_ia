@@ -3,6 +3,7 @@
 import argparse
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -22,7 +23,7 @@ def adotar(*argumentos):
 
 
 def arquivos(pasta):
-    return sorted(str(p.relative_to(pasta)) for p in pasta.rglob("*") if p.is_file())
+    return sorted(p.relative_to(pasta).as_posix() for p in pasta.rglob("*") if p.is_file())
 
 
 @unittest.skipUnless(shutil.which("git") and (ROOT / ".git").exists(), "precisa do clone com git")
@@ -86,6 +87,16 @@ class AdotarBase(unittest.TestCase):
         self.assertIn("@AGENTS.md", adotar(self.projeto).stdout)
         (self.projeto / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
         self.assertNotIn("@AGENTS.md", adotar(self.projeto).stdout)
+
+    def test_saida_redirecionada_no_windows_sai_em_utf8(self):
+        """No Windows, saída redirecionada usa cp1252 se o script não escolher a codificação."""
+        (self.projeto / "CLAUDE.md").write_text("# equipe\n", encoding="utf-8")
+        r = subprocess.run(
+            [sys.executable, str(ADOTAR), str(self.projeto), "--simular"],
+            capture_output=True, timeout=300, env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+        )
+        self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
+        self.assertIn("Atenção", r.stdout.decode("utf-8"))
 
     def test_repetir_nao_muda_nada(self):
         self.assertEqual(adotar(self.projeto).returncode, 0)

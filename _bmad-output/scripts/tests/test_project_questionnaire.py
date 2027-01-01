@@ -5,6 +5,7 @@ Rodar: python3 -m unittest discover -s _bmad-output/scripts/tests
 
 import platform
 import re
+import os
 import subprocess
 import sys
 import tempfile
@@ -34,7 +35,7 @@ class Base(unittest.TestCase):
     def rodar(self, *args, entrada=""):
         return subprocess.run(
             [sys.executable, str(SCRIPT), "--project-root", str(self.dir), *args],
-            input=entrada, capture_output=True, text=True, timeout=60,
+            input=entrada, capture_output=True, text=True, encoding="utf-8", timeout=60,
         )
 
     def perfil(self):
@@ -46,7 +47,7 @@ class Base(unittest.TestCase):
         return achadas[0]
 
     def arquivos(self):
-        return sorted(str(p.relative_to(self.dir)) for p in self.dir.rglob("*") if p.is_file())
+        return sorted(p.relative_to(self.dir).as_posix() for p in self.dir.rglob("*") if p.is_file())
 
     def responder(self, respostas, confirmar="s"):
         """Gera a entrada na ordem do arquivo de perguntas, pulando as não aplicáveis."""
@@ -330,6 +331,17 @@ class Usabilidade(Base):
 
 
 class Orquestracao(Base):
+    def test_saida_redirecionada_no_windows_sai_em_utf8(self):
+        """No Windows, saída redirecionada usa cp1252 se o script não escolher a codificação."""
+        entrada = self.responder(self.essenciais(C01="1,2", C02="2", C03="1"))
+        r = subprocess.run(
+            [sys.executable, str(SCRIPT), "--project-root", str(self.dir)],
+            input=entrada.encode("utf-8"), capture_output=True, timeout=60,
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+        )
+        self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
+        self.assertIn("respostas", r.stdout.decode("utf-8"))
+
     def perfil_com(self, **respostas):
         saida = self.rodar(entrada=self.responder(self.essenciais(**respostas)))
         self.assertEqual(saida.returncode, 0, saida.stderr)
