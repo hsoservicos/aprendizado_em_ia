@@ -51,13 +51,13 @@ TITULO_ESPECIALISTAS = "## Especialistas e próximos passos"
 
 
 def carregar():
-    """Perguntas e especialistas declarados pela skill bmad-project-profile."""
+    """Perguntas e regras de indicação declaradas pela skill bmad-project-profile."""
     for raiz in (".claude", ".agents"):
         caminho = BASE / raiz / PERGUNTAS_REL
         if caminho.is_file():
             with caminho.open("rb") as arquivo:
                 dados = tomllib.load(arquivo)
-            return dados["pergunta"], dados["especialista"]
+            return dados["pergunta"], dados
     sys.exit(f"não encontrei {PERGUNTAS_REL} em {BASE}")
 
 
@@ -174,11 +174,22 @@ def usa_pascal(respostas):
     return bool(re.search(r"delphi|pascal|lazarus|fpc", respostas.get("T01", ""), re.I))
 
 
+def condicoes_atendidas(item, respostas):
+    """"se": ao menos um par casa. "e": todos os pares casam."""
+    def casa(par):
+        return re.search(par[1], respostas.get(par[0], ""), re.I)
+
+    alguma = item.get("se")
+    return (not alguma or any(map(casa, alguma.items()))) and all(map(casa, item.get("e", {}).items()))
+
+
 def aplicavel(pergunta, respostas):
     quando = pergunta.get("quando")
     if quando and respostas.get("P01", "novo") != quando:
         return False
-    return not pergunta.get("pascal") or usa_pascal(respostas)
+    if pergunta.get("pascal") and not usa_pascal(respostas):
+        return False
+    return condicoes_atendidas(pergunta, respostas)
 
 
 def normalizar(pergunta, texto):
@@ -251,16 +262,14 @@ def indicado(especialista, respostas):
     quando = especialista.get("quando")
     if quando and respostas.get("P01", "novo") != quando:
         return False
-    condicoes = especialista.get("se")
-    return not condicoes or any(
-        re.search(padrao, respostas.get(ident, ""), re.I) for ident, padrao in condicoes.items()
-    )
+    return condicoes_atendidas(especialista, respostas)
 
 
-def roteiro(respostas):
+def roteiro(respostas, com_waves):
     legado = respostas.get("P01") == "legado"
-    ide = respostas.get("T02", "")
-    lazarus = usa_pascal(respostas) and (not ide or "lazarus" in ide.lower())
+    # sem a IDE respondida vale a mesma sugestão de T02 (Delphi quando só se fala em Delphi)
+    ide = respostas.get("T02") or sugerir({"padrao": "Lazarus", "padrao_delphi": "Delphi"}, respostas)
+    lazarus = usa_pascal(respostas) and "lazarus" in ide.lower()
     compilar = "compilar com `lazbuild`" if lazarus else "compilar o projeto"
     if legado:
         passos = [
@@ -277,10 +286,14 @@ def roteiro(respostas):
         if re.search("desktop|web|móvel", respostas.get("T04", "")):
             passos.append("`/bmad-ux`: telas e fluxos")
         passos += [
-            "`/bmad-create-epics-and-stories`: dividir o trabalho",
+            "`/bmad-create-epics-and-stories` e `/bmad-sprint-planning`: dividir e acompanhar o trabalho",
             f"`/bmad-build` com o especialista de tecnologia; {compilar} e testar a cada história",
             "`/bmad-code-review`: revisar antes de integrar",
         ]
+    if com_waves:
+        if legado:
+            passos.append("`/bmad-create-epics-and-stories` e `/bmad-sprint-planning`: o Waves precisa do `sprint-status.yaml`")
+        passos.append("Antes de rodar sem supervisão: `/waves-tests`, `waves validate` e `waves run --dry-run`")
     terminais = respostas.get("T10", "")
     diagnosticos = [
         f"`{comando}`" for nome, comando in (
@@ -293,7 +306,19 @@ def roteiro(respostas):
     return [f"{i}. {passo}" for i, passo in enumerate(passos, 1)]
 
 
-def especialistas(declarados, respostas):
+def orquestracao(dados, respostas):
+    """Tabela de orquestradores e avisos; informa se o Waves foi indicado."""
+    escolhidos = [o for o in dados["orquestrador"] if condicoes_atendidas(o, respostas)]
+    linhas = ["### Orquestração", "", "| Orquestrador | Usar para | Indicado porque |", "|---|---|---|"]
+    linhas += [f"| {o['nome']} | {o['usar_para']} | {o['motivo']} |" for o in escolhidos]
+    linhas.append("")
+    for aviso in dados["aviso"]:
+        if condicoes_atendidas(aviso, respostas):
+            linhas += [f"> ⚠️ {aviso['texto']}", ""]
+    return linhas, any("waves" in o["nome"].lower() for o in escolhidos)
+
+
+def especialistas(dados, respostas):
     """Seção do perfil com quem usar, para quê, por quê e em que ordem."""
     linhas = [TITULO_ESPECIALISTAS, ""]
     faltam = [i for i in ("T01", "T04") if not respostas.get(i)]
@@ -305,14 +330,15 @@ def especialistas(declarados, respostas):
         ("operacao", "Suporte operacional", "Nenhum: informe a plataforma (T03) ou o terminal (T10)."),
     ):
         linhas += [f"### {titulo}", ""]
-        escolhidos = [e for e in declarados if e["tipo"] == tipo and indicado(e, respostas)]
+        escolhidos = [e for e in dados["especialista"] if e["tipo"] == tipo and indicado(e, respostas)]
         if escolhidos:
             linhas += ["| Especialista | Usar para | Indicado porque |", "|---|---|---|"]
             linhas += [f"| `{e['nome']}` | {e['usar_para']} | {e['motivo']} |" for e in escolhidos]
         else:
             linhas.append(vazio)
         linhas.append("")
-    return linhas + ["### Roteiro", ""] + roteiro(respostas)
+    tabela, com_waves = orquestracao(dados, respostas)
+    return linhas + tabela + ["### Roteiro", ""] + roteiro(respostas, com_waves)
 
 
 def situacao(perguntas, respostas, confirmado):
@@ -323,7 +349,7 @@ def situacao(perguntas, respostas, confirmado):
     return "confirmado" if confirmado and not faltam else "pendente"
 
 
-def documento(perguntas, declarados, respostas, origens, confirmado):
+def documento(perguntas, dados, respostas, origens, confirmado):
     linhas = [
         "# Perfil do projeto",
         "",
@@ -341,7 +367,7 @@ def documento(perguntas, declarados, respostas, origens, confirmado):
             secao = p["secao"]
             linhas += ["", f"## {secao}", ""]
         linhas.append(linha_de(p, respostas.get(p["id"]), origens.get(p["id"])))
-    linhas += [""] + especialistas(declarados, respostas)
+    linhas += [""] + especialistas(dados, respostas)
     return "\n".join(linhas) + "\n"
 
 
@@ -385,13 +411,13 @@ def coletar(perguntas, evidencias, respostas, origens, filtro):
     return True
 
 
-def mostrar_resumo(perguntas, declarados, respostas):
+def mostrar_resumo(perguntas, dados, respostas):
     print("\nResumo:")
     for p in perguntas:
         if respostas.get(p["id"]) and aplicavel(p, respostas):
             print(f"  {p['id']} {p['texto']} {respostas[p['id']]}")
     print()
-    print("\n".join(especialistas(declarados, respostas)))
+    print("\n".join(especialistas(dados, respostas)))
 
 
 def confirmar():
@@ -401,7 +427,7 @@ def confirmar():
         return False
 
 
-def novo(raiz, perguntas, declarados, args):
+def novo(raiz, perguntas, dados, args):
     evidencias = coletar_evidencias(raiz)
     respostas, origens = {}, {}
     confirmado = False
@@ -419,12 +445,12 @@ def novo(raiz, perguntas, declarados, args):
                 padrao = sugerir(p, respostas)
                 if args.essencial and padrao and aplicavel(p, respostas) and p["id"] not in respostas:
                     respostas[p["id"]], origens[p["id"]] = padrao, "padrão"
-            mostrar_resumo(perguntas, declarados, respostas)
+            mostrar_resumo(perguntas, dados, respostas)
             confirmado = confirmar()
-    return documento(perguntas, declarados, respostas, origens, confirmado)
+    return documento(perguntas, dados, respostas, origens, confirmado)
 
 
-def atualizar(perguntas, declarados, texto, evidencias):
+def atualizar(perguntas, dados, texto, evidencias):
     respostas, posicoes = ler_perfil(texto)
     anteriores = set(respostas)
     origens = {}
@@ -446,7 +472,7 @@ def atualizar(perguntas, declarados, texto, evidencias):
             (i for i in range(inicio + 1, len(linhas)) if linhas[i].startswith("## ")),
             len(linhas),
         )
-        linhas[inicio:fim] = especialistas(declarados, respostas) + [""]
+        linhas[inicio:fim] = especialistas(dados, respostas) + [""]
     if novas:
         linhas += ["", "## Perguntas acrescentadas", ""] + novas
     completo = situacao(perguntas, respostas, True) == "confirmado"
@@ -500,7 +526,7 @@ def main():
     if not raiz.is_dir():
         print(f"diretório não existe: {raiz}", file=sys.stderr)
         return 2
-    perguntas, declarados = carregar()
+    perguntas, dados = carregar()
     caminho = raiz / PERFIL_REL
 
     if args.validar:
@@ -510,19 +536,19 @@ def main():
             print(f"perfil ausente: {caminho}", file=sys.stderr)
             return 1
         respostas, _ = ler_perfil(ler_texto(caminho))
-        print("\n".join(especialistas(declarados, respostas)))
+        print("\n".join(especialistas(dados, respostas)))
         return 0
     if args.atualizar:
         if not caminho.is_file():
             print(f"não há perfil para atualizar: {caminho}", file=sys.stderr)
             return 2
         texto = ler_texto(caminho)
-        gravar(caminho, atualizar(perguntas, declarados, texto, coletar_evidencias(raiz)))
+        gravar(caminho, atualizar(perguntas, dados, texto, coletar_evidencias(raiz)))
     else:
         if caminho.exists():
             print(f"o perfil já existe: {caminho}\nuse --atualizar para completá-lo", file=sys.stderr)
             return 2
-        gravar(caminho, novo(raiz, perguntas, declarados, args))
+        gravar(caminho, novo(raiz, perguntas, dados, args))
     print(f"\nperfil gravado em {caminho}")
     return 0
 
