@@ -15,6 +15,9 @@ publicada; a primeira será a `1.0.0`.
 - Passo a passo de uso em projeto novo e legado (#11).
 - Testes no Linux e no Windows a cada *pull request*.
 - `SECURITY.md`, `CONTRIBUTING.md` e este arquivo.
+- Perfis de instalação no `adotar-base.py`: `--agente` e `--sem-extras`, lembrados na atualização.
+- Exemplo do começo ao fim em `docs/exemplo-de-uso.md`, conferido por teste.
+- Modelos de *issue* e de *pull request*.
 
 ### Alterado
 

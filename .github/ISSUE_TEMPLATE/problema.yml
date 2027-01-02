@@ -1,0 +1,42 @@
+name: Problema
+description: Algo não funcionou como o esperado
+title: "[problema] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não escreva senhas, tokens, dados pessoais nem código de clientes.
+        Falha de segurança não vai aqui: veja o SECURITY.md.
+  - type: textarea
+    id: ocorrido
+    attributes:
+      label: O que aconteceu e o que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      description: Comandos na ordem e a mensagem de erro completa.
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Linux, Windows, macOS]
+    validations:
+      required: true
+  - type: dropdown
+    id: agente
+    attributes:
+      label: Agente de codificação
+      options: [Claude Code, OpenCode, FreeBuff, Nenhum (só os scripts)]
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Commit da base
+      description: Saída de `git -C aprendizado_em_ia rev-parse --short HEAD`.

@@ -64,6 +64,22 @@ Nenhum arquivo seu é sobrescrito. O script lista o que manteve; confira estes c
 
 Revise com `git status` e faça o commit. Assim, desfazer a adoção é reverter um commit.
 
+#### Levar só o que usa
+
+| Opção | Efeito | Arquivos |
+|---|---|---|
+| (nenhuma) | tudo: Claude Code e OpenCode | 1174 |
+| `--agente claude` | só o que o Claude Code usa | 589 |
+| `--agente opencode` | só o que o OpenCode usa | 642 |
+| `--sem-extras` | sem o Impeccable (design) e o Waves (loop do BMad 6) | — |
+
+A instalação mínima é `--agente claude --sem-extras` (522 arquivos) ou
+`--agente opencode --sem-extras` (466). A escolha fica registrada em
+`licencas-da-base/instalacao.json`: a atualização mantém o perfil, e `--agente todos --extras`
+volta ao completo.
+
+Quer ver um caso inteiro antes? [**Exemplo do começo ao fim**](docs/exemplo-de-uso.md).
+
 ### Passo 2 — dizer o que o projeto precisa
 
 Dentro da pasta do **seu** projeto:

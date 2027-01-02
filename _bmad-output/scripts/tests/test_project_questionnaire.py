@@ -331,6 +331,13 @@ class Usabilidade(Base):
 
 
 class Orquestracao(Base):
+    def test_instalacao_so_opencode_sugere_o_opencode(self):
+        registro = self.dir / "licencas-da-base" / "instalacao.json"
+        registro.parent.mkdir()
+        registro.write_text('{"agente": "opencode", "extras": true}', encoding="utf-8")
+        self.perfil_com()
+        self.assertIn("→ OpenCode _(padrão)_", self.linha("C01"))
+
     def test_saida_redirecionada_no_windows_sai_em_utf8(self):
         """No Windows, saída redirecionada usa cp1252 se o script não escolher a codificação."""
         entrada = self.responder(self.essenciais(C01="1,2", C02="2", C03="1"))

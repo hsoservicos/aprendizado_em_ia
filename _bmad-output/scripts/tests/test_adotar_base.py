@@ -98,6 +98,94 @@ class AdotarBase(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
         self.assertIn("Atenção", r.stdout.decode("utf-8"))
 
+    def existe(self, nome):
+        return (self.projeto / nome).exists()
+
+    def adotar_ok(self, *opcoes):
+        r = adotar(self.projeto, *opcoes)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r
+
+    def extras(self):
+        return [n for n in arquivos(self.projeto)
+                if n.startswith((".claude/", ".agents/", ".opencode/"))
+                and ("impeccable" in n or "/waves-" in n)]
+
+    def renderizar(self, arvore, scripts):
+        """Nenhuma skill do perfil pode depender de arquivo que ficou de fora."""
+        pastas = sorted(p.parent for p in self.projeto.glob(f"{arvore}/skills/*/workflow.md"))
+        self.assertTrue(pastas)
+        for pasta in pastas:
+            with self.subTest(skill=pasta.name):
+                r = subprocess.run(
+                    ["uv", "run", "-q", str(self.projeto / scripts / "render_skill.py"),
+                     "--project-root", str(self.projeto), "--skill", str(pasta)],
+                    capture_output=True, text=True, encoding="utf-8", timeout=120,
+                )
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def questionario(self):
+        script = self.projeto / "_bmad-output" / "scripts" / "project-init-questionnaire.py"
+        r = subprocess.run(
+            [sys.executable, str(script), "--project-root", str(self.projeto), "--modelo"],
+            capture_output=True, text=True, encoding="utf-8", timeout=120,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_so_claude(self):
+        saida = self.adotar_ok("--agente", "claude").stdout
+        for nome in ("CLAUDE.md", "AGENTS.md", ".claude/skills/bmad/SKILL.md"):
+            self.assertTrue(self.existe(nome), nome)
+        for nome in (".agents", ".opencode", "_bmad-output/scripts/opencode-github.sh"):
+            self.assertFalse(self.existe(nome), nome)
+        self.assertIn("Claude Code", saida)
+        self.assertNotIn("OpenCode", saida)
+        self.questionario()
+
+    def test_so_opencode(self):
+        saida = self.adotar_ok("--agente", "opencode").stdout
+        for nome in ("AGENTS.md", ".agents/skills/bmad-help/SKILL.md", ".opencode/opencode.json"):
+            self.assertTrue(self.existe(nome), nome)
+        for nome in (".claude", "CLAUDE.md"):
+            self.assertFalse(self.existe(nome), nome)
+        self.assertIn("OpenCode", saida)
+        self.assertNotIn("Claude Code", saida)
+        self.questionario()
+
+    @unittest.skipUnless(shutil.which("uv"), "precisa do uv")
+    def test_skills_do_perfil_claude_renderizam(self):
+        self.adotar_ok("--agente", "claude", "--sem-extras")
+        self.renderizar(".claude", "_bmad/scripts")
+
+    @unittest.skipUnless(shutil.which("uv"), "precisa do uv")
+    def test_skills_do_perfil_opencode_renderizam(self):
+        self.adotar_ok("--agente", "opencode", "--sem-extras")
+        self.renderizar(".agents", "_bmad/v6/scripts")
+
+    def test_sem_extras(self):
+        self.adotar_ok("--sem-extras")
+        self.assertEqual(self.extras(), [])
+        self.assertTrue(self.existe(".claude/skills/bmad/SKILL.md"))
+        self.assertTrue(self.existe(".agents/skills/bmad-help/SKILL.md"))
+
+    def test_atualizar_mantem_o_perfil_escolhido(self):
+        self.adotar_ok("--agente", "claude", "--sem-extras")
+        antes = arquivos(self.projeto)
+        self.adotar_ok()
+        self.assertEqual(arquivos(self.projeto), antes)
+
+    def test_trocar_de_perfil_acrescenta_o_que_faltava(self):
+        self.adotar_ok("--agente", "claude", "--sem-extras")
+        self.adotar_ok("--agente", "todos", "--extras")
+        self.assertTrue(self.existe(".agents/skills/bmad-help/SKILL.md"))
+        self.assertTrue(self.existe(".claude/skills/impeccable/SKILL.md"))
+        self.adotar_ok()
+        self.assertTrue(self.existe(".opencode/opencode.json"))
+
+    def test_simular_nao_registra_perfil(self):
+        self.adotar_ok("--agente", "claude", "--simular")
+        self.assertEqual(arquivos(self.projeto), [])
+
     def test_repetir_nao_muda_nada(self):
         self.assertEqual(adotar(self.projeto).returncode, 0)
         antes = {n: (self.projeto / n).read_bytes() for n in arquivos(self.projeto)}

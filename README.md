@@ -67,6 +67,23 @@ None of your files is overwritten. The script lists what it kept; check these ca
 
 Review with `git status` and commit. Undoing the adoption is then reverting one commit.
 
+#### Install only what you use
+
+| Option | Effect | Files |
+|---|---|---|
+| (none) | everything: Claude Code and OpenCode | 1174 |
+| `--agente claude` | only what Claude Code uses | 589 |
+| `--agente opencode` | only what OpenCode uses | 642 |
+| `--sem-extras` | without Impeccable (design) and Waves (BMad 6 loop) | — |
+
+The smallest install is `--agente claude --sem-extras` (522 files) or
+`--agente opencode --sem-extras` (466). Your choice is saved in
+`licencas-da-base/instalacao.json`: updating keeps it, and `--agente todos --extras` restores
+the full set.
+
+Want to see a complete case first? [**End-to-end example**](docs/exemplo-de-uso.md)
+(in Portuguese).
+
 ### Step 2 — describe what the project needs
 
 Inside **your** project folder (the questions are in Portuguese):
