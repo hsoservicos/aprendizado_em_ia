@@ -2,7 +2,7 @@
 
 > ⚠️ **Os comandos BMad deste documento são os da v6 (6.12.4)**, usados por OpenCode e
 > FreeBuff. No Claude Code (BMad 7.3.0) use a tabela de equivalência no topo do
-> [`AGENTS.md`](../AGENTS.md) e **não rode o instalador da v6 nesta base**.
+> [`AGENTS.md`](../../AGENTS.md) e **não rode o instalador da v6 nesta base**.
 
 **Version**: 1.1.0  
 **Last Updated**: 2026-09-04  

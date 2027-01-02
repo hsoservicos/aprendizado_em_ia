@@ -1,5 +1,7 @@
 # Apoio e suporte para projetos novos e legados, com agentes de IA
 
+[![testes](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml/badge.svg)](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml)
+
 ![BMad 7.3.0](https://img.shields.io/badge/BMad%207.3.0-Claude%20Code-blue)
 ![BMad 6.12.4](https://img.shields.io/badge/BMad%206.12.4-OpenCode-lightgrey)
 
@@ -79,6 +81,16 @@ A instalação mínima é `--agente claude --sem-extras` (522 arquivos) ou
 volta ao completo.
 
 Quer ver um caso inteiro antes? [**Exemplo do começo ao fim**](docs/exemplo-de-uso.md).
+
+### Remover a base
+
+```bash
+python3 /caminho/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /caminho/do/projeto --remover --simular
+python3 /caminho/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /caminho/do/projeto --remover
+```
+
+Apaga só o que a adoção criou e você **não** alterou; o que você mudou fica, e é listado. Vale
+para instalações feitas a partir desta versão; nas anteriores, desfaça pelo Git.
 
 ### Passo 2 — dizer o que o projeto precisa
 
@@ -184,7 +196,7 @@ conteúdo para anúncios e treinamento. Tabela de comandos entre as versões:
 | [Ciclo de vida](_bmad-output/bmad-project-lifecycle-guide.md) | as cinco fases e a rotina |
 | [Orquestradores](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves e CrewAI |
 | [Inventário de ferramentas](_bmad-output/tools-registry.md) | versões, caminhos e histórico |
-| [Preparar uma máquina](_bmad-output/project-replication-guide.md) | instalação detalhada |
+| [Preparar uma máquina](_bmad-output/scripts/README.md) | instalação detalhada |
 | [Publicação com Coolify](_bmad-output/coolify-deploy-guide.md) | implantação em servidor próprio |
 | [RTK](_bmad-output/rtk-installation-guide.md) | economia de tokens no terminal |
 

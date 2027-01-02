@@ -597,7 +597,7 @@ comandos: [`orchestrators-guide.md`](orchestrators-guide.md).
 |-----------|-------------|-----------|
 | Primeiros Passos / Onboarding | `_bmad-output/getting-started.md` | Pré-flight + trilhas A (novo) e B (legado) |
 | Manual de Implementação | `_bmad-output/implementation-playbook.md` | Passo a passo detalhado, sem jargão — Parte A (novo) e Parte B (legado) |
-| Guia de Replicação | `_bmad-output/project-replication-guide.md` | Preparar a máquina em detalhe |
+| Guia de Replicação | `_bmad-output/scripts/README.md` | Preparar a máquina em detalhe |
 | Guia de Deploy Coolify | `_bmad-output/coolify-deploy-guide.md` | Visão geral do deploy |
 | Deploy GitHub | `_bmad-output/coolify-github-deploy-guide.md` | Repositórios GitHub |
 | Deploy Local | `_bmad-output/coolify-local-deploy-guide.md` | Deploy sem Git |

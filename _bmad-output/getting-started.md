@@ -37,13 +37,13 @@ Opcionais, instale quando precisar:
 
 | Ferramenta | Para quê |
 |------------|----------|
-| [RTK](https://github.com/rtk-ai/rtk) | resume a saída do terminal para gastar menos. O Claude Code desta base o chama antes de cada comando; sem ele aparece um aviso (instale ou apague o bloco `hooks` de `.claude/settings.json`) |
+| [RTK](https://github.com/rtk-ai/rtk) | resume a saída do terminal para gastar menos. O Claude Code desta base o chama antes de cada comando; se ele não estiver instalado, a adoção não leva o *hook* |
 | Node.js 20.12+ | Impeccable (revisão de telas) e atualização do BMad |
 | GitHub CLI (`gh`), ripgrep (`rg`) | GitHub e busca rápida |
 | tmux 3.2+ | só para o `bmad-loop` |
 
-Há instaladores para a máquina toda em `_bmad-output/scripts/` (`install-linux.sh` e
-`install-windows.ps1`). Leia o script antes de executar: ele instala programas no sistema.
+Há instaladores em `_bmad-output/scripts/` (`install-linux.sh` e `install-windows.ps1`) que
+mostram o que falta e pedem confirmação. Rode antes com `--simular` (no Windows, `-Simular`).
 
 ## 3. Leve a base para o seu projeto
 
@@ -200,7 +200,7 @@ instalador da v6 aqui. Regras completas: [`AGENTS.md`](../AGENTS.md).
 | [`orchestrators-guide.md`](orchestrators-guide.md) | Qual orquestrador usar e o que funciona em cada agente |
 | [`implementation-playbook.md`](implementation-playbook.md) | Passo a passo detalhado, projeto novo e legado |
 | [`bmad-project-lifecycle-guide.md`](bmad-project-lifecycle-guide.md) | As cinco fases e a rotina |
-| [`project-replication-guide.md`](project-replication-guide.md) | Preparar uma máquina em detalhe |
+| [`scripts/README.md`](scripts/README.md) | Preparar uma máquina |
 | [`tools-registry.md`](tools-registry.md) | Inventário de ferramentas e versões |
 | [`coolify-deploy-guide.md`](coolify-deploy-guide.md) | Publicação em produção |
 | [`scripts/README.md`](scripts/README.md) | Scripts de instalação |

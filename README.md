@@ -1,5 +1,7 @@
 # Help and support for new and legacy projects, with AI agents
 
+[![testes](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml/badge.svg)](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml)
+
 ![BMad 7.3.0](https://img.shields.io/badge/BMad%207.3.0-Claude%20Code-blue)
 ![BMad 6.12.4](https://img.shields.io/badge/BMad%206.12.4-OpenCode-lightgrey)
 
@@ -83,6 +85,16 @@ the full set.
 
 Want to see a complete case first? [**End-to-end example**](docs/exemplo-de-uso.md)
 (in Portuguese).
+
+### Removing the base
+
+```bash
+python3 /path/to/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project --remover --simular
+python3 /path/to/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /path/to/project --remover
+```
+
+It deletes only what adoption created and you did **not** change; edited files stay and are
+listed. This applies to installs made from this version on; undo older ones with Git.
 
 ### Step 2 — describe what the project needs
 
@@ -187,7 +199,7 @@ for ads and training. Command mapping between versions: [`AGENTS.md`](AGENTS.md)
 | [Lifecycle guide](_bmad-output/bmad-project-lifecycle-guide.md) | the five phases and the daily routine |
 | [Orchestrators](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves and CrewAI |
 | [Tools registry](_bmad-output/tools-registry.md) | versions, paths and history |
-| [Setting up a machine](_bmad-output/project-replication-guide.md) | detailed installation |
+| [Setting up a machine](_bmad-output/scripts/README.md) | detailed installation |
 | [Deploying with Coolify](_bmad-output/coolify-deploy-guide.md) | self-hosted deployment |
 | [RTK](_bmad-output/rtk-installation-guide.md) | saving tokens on terminal output |
 

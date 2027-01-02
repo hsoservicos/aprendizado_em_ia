@@ -1,0 +1,17 @@
+# propõe atualizações por pull request; o CI decide se podem entrar
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /coolify-tg-relay
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]

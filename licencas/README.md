@@ -99,6 +99,7 @@ Instaladas por quem usa; não são redistribuídas aqui.
 | Ferramenta | Licença |
 |------------|---------|
 | Git | GPL-2.0 |
+| nvm | MIT |
 | Python | PSF-2.0 |
 | Node.js | MIT |
 | uv | Apache-2.0 / MIT |

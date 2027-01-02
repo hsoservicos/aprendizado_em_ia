@@ -10,7 +10,7 @@ uv --version
 Get-Command lazbuild, msbuild, dcc32 -ErrorAction SilentlyContinue
 ```
 
-Instalação do ambiente: `_bmad-output\scripts\install-windows.ps1` (leia antes; exige administrador e instala programas). Passo a passo em `_bmad-output/getting-started.md`.
+Instalação do ambiente: `_bmad-output\scripts\install-windows.ps1` (mostra o que falta e pede confirmação antes de instalar; `-Simular` não executa). Passo a passo em `_bmad-output/getting-started.md`.
 
 ## Git e fins de linha
 

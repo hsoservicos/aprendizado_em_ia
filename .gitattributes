@@ -1,0 +1,2 @@
+# o bash não executa script com CRLF; vale para quem baixa no Windows
+*.sh text eol=lf

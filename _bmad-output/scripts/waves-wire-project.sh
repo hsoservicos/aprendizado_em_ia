@@ -5,7 +5,7 @@
 #   -> espelha waves-* em .agents/skills  -> wrappers .opencode/commands/waves-*.md
 #   -> registra o módulo em _bmad/_config/bmad-help.csv  -> para de rastrear _bmad/render
 set -eu
-P=$(CDPATH= cd -- "${1:?uso: $0 <project-dir>}" && pwd)
+P=$(CDPATH="" cd -- "${1:?uso: $0 <project-dir>}" && pwd)
 cd "$P"
 [ -d _bmad ] || { echo "sem _bmad/ em $P"; exit 2; }
 if [ -f .claude/skills/bmad/SKILL.md ]; then

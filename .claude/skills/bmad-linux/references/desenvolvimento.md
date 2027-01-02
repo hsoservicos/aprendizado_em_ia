@@ -9,7 +9,7 @@ tmux -V
 lazbuild --version && fpc -iV
 ```
 
-Instalação do ambiente completo: `_bmad-output/scripts/install-linux.sh` (leia antes de rodar; ele instala pacotes). Passo a passo em `_bmad-output/getting-started.md`.
+Instalação do ambiente completo: `_bmad-output/scripts/install-linux.sh` (mostra o que falta e pede confirmação antes de instalar; `--simular` não executa). Passo a passo em `_bmad-output/getting-started.md`.
 
 ## Cuidados
 

@@ -1,5 +1,7 @@
 # Apoyo y soporte para proyectos nuevos y heredados, con agentes de IA
 
+[![testes](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml/badge.svg)](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml)
+
 ![BMad 7.3.0](https://img.shields.io/badge/BMad%207.3.0-Claude%20Code-blue)
 ![BMad 6.12.4](https://img.shields.io/badge/BMad%206.12.4-OpenCode-lightgrey)
 
@@ -83,6 +85,16 @@ vuelve a la completa.
 
 ¿Quiere ver un caso completo antes? [**Ejemplo de principio a fin**](docs/exemplo-de-uso.md)
 (en portugués).
+
+### Quitar la base
+
+```bash
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto --remover --simular
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto --remover
+```
+
+Borra solo lo que la adopción creó y usted **no** cambió; lo modificado queda y se lista. Vale
+para instalaciones hechas desde esta versión; las anteriores se deshacen con Git.
 
 ### Paso 2 — describir lo que necesita el proyecto
 
@@ -188,7 +200,7 @@ contenido para anuncios y entrenamiento. Equivalencia de comandos entre versione
 | [Ciclo de vida](_bmad-output/bmad-project-lifecycle-guide.md) | las cinco fases y la rutina |
 | [Orquestadores](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves y CrewAI |
 | [Inventario de herramientas](_bmad-output/tools-registry.md) | versiones, rutas e historial |
-| [Preparar una máquina](_bmad-output/project-replication-guide.md) | instalación detallada |
+| [Preparar una máquina](_bmad-output/scripts/README.md) | instalación detallada |
 | [Publicar con Coolify](_bmad-output/coolify-deploy-guide.md) | despliegue en servidor propio |
 | [RTK](_bmad-output/rtk-installation-guide.md) | ahorro de tokens en la terminal |
 
