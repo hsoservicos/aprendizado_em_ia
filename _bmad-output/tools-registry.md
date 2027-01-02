@@ -625,7 +625,6 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 | `opencode-v1-v2-migration.md` | ~14K | Guia de continuidade da migração OpenCode v1→v2 (skills/comandos/config em ambas as versões) |
 | `implementation-playbook.md` | ~30K | Detailed, jargon-free step-by-step for a new OR legacy project (Parts A & B) — concepts, commands, Definition of Done, FAQ; for any skill level |
 | `bmad-project-lifecycle-guide.md` | ~20K | 5-phase lifecycle, step by step |
-| `project-replication-guide.md` | ~16K | Environment replication for a new machine (v1.1.0) |
 | `rtk-installation-guide.md` | 7.1K | RTK installation & config docs |
 | `coolify-deploy-guide.md` | 26.0K | Coolify deploy guide (12 sections) |
 | `coolify-github-deploy-guide.md` | 18.5K | GitHub repo types: public, deploy-key, github-app |
@@ -679,7 +678,6 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 │   ├── coolify-github-deploy-guide.md  # GitHub repo deploy guide
 │   ├── coolify-local-deploy-guide.md   # Local deploy guide (no Git)
 │   ├── crewai-integration-guide.md
-│   ├── project-replication-guide.md
 │   ├── rtk-installation-guide.md
 │   ├── tools-registry.md
 │   └── scripts/
@@ -687,7 +685,6 @@ One-liner to wire both agents on a new machine: `rtk init -g --auto-patch --open
 │       ├── install-linux.sh
 │       ├── install-windows.ps1
 │       ├── README.md
-│       └── test-local.sh
 └── docs/                    # Conhecimento do projeto; historico/ guarda os registros
 ```
 
@@ -842,20 +839,23 @@ re-create it from `_bmad/custom/` or restore from a backup before continuing.
 
 | Script | OS | Purpose |
 |--------|-----|---------|
-| `_bmad-output/scripts/install-linux.sh` | Ubuntu/Debian | Automated installation for Linux |
-| `_bmad-output/scripts/install-windows.ps1` | Windows 10/11 | Automated installation for Windows |
+| `_bmad-output/scripts/install-linux.sh` | Ubuntu/Debian | Prepara a máquina; `--simular` |
+| `_bmad-output/scripts/install-windows.ps1` | Windows 10/11 | Prepara a máquina com winget; `-Simular` |
 | `_bmad-output/scripts/README.md` | All | Documentation for scripts |
 | `_bmad-output/scripts/waves-wire-project.sh` | Linux/macOS/WSL | `sh waves-wire-project.sh <project>` — integra o Riaworks Waves a um projeto BMAD ≥ 6.12.4 para os dois agentes (init + espelho + wrappers + bmad-help + render fora do git); re-rodar após cada update do BMAD |
 
 ### Usage
 
 ```bash
-# Linux
-chmod +x _bmad-output/scripts/install-linux.sh
-./_bmad-output/scripts/install-linux.sh --project-dir /path/to/project
+# Linux (Ubuntu/Debian): mostra o que falta e pede confirmação
+bash _bmad-output/scripts/install-linux.sh --simular
+bash _bmad-output/scripts/install-linux.sh
+```
 
-# Windows (PowerShell as Administrator)
-powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1 -ProjectDir "C:\projects\myapp"
+```powershell
+# Windows (winget)
+powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1 -Simular
+powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1
 ```
 
 ---

@@ -530,20 +530,22 @@ devolva com `git checkout -- _bmad/scripts/{docsync_docker,validate_compose,vali
 
 ## Automated Installation
 
-For new environments, use the installation scripts:
+Para preparar uma máquina, os instaladores mostram o que falta e pedem confirmação. Eles
+**não** levam a base ao projeto: isso é o `adotar-base.py`.
 
 ```bash
-# Linux (Ubuntu/Debian)
-chmod +x _bmad-output/scripts/install-linux.sh
-./_bmad-output/scripts/install-linux.sh
+# Linux (Ubuntu/Debian): mostra o que falta e pede confirmação
+bash _bmad-output/scripts/install-linux.sh --simular
+bash _bmad-output/scripts/install-linux.sh
+```
 
-# Windows (PowerShell as Administrator)
+```powershell
+# Windows (winget)
+powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1 -Simular
 powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1
 ```
 
-Both scripts install the full toolchain, both agents, and wire RTK into OpenCode
-**and** Claude Code (`rtk init -g --auto-patch --opencode`). See
-`_bmad-output/scripts/README.md` for detailed instructions.
+Opções e detalhes: `_bmad-output/scripts/README.md`.
 
 ## Project State
 

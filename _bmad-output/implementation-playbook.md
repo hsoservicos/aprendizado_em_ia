@@ -101,17 +101,17 @@ Faça **uma única vez** por máquina/projeto, na ordem. O detalhe completo est�
 **`_bmad-output/getting-started.md`**; o resumo:
 
 ```bash
-# 0. Toolchain + os dois agentes (script faz tudo)
-./_bmad-output/scripts/install-linux.sh --project-dir "$PWD"      # Linux
-# Windows: powershell -ExecutionPolicy Bypass -File _bmad-output/scripts/install-windows.ps1
+# 0. Preparar a máquina (mostra o que falta e pede confirmação)
+git clone https://github.com/hsoservicos/aprendizado_em_ia.git
+bash aprendizado_em_ia/_bmad-output/scripts/install-linux.sh
+# Windows: powershell -ExecutionPolicy Bypass -File aprendizado_em_ia\_bmad-output\scripts\install-windows.ps1
 
-# 1. Repositório + branch de trabalho
-git clone https://github.com/hsoservicos/aprendizado_em_ia.git meu-projeto
-cd meu-projeto
-git checkout -b feat/setup
+# 1. Ramo de trabalho, no SEU projeto
+cd /caminho/do/projeto
+git checkout -b adotar-base
 
-# 2. Instalar/atualizar o BMAD
-npx bmad-method@6.12.4 install
+# 2. Levar a base (nunca sobrescreve arquivo seu)
+python3 /caminho/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py .
 
 # 3. Verificar
 diff -rq .agents/skills .claude/skills && echo "skills OK"   # árvores idênticas
@@ -806,7 +806,7 @@ reporte a saída e **pare**.
 | Sintoma | Causa provável | O que fazer |
 |---------|----------------|-------------|
 | `uv: command not found` | PATH não carregou | `source ~/.bashrc` ou reabra o terminal; confirme `~/.local/bin` no PATH |
-| `rtk: command not found` | idem | idem; ou reinstale via `project-replication-guide.md` |
+| `rtk: command not found` | idem | idem; ou reinstale pelo site oficial do RTK |
 | Skill não encontrada / `/bmad-...` não existe | BMAD desatualizado ou árvores divergentes | `npx bmad-method@6.12.4 install`; depois `diff -rq .agents/skills .claude/skills` |
 | Render de skill: `HALT: ...` | `uv` ausente ou entrada de render faltando | Reporte a saída e pare; verifique `uv --version`; rode `npx bmad-method@6.12.4 install` |
 | Árvores de skills diferentes (`diff` acusou) | edição manual em uma só | `npx bmad-method@6.12.4 install` regenera as duas |
@@ -858,7 +858,7 @@ reporte a saída e **pare**.
 | Primeiros Passos / Onboarding | `_bmad-output/getting-started.md` | Pré-flight + seleção de trilha |
 | **Este manual** | `_bmad-output/implementation-playbook.md` | Passo a passo detalhado (novo + legado) |
 | Guia do Ciclo de Vida | `_bmad-output/bmad-project-lifecycle-guide.md` | Referência de operação e rotina diária |
-| Guia de Replicação | `_bmad-output/project-replication-guide.md` | Preparar a máquina em detalhe |
+| Guia de Replicação | `_bmad-output/scripts/README.md` | Preparar a máquina em detalhe |
 | Registro de Ferramentas | `_bmad-output/tools-registry.md` | Inventário do que está instalado |
 | Integração CrewAI | `_bmad-output/crewai-integration-guide.md` | Orquestração multi-agente |
 | Deploy Coolify | `_bmad-output/coolify-deploy-guide.md` (+ github / local) | Entrega em produção |

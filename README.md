@@ -187,7 +187,7 @@ for ads and training. Command mapping between versions: [`AGENTS.md`](AGENTS.md)
 | [Lifecycle guide](_bmad-output/bmad-project-lifecycle-guide.md) | the five phases and the daily routine |
 | [Orchestrators](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves and CrewAI |
 | [Tools registry](_bmad-output/tools-registry.md) | versions, paths and history |
-| [Setting up a machine](_bmad-output/project-replication-guide.md) | detailed installation |
+| [Setting up a machine](_bmad-output/scripts/README.md) | detailed installation |
 | [Deploying with Coolify](_bmad-output/coolify-deploy-guide.md) | self-hosted deployment |
 | [RTK](_bmad-output/rtk-installation-guide.md) | saving tokens on terminal output |
 

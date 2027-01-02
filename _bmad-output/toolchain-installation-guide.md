@@ -19,7 +19,7 @@ agentes de codificação OpenCode e Claude Code.
 >
 > Para o passo a passo narrado de um projeto (fases, stories, entregáveis), use
 > `implementation-playbook.md`. Para só colocar a máquina de pé, use
-> `project-replication-guide.md`. Este guia cobre **as ferramentas em si**.
+> `scripts/README.md`. Este guia cobre **as ferramentas em si**.
 
 ---
 
@@ -599,7 +599,7 @@ qualquer código.
 |---------|---------|
 | Onboarding da máquina | `_bmad-output/getting-started.md` |
 | Passo a passo de projeto (fases, stories) | `_bmad-output/implementation-playbook.md` |
-| Replicação de máquina | `_bmad-output/project-replication-guide.md` |
+| Replicação de máquina | `_bmad-output/scripts/README.md` |
 | Inventário de ferramentas | `_bmad-output/tools-registry.md` |
 | Auditoria 2026-10-07 | `docs/historico/audit-report-2026-10-07.md` |
 | Achados do estudo Superpowers | `docs/historico/superpowers-study-2026-10-07.md` |

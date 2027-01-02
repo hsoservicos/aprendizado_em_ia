@@ -184,7 +184,7 @@ conteúdo para anúncios e treinamento. Tabela de comandos entre as versões:
 | [Ciclo de vida](_bmad-output/bmad-project-lifecycle-guide.md) | as cinco fases e a rotina |
 | [Orquestradores](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves e CrewAI |
 | [Inventário de ferramentas](_bmad-output/tools-registry.md) | versões, caminhos e histórico |
-| [Preparar uma máquina](_bmad-output/project-replication-guide.md) | instalação detalhada |
+| [Preparar uma máquina](_bmad-output/scripts/README.md) | instalação detalhada |
 | [Publicação com Coolify](_bmad-output/coolify-deploy-guide.md) | implantação em servidor próprio |
 | [RTK](_bmad-output/rtk-installation-guide.md) | economia de tokens no terminal |
 

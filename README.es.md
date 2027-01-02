@@ -188,7 +188,7 @@ contenido para anuncios y entrenamiento. Equivalencia de comandos entre versione
 | [Ciclo de vida](_bmad-output/bmad-project-lifecycle-guide.md) | las cinco fases y la rutina |
 | [Orquestadores](_bmad-output/orchestrators-guide.md) | BMad, bmad-loop, Waves y CrewAI |
 | [Inventario de herramientas](_bmad-output/tools-registry.md) | versiones, rutas e historial |
-| [Preparar una máquina](_bmad-output/project-replication-guide.md) | instalación detallada |
+| [Preparar una máquina](_bmad-output/scripts/README.md) | instalación detallada |
 | [Publicar con Coolify](_bmad-output/coolify-deploy-guide.md) | despliegue en servidor propio |
 | [RTK](_bmad-output/rtk-installation-guide.md) | ahorro de tokens en la terminal |
 
