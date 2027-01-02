@@ -73,7 +73,8 @@ class Remover(Base):
         self.ok("--agente", "claude")
         for nome in ("CLAUDE.md", ".gitignore"):
             caminho = self.projeto / nome
-            caminho.write_bytes(caminho.read_bytes().replace(b"\n", b"\r\n"))
+            em_lf = caminho.read_bytes().replace(b"\r\n", b"\n")
+            caminho.write_bytes(em_lf.replace(b"\n", b"\r\n"))
         self.ok("--remover")
         self.assertEqual(list(self.projeto.iterdir()), [])
 

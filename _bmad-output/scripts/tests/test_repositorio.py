@@ -40,6 +40,13 @@ class Foco(unittest.TestCase):
         self.assertEqual(soltos, [])
 
 
+class FimDeLinha(unittest.TestCase):
+    def test_scripts_de_shell_chegam_com_lf_no_windows(self):
+        """Com CRLF, o bash do Linux e do WSL não executa o script."""
+        self.assertTrue((ROOT / ".gitattributes").is_file(), "falta .gitattributes")
+        self.assertIn("*.sh text eol=lf", ler(ROOT / ".gitattributes"))
+
+
 class Documentos(unittest.TestCase):
     def test_comunidade(self):
         esperado = {
