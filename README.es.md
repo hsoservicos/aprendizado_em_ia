@@ -1,5 +1,7 @@
 # Apoyo y soporte para proyectos nuevos y heredados, con agentes de IA
 
+[![testes](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml/badge.svg)](https://github.com/hsoservicos/aprendizado_em_ia/actions/workflows/testes.yml)
+
 ![BMad 7.3.0](https://img.shields.io/badge/BMad%207.3.0-Claude%20Code-blue)
 ![BMad 6.12.4](https://img.shields.io/badge/BMad%206.12.4-OpenCode-lightgrey)
 
@@ -83,6 +85,16 @@ vuelve a la completa.
 
 ¿Quiere ver un caso completo antes? [**Ejemplo de principio a fin**](docs/exemplo-de-uso.md)
 (en portugués).
+
+### Quitar la base
+
+```bash
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto --remover --simular
+python3 /ruta/aprendizado_em_ia/_bmad-output/scripts/adotar-base.py /ruta/del/proyecto --remover
+```
+
+Borra solo lo que la adopción creó y usted **no** cambió; lo modificado queda y se lista. Vale
+para instalaciones hechas desde esta versión; las anteriores se deshacen con Git.
 
 ### Paso 2 — describir lo que necesita el proyecto
 

@@ -46,6 +46,8 @@ class Documentos(unittest.TestCase):
             "SECURITY.md": ("Report a vulnerability",),
             "CONTRIBUTING.md": ("unittest discover", "licencas/", "pull request"),
             "CHANGELOG.md": ("## [Não publicado]",),
+            "CODE_OF_CONDUCT.md": ("SECURITY.md",),
+            ".github/dependabot.yml": ("github-actions", "/coolify-tg-relay"),
         }
         for nome, trechos in esperado.items():
             with self.subTest(nome=nome):

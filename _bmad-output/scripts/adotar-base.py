@@ -3,12 +3,15 @@
 
     python3 adotar-base.py CAMINHO_DO_PROJETO [--simular] [--nome N] [--usuario U]
                            [--agente claude|opencode|todos] [--sem-extras]
+    python3 adotar-base.py CAMINHO_DO_PROJETO --remover [--simular]
 
 Copia somente o que o Git da base rastreia e NUNCA sobrescreve um arquivo do destino.
+--remover apaga só o que este script criou e você não alterou.
 No Windows, use `python` no lugar de `python3`.
 """
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -40,6 +43,8 @@ EXTRAS = re.compile(
 )
 # a escolha fica registrada para a atualização não trazer o que ficou de fora
 PERFIL = "licencas-da-base/instalacao.json"
+# o que este script criou, com o resumo de cada arquivo, para poder remover depois
+REGISTRO = "licencas-da-base/arquivos-instalados.json"
 ABRIR = {
     "claude": "Abra o Claude Code e comece por /bmad",
     "opencode": "Abra o OpenCode e comece por /bmad-help",
@@ -91,12 +96,11 @@ def no_destino(nome):
     return nome
 
 
-def sem_loops(ajustes):
-    """Tira os hooks de loop (`bmad-loop`/`waves relay`): trazem o caminho de uma máquina."""
+def sem_hooks(ajustes, descartar):
     hooks = ajustes.get("hooks", {})
     for evento, grupos in list(hooks.items()):
         restantes = [g for g in grupos
-                     if not any(" relay " in h.get("command", "") for h in g.get("hooks", []))]
+                     if not any(descartar(h.get("command", "")) for h in g.get("hooks", []))]
         if restantes:
             hooks[evento] = restantes
         else:
@@ -118,7 +122,11 @@ def adaptado(nome, texto, args):
         ajustes = json.loads(texto)
         if not args.com_permissoes:
             ajustes.pop("permissions", None)
-        sem_loops(ajustes)
+        # hooks de loop (`bmad-loop`/`waves relay`) trazem o caminho de uma máquina
+        sem_hooks(ajustes, lambda c: " relay " in c)
+        # sem o RTK, o hook dele falharia a cada comando
+        if not getattr(args, "com_rtk", True):
+            sem_hooks(ajustes, lambda c: c.startswith("rtk "))
         return json.dumps(ajustes, indent=2, ensure_ascii=False) + "\n"
     return None
 
@@ -127,10 +135,97 @@ def completar_gitignore(destino, simular):
     arquivo = destino / ".gitignore"
     atual = arquivo.read_bytes() if arquivo.exists() else b""
     if MARCA.encode("utf-8") in atual:
-        return
+        return None
     separador = b"" if not atual else (b"\n" if atual.endswith(b"\n") else b"\n\n")
+    trecho = separador + ("\n".join(IGNORAR) + "\n").encode("utf-8")
+    criado = not arquivo.exists()
     if not simular:
-        arquivo.write_bytes(atual + separador + ("\n".join(IGNORAR) + "\n").encode("utf-8"))
+        arquivo.write_bytes(atual + trecho)
+    return {"texto": trecho.decode("utf-8"), "criado": criado}
+
+
+def resumo(conteudo):
+    """Resumo que ignora o fim de linha: o Git no Windows o troca ao baixar."""
+    return hashlib.sha256(conteudo.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def ler_registro(destino):
+    try:
+        dados = json.loads((destino / REGISTRO).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return dados if isinstance(dados, dict) else None
+
+
+def gravar_json(caminho, dados):
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_bytes((json.dumps(dados, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+
+
+def dentro(destino, nome):
+    """O registro fica no projeto e pode ter sido editado: só vale caminho de dentro dele."""
+    if Path(nome).is_absolute() or ".." in Path(nome).parts:
+        return None
+    alvo = destino / nome
+    if alvo.is_symlink() or destino not in alvo.resolve().parents:
+        return None
+    return alvo
+
+
+def limpar_gitignore(destino, bloco):
+    arquivo = destino / ".gitignore"
+    if not bloco or not arquivo.is_file():
+        return
+    atual = arquivo.read_bytes()
+    for trecho in (bloco["texto"], bloco["texto"].replace("\n", "\r\n")):
+        trecho = trecho.encode("utf-8")
+        if trecho in atual:
+            resto = atual.replace(trecho, b"", 1)
+            if bloco.get("criado") and not resto.strip():
+                arquivo.unlink()
+            else:
+                arquivo.write_bytes(resto)
+            return
+
+
+def remover(destino, registro, simular):
+    """Apaga o que foi criado na instalação e continua igual; devolve (apagados, mantidos)."""
+    apagar, mantidos = [], {}
+    for nome, digest in registro.get("arquivos", {}).items():
+        alvo = dentro(destino, nome)
+        if alvo is None or not alvo.is_file():
+            continue
+        if resumo(alvo.read_bytes()) == digest:
+            apagar.append(alvo)
+        else:
+            mantidos[nome] = digest
+    if simular:
+        return len(apagar), sorted(mantidos)
+
+    pastas = set()
+    for alvo in apagar:
+        alvo.unlink()
+        pastas.update(p for p in alvo.parents if destino in p.parents)
+    # o que as ferramentas geraram ao usar a base
+    caches = [destino / "_bmad" / "render"]
+    for pasta in sorted(pastas):
+        caches.append(pasta / "__pycache__")
+    for cache in caches:
+        if cache.is_dir() and not cache.is_symlink():
+            shutil.rmtree(cache)
+            pastas.update(p for p in cache.parents if destino in p.parents)
+    limpar_gitignore(destino, registro.get("gitignore"))
+
+    if mantidos:
+        gravar_json(destino / REGISTRO, {"arquivos": mantidos})
+    else:
+        for nome in (REGISTRO, PERFIL):
+            (destino / nome).unlink(missing_ok=True)
+        pastas.add(destino / "licencas-da-base")
+    for pasta in sorted(pastas, key=lambda p: len(p.parts), reverse=True):
+        if pasta.is_dir() and not any(pasta.iterdir()):
+            pasta.rmdir()
+    return len(apagar), sorted(mantidos)
 
 
 def usar_utf8():
@@ -157,6 +252,8 @@ def main():
                         help="deixa de fora o Impeccable e o Waves")
     parser.add_argument("--extras", dest="extras", action="store_true",
                         help="volta a levar o Impeccable e o Waves")
+    parser.add_argument("--remover", action="store_true",
+                        help="tira a base do projeto, sem apagar o que você alterou")
     args = parser.parse_args()
 
     destino = args.destino.resolve()
@@ -164,6 +261,18 @@ def main():
         parser.error(f"a pasta não existe: {destino}")
     if destino == BASE or BASE in destino.parents:
         parser.error("o destino é a própria base; informe a pasta do seu projeto")
+    if args.remover:
+        registro = ler_registro(destino)
+        if registro is None:
+            parser.error("não há registro de instalação neste projeto (feita antes desta versão, "
+                         "ou nunca feita); desfaça pelo Git")
+        apagados, mantidos = remover(destino, registro, args.simular)
+        print(f"{'Seriam removidos' if args.simular else 'Removidos'}: {apagados} arquivos de {destino}")
+        if mantidos:
+            print(f"Mantidos porque você alterou: {len(mantidos)}")
+            for nome in mantidos:
+                print(f"  - {nome}")
+        return
     # `licencas-da-base/` indica que o `_bmad/` veio daqui, numa adoção anterior
     if (destino / "_bmad").exists() and not (destino / "licencas-da-base").exists() and not args.forcar:
         parser.error("o projeto já usa o BMad; copiar por cima misturaria as instalações. "
@@ -176,7 +285,8 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         parser.error("a base precisa ser um clone do Git (use `git clone`, não o download em .zip)")
 
-    copiados, mantidos = 0, []
+    args.com_rtk = bool(shutil.which("rtk"))
+    copiados, mantidos, criados = 0, [], {}
     for nome in nomes:
         origem, alvo = BASE / nome, destino / no_destino(nome)
         if alvo.exists() or alvo.is_symlink():
@@ -193,12 +303,15 @@ def main():
             shutil.copy2(origem, alvo)
         else:
             alvo.write_bytes(texto.encode("utf-8"))
-    completar_gitignore(destino, args.simular)
+        criados[alvo.relative_to(destino).as_posix()] = resumo(alvo.read_bytes())
+    bloco = completar_gitignore(destino, args.simular)
     if not args.simular:
-        registro = destino / PERFIL
-        registro.parent.mkdir(parents=True, exist_ok=True)
-        escolha = {"agente": args.agente, "extras": args.extras}
-        registro.write_bytes((json.dumps(escolha) + "\n").encode("utf-8"))
+        gravar_json(destino / PERFIL, {"agente": args.agente, "extras": args.extras})
+        anterior = ler_registro(destino) or {}
+        gravar_json(destino / REGISTRO, {
+            "arquivos": {**anterior.get("arquivos", {}), **criados},
+            "gitignore": bloco or anterior.get("gitignore"),
+        })
 
     print(f"{'Seriam copiados' if args.simular else 'Copiados'}: {copiados} arquivos para {destino}")
     if mantidos:
@@ -212,6 +325,9 @@ def main():
             "\nAtenção: o seu CLAUDE.md não importa o AGENTS.md. Acrescente uma linha\n"
             "com @AGENTS.md para o Claude Code ler as regras da base."
         )
+    if args.agente != "opencode" and not args.com_rtk:
+        print("\nRTK não encontrado: o hook dele não foi levado. Se instalar depois, rode "
+              "`rtk init -g --auto-patch`.")
     if not args.extras:
         print("\nFicaram de fora o Impeccable e o Waves (o AGENTS.md ainda os cita).")
     if not args.simular:

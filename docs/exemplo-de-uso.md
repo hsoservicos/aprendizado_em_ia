@@ -110,4 +110,5 @@ Faça o commit só depois de compilar e testar na sua máquina.
 ## Se algo der errado
 
 Como a adoção foi feita em um ramo próprio, descartar o ramo devolve o projeto ao que era.
+Também dá para rodar `adotar-base.py estoque --remover`, que apaga só o que não foi alterado.
 Relate o problema em uma *issue* deste repositório, sem código nem dados do seu cliente.

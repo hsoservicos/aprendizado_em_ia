@@ -37,7 +37,7 @@ Opcionais, instale quando precisar:
 
 | Ferramenta | Para quê |
 |------------|----------|
-| [RTK](https://github.com/rtk-ai/rtk) | resume a saída do terminal para gastar menos. O Claude Code desta base o chama antes de cada comando; sem ele aparece um aviso (instale ou apague o bloco `hooks` de `.claude/settings.json`) |
+| [RTK](https://github.com/rtk-ai/rtk) | resume a saída do terminal para gastar menos. O Claude Code desta base o chama antes de cada comando; se ele não estiver instalado, a adoção não leva o *hook* |
 | Node.js 20.12+ | Impeccable (revisão de telas) e atualização do BMad |
 | GitHub CLI (`gh`), ripgrep (`rg`) | GitHub e busca rápida |
 | tmux 3.2+ | só para o `bmad-loop` |
